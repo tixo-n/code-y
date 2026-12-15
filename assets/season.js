@@ -1,0 +1,4 @@
+// Сезонный декор: автоматически в декабре и до 14 января.
+const date=new Date();const winter=date.getMonth()===11||(date.getMonth()===0&&date.getDate()<=14);let enabled=readPref('code-y-snow')===null?winter:readPref('code-y-snow')==='on';
+function decorate(){const layer=document.getElementById('snow');layer.replaceChildren();document.getElementById('season').setAttribute('aria-pressed',String(enabled));if(!enabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<18;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=(i*37%100)+'%';f.style.fontSize=(10+i%9)+'px';f.style.opacity='.45';f.style.animationDuration=(12+i%9)+'s';f.style.animationDelay=(-i*1.3)+'s';layer.append(f)}}
+document.getElementById('season').addEventListener('click',()=>{enabled=!enabled;savePref('code-y-snow',enabled?'on':'off');decorate()});decorate();
