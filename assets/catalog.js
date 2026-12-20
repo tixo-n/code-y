@@ -1,8 +1,10 @@
-const icons=['×','⅔','¾ + ⅙','⅗ × ⅔','0,75','0,01','НОД','НОК','%','a : b','y = kx','±','2⁵','aⁿ','(x + y)','3x + 2x','5x²','P + Q','x(a + b)'];
 
-// Каталог: класс, название, тип, описание, адрес файла.
-// Для переноса ресурса в новый репозиторий замените его адрес на локальный.
+const icons=['×','⅔','¾ + ⅙','⅗ × ⅔','0,75','0,01','НОД','НОК','%','a : b','y = kx','±','2⁵','aⁿ','(x + y)','3x + 2x','5x²','P + Q','x(a + b)','x = ?'];
+
+// Адрес без ./ — старый репозиторий trenager.
+// Адрес с ./ — текущий репозиторий code-y.
 const base='https://tixo-n.github.io/trenager/';
+
 const resources=[
 [0,'Таблица умножения','Тренажёр','Устный счёт на время или по количеству примеров','tablica_umnoziniya.html'],
 [5,'Общий знаменатель','Тренажёр','Приведение дробей по шагам','Общий знаменатель.html'],
@@ -22,10 +24,138 @@ const resources=[
 [7,'Приведение подобных слагаемых','Тренажёр','Упрощение выражений','privedenie_podobnyh.html'],
 [7,'Одночлен и его стандартный вид','Урок и практика','Коэффициент, степень и стандартный вид','monomial.html'],
 [7,'Многочлены и их сумма','Тренажёр','Стандартный вид и сложение многочленов','mnogochlen-summa.html'],
-[7,'Умножение одночлена на многочлен','Тренажёр','Раскрытие скобок и преобразование выражений','odnochlen_na_mnogochlen.html']
+[7,'Умножение одночлена на многочлен','Тренажёр','Раскрытие скобок и преобразование выражений','odnochlen_na_mnogochlen.html'],
+[7,'Решаю уравнения','Тренажёр','Пошаговое решение · 6 уровней · помощник «Почему?»','./equations_trainer_v10_why.html']
 ];
+
 let grade='all',type='all';
+
 const $=id=>document.getElementById(id);
-function controls(id,options,current,change){$(id).replaceChildren();for(const [value,label] of options){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>{change(value);render()};$(id).append(b)}}
-function render(){controls('grades',[['all','Все классы'],[0,'Разминка'],[5,'5 класс'],[6,'6 класс'],[7,'7 класс']],grade,v=>grade=v);controls('types',[['all','Все ресурсы'],...['Тренажёр','Урок и практика','Симулятор','Игра'].map(x=>[x,x])],type,v=>type=v);const q=$('search').value.toLowerCase().trim().replaceAll('ё','е');const matches=resources.filter(r=>(grade==='all'||r[0]===grade)&&(type==='all'||r[2]===type)&&r.slice(1,4).join(' ').toLowerCase().replaceAll('ё','е').includes(q));$('status').textContent=`Найдено ресурсов: ${matches.length} из ${resources.length}`;$('catalog').replaceChildren();for(const g of [0,5,6,7]){const items=matches.filter(r=>r[0]===g);if(!items.length)continue;const h=document.createElement('h2');h.textContent=g===0?'Математическая разминка':g===7?'7 класс · Алгебра':`${g} класс`;const grid=document.createElement('div');grid.className='grid';for(const r of items){const a=document.createElement('a');a.className='tile';a.href=base+encodeURIComponent(r[4]);a.target='_blank';a.rel='noopener';const art=document.createElement('span');art.className='art';art.setAttribute('aria-hidden','true');art.textContent=icons[resources.indexOf(r)];a.append(art);for(const [tag,cls,txt] of [['span','tag',r[2]],['h3','',r[1]],['span','desc',r[3]],['span','go','Открыть ↗']]){const e=document.createElement(tag);e.className=cls;e.textContent=txt;a.append(e)}grid.append(a)}$('catalog').append(h,grid)}if(!matches.length){const p=document.createElement('p');p.textContent='Ничего не найдено. Попробуй изменить поиск или фильтры.';$('catalog').append(p)}}
-$('search').addEventListener('input',render);render();
+
+function resourceHref(path){
+    return path.startsWith('./')
+        ? path
+        : base+encodeURIComponent(path);
+}
+
+function controls(id,options,current,change){
+    $(id).replaceChildren();
+
+    for(const [value,label] of options){
+        const b=document.createElement('button');
+        b.textContent=label;
+        b.setAttribute('aria-pressed',String(value===current));
+
+        b.onclick=()=>{
+            change(value);
+            render();
+        };
+
+        $(id).append(b);
+    }
+}
+
+function render(){
+
+    controls(
+        'grades',
+        [
+            ['all','Все классы'],
+            [0,'Разминка'],
+            [5,'5 класс'],
+            [6,'6 класс'],
+            [7,'7 класс']
+        ],
+        grade,
+        v=>grade=v
+    );
+
+    controls(
+        'types',
+        [
+            ['all','Все ресурсы'],
+            ...['Тренажёр','Урок и практика','Симулятор','Игра'].map(x=>[x,x])
+        ],
+        type,
+        v=>type=v
+    );
+
+    const q=$('search').value
+        .toLowerCase()
+        .trim()
+        .replaceAll('ё','е');
+
+    const matches=resources.filter(r=>
+        (grade==='all'||r[0]===grade)&&
+        (type==='all'||r[2]===type)&&
+        r.slice(1,4).join(' ')
+            .toLowerCase()
+            .replaceAll('ё','е')
+            .includes(q)
+    );
+
+    $('status').textContent=
+        `Найдено ресурсов: ${matches.length} из ${resources.length}`;
+
+    $('catalog').replaceChildren();
+
+    for(const g of [0,5,6,7]){
+
+        const items=matches.filter(r=>r[0]===g);
+
+        if(!items.length)continue;
+
+        const h=document.createElement('h2');
+
+        h.textContent=g===0
+            ?'Математическая разминка'
+            :g===7
+                ?'7 класс · Алгебра'
+                :`${g} класс`;
+
+        const grid=document.createElement('div');
+        grid.className='grid';
+
+        for(const r of items){
+
+            const a=document.createElement('a');
+            a.className='tile';
+            a.href=resourceHref(r[4]);
+            a.target='_blank';
+            a.rel='noopener';
+
+            const art=document.createElement('span');
+            art.className='art';
+            art.setAttribute('aria-hidden','true');
+            art.textContent=icons[resources.indexOf(r)];
+
+            a.append(art);
+
+            for(const [tag,cls,txt] of [
+                ['span','tag',r[2]],
+                ['h3','',r[1]],
+                ['span','desc',r[3]],
+                ['span','go','Открыть ↗']
+            ]){
+                const e=document.createElement(tag);
+                e.className=cls;
+                e.textContent=txt;
+                a.append(e);
+            }
+
+            grid.append(a);
+        }
+
+        $('catalog').append(h,grid);
+    }
+
+    if(!matches.length){
+        const p=document.createElement('p');
+        p.textContent='Ничего не найдено. Попробуй изменить поиск или фильтры.';
+        $('catalog').append(p);
+    }
+}
+
+$('search').addEventListener('input',render);
+
+render();
