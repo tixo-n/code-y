@@ -1,0 +1,269 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Решаю уравнения</title><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><script src="assets/theme.js"></script><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/trainer.css"><style>
+/* Настройки и переход между экранами — локальные стили тренажёра. */
+[hidden]{display:none!important}
+.cy-trainer .settings{max-width:880px;margin:12px auto 26px}
+.cy-trainer .settings .panel{padding:clamp(18px,3vw,34px)}
+.cy-trainer .settings h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.03em}
+.cy-trainer .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 22px}
+.cy-trainer .setting-field{min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--hero)}
+.cy-trainer .setting-field label{display:block;font-weight:750;margin:0 0 9px;color:var(--text)}
+.cy-trainer .setting-field select{width:100%;max-width:100%;min-width:0}
+.cy-trainer .setting-field p{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.cy-trainer .settings .start-button{min-height:54px;width:100%;font-size:18px}
+.cy-trainer .training-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.cy-trainer .training-toolbar .back-settings{color:var(--accent);white-space:nowrap}
+.cy-trainer .training-toolbar .selected-settings{display:flex;flex-wrap:wrap;gap:7px;flex:1;min-width:160px}
+.cy-trainer .training-toolbar .setting-chip{background:var(--hero);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:600;color:var(--muted)}
+.cy-trainer .training-toolbar #pn{margin-left:auto}
+@media(max-width:650px){.cy-trainer .settings-grid{grid-template-columns:1fr;gap:12px}.cy-trainer .training-toolbar{gap:7px}.cy-trainer .training-toolbar .selected-settings{order:3;flex:1 1 100%;min-width:0}.cy-trainer .training-toolbar #pn{margin-left:0;flex:1}.cy-trainer .training-toolbar .back-settings{flex:1}.cy-trainer .settings .panel{padding:16px}}
+</style></head><body class="cy-trainer"><header><nav class="trainer-nav" aria-label="Навигация">
+<a class="logo" href="index.html" aria-label="Код Y — на главную"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 4H11L16 13L21 4H29L20 20V28H12V20Z" fill="currentColor"/><path d="M3 4L16 18L29 4M16 18V28" fill="none" stroke="#d5baff" stroke-width="1.2"/></svg> КОД <b>Y</b></a>
+<span class="brand-note">Твоя территория математики</span>
+<a class="trainer-home" href="index.html" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg><span class="home-label">На главную</span></a>
+<button id="theme" type="button" aria-label="Переключить цветовую тему">☀ Светлая</button>
+</nav></header><main class="trainer-main"><section class="trainer-heading"><div><div class="eyebrow">7 КЛАСС · АЛГЕБРА</div><h1>Решаю уравнения</h1><small>Пошаговая тренировка · 6 уровней</small></div><div class="trainer-meta"><button id="full" type="button">⛶ На весь экран</button><span class="trainer-counter" id="counterBox" hidden>Решено: <b id="count">0</b></span></div></section><section id="settingsScreen" class="settings" aria-labelledby="settingsTitle"><div class="panel">
+<h2 id="settingsTitle">Настройки тренировки</h2>
+<div class="settings-grid"><div class="setting-field"><label for="level">Уровень сложности</label><select id="level" aria-label="Уровень сложности"><option value="1">1 · Простой перенос</option><option value="2">2 · Иксы с двух сторон</option><option value="3">3 · Подобные слагаемые</option><option value="4">4 · Раскрытие скобок</option><option value="5">5 · Скобки с двух сторон</option><option value="6">6 · Умножение многочленов</option></select><p id="levelInfo"></p></div>
+<div class="setting-field"><label for="mode">Режим работы</label><select id="mode" aria-label="Режим"><option value="learn">Изучаю</option><option value="free">Решаю сам</option></select><p id="modeInfo"></p></div></div>
+<button id="startPractice" class="primary start-button" type="button">Начать тренировку →</button>
+</div></section>
+<section id="trainingScreen" hidden aria-label="Тренировка">
+<div class="training-toolbar"><button id="backSettings" class="back-settings" type="button">← Настройки</button><div class="selected-settings" aria-label="Выбранные настройки"><span id="activeLevel" class="setting-chip"></span><span id="activeMode" class="setting-chip"></span></div><button id="pn" type="button">Новое уравнение</button></div><div class="layout"><section class="panel"><h2>Решение</h2><div class="history" id="history"></div></section><section class="panel"><div id="entry"><h2>Следующий шаг</h2><div id="instruction" class="instruction"></div><input id="stepInput" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Следующая строка уравнения" placeholder="Введите уравнение"><div class="keys" id="keys"></div><div class="actions"><button id="undo">↶ Отменить шаг</button><button id="hint" aria-controls="whyArea" aria-expanded="false" hidden>Подсказка</button><button id="check" class="primary">Проверить шаг</button></div><p id="feedback" class="feedback" aria-live="polite"></p></div><div id="success" class="success-card" hidden><div class="success-mark" aria-hidden="true">✓</div><h2>Уравнение решено!</h2><p id="finalRoot" class="instruction"></p><button id="nextEquation" class="primary">Новое уравнение →</button></div><div id="whyArea" hidden></div></section></div></section></main><script src="why.js" defer></script><script>
+const $=id=>document.getElementById(id);let completed=0;
+function num(n){return String(n).replace('-','−')}function term(n){return n===0?'0':n===1?'x':n===-1?'−x':num(n)+'x'}
+let task,lines=[],hints=0,done=false;
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=()=>{let n=r(1,8);return r(0,1)?n:-n};
+function expr(a,b){return (a?term(a):'')+(b?(a?(b<0?' − ':' + ')+Math.abs(b):num(b)):'')||'0'}
+function sum(...parts){return parts.filter(Boolean).join(' + ').replace(/ \+ −/g,' − ')}
+function makeTask(l){let x=r(0,9)?nz():0,a=nz(),c=nz(),b=nz(),d,L,R;
+if(l===1){c=0;let type=r(0,4);if(type===0)a=1;if(type===1)a=-1;if(type===2){b=0;if(a===1)a=2;}d=a*x+b;L=type===1?sum(num(b),term(a)):expr(a,b);R=num(d)}
+if(l===2){while(a===c)c=nz();d=(a-c)*x+b;L=expr(a,b);R=expr(c,d)}
+if(l===3){while(a===c)c=nz();d=(a-c)*x+b;let k=nz(),q=nz();let parts=[term(a-k),num(b-q),term(k),num(q)];if(r(0,1))parts.reverse();L=sum(...parts.filter(t=>t!=='0'));R=r(0,1)?expr(c,d):sum(num(d),term(c))}
+if(l===4||l===5){let m=nz(),n=nz(),v=nz(),u=r(0,1)?nz():0,q=nz(),j=nz(),w=nz();a=m*n;b=m*v+u;c=l===5?q*j:nz();if(a===c)return makeTask(l);d=(a-c)*x+b;let group=(k,t)=> (k===1?'':k===-1?'−':num(k))+'('+t+')';L=sum(group(m,expr(n,v)),u?num(u):'');if(l===5){let z=d-q*w;R=r(0,1)?sum(group(q,expr(j,w)),z?num(z):''):sum(z?num(z):'',group(q,expr(j,w)))}else R=expr(c,d)}
+if(l===6){
+ // Both sides have equal quadratic coefficients; choose the constant
+ // from the intended integer root and require a nonzero linear difference.
+ let small=()=>r(1,4)*(r(0,1)?1:-1);
+ let m=r(1,3),n=r(1,3),u=small(),v=small(),w=small(),z=small();
+ let A=m*n,B=m*v+n*u,C=u*v;
+ let kind=r(0,3),D,E;
+ let product=(a,b,c,d)=>'('+expr(a,b)+')('+expr(c,d)+')';
+ L=product(m,u,n,v);
+ if(kind===0||kind===1){
+   D=kind===0?0:small(); E=(B-D)*x+C;
+   R=sum(A===1?'x²':num(A)+'x²',D?term(D):'',E?num(E):'');
+ }else{
+   // Match the x² coefficient with a second product (possibly swap factors).
+   let h=kind===2?m:n,k=kind===2?n:m;
+   D=h*z+k*w; E=w*z;
+   let offset=(B-D)*x+C-E;
+   R=sum(product(h,w,k,z),offset?num(offset):'');
+ }
+ if(B===D)return makeTask(l);
+}
+if(r(0,1))[L,R]=[R,L];return {initial:L+' = '+R,x}}
+function norm(s){return s.toLowerCase().replace(/х/g,'x').replace(/²/g,'^2').replace(/[−–]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/\s/g,'')}
+// Exact polynomial parser up to degree two, no eval.
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a||1n}
+function Q(n,d=1n){if(!d)throw 0;if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]}
+const Z=Q(0n),O=Q(1n),qa=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),qn=a=>[-a[0],a[1]],qs=(a,b)=>qa(a,qn(b)),qm=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),qd=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),zero=a=>a[0]===0n,eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+function decimal(s){let [a,b='']=s.split('.');return Q(BigInt(a+b),10n**BigInt(b.length))}
+function parseSide(raw){
+ let s=norm(raw),i=0,ops=0,groups=0,terms=0,products=0;
+ if(!s||s.length>180)return null;
+ // Coefficients in order: x², x, constant. No variable denominators.
+ function times(v,w){
+   let out=[Z,Z,Z,Z,Z];for(let j=0;j<3;j++)for(let k=0;k<3;k++)out[j+k]=qa(out[j+k],qm(v[j],w[k]));
+   if(!zero(out[0])||!zero(out[1]))throw 0;
+   return out.slice(2);
+ }
+ function atom(){
+   if(s[i]==='('){i++;groups++;let v=add();if(s[i++]!==')')throw 0;return v;}
+   if(s[i]==='x'){i++;terms++;return [Z,O,Z];}
+   let m=s.slice(i).match(/^\d+(?:\.\d+)?/);if(!m)throw 0;
+   i+=m[0].length;terms++;return [Z,Z,decimal(m[0])];
+ }
+ function power(){let v=atom();if(s[i]==='^'){i++;if(s[i++]!=='2'||/\d/.test(s[i]||''))throw 0;v=times(v,v);}return v;}
+ function unary(){if(s[i]==='+'||s[i]==='-'){let k=s[i++],v=unary();return k==='-'?v.map(qn):v;}return power();}
+ function mul(){
+   let v=unary();
+   while(i<s.length&&/[*/(x]/.test(s[i])){
+     let k=s[i];if(k==='*'||k==='/')i++;else k='*';
+     let w=unary();ops++;
+     if(k==='/'){if(!zero(w[0])||!zero(w[1])||zero(w[2]))throw 0;v=v.map(n=>qd(n,w[2]));}
+     else{if((!zero(v[0])||!zero(v[1]))&&(!zero(w[0])||!zero(w[1])))products++;v=times(v,w);}
+   }return v;
+ }
+ function add(){let v=mul();while(s[i]==='+'||s[i]==='-'){let k=s[i++],w=mul();ops++;v=v.map((n,j)=>k==='+'?qa(n,w[j]):qs(n,w[j]));}return v;}
+ try{let [q,a,b]=add();if(i!==s.length)return null;return {q,a,b,ops,groups,terms,products};}catch{return null;}
+}
+function parseEq(s){let p=norm(s).split('=');if(p.length!==2)return null;let L=parseSide(p[0]),R=parseSide(p[1]);return L&&R?[L,R]:null}
+function fmt(q){return num(q[0].toString())+(q[1]===1n?'':'/'+q[1])}
+function linear(a,b){let t=zero(a)?'':eq(a,O)?'x':eq(a,qn(O))?'−x':(a[1]===1n?fmt(a):'('+fmt(a)+')')+'x';return t+(zero(b)?'':t?(b[0]<0n?' − ':' + ')+fmt(b[0]<0n?qn(b):b):fmt(b))||'0'}
+function numeric(s){return /^[+-]?\d+(?:\.\d+)?$/.test(s)}
+function rootLine(v){let [a,b]=norm(v).split('=');return a==='x'&&numeric(b)&&eq(parseSide(b).b,Q(BigInt(task.x)))}
+function reverseLine(v){let [a,b]=norm(v).split('=');return b==='x'&&numeric(a)&&eq(parseSide(a).b,Q(BigInt(task.x)))}
+function poly(p){
+ let t='';if(!zero(p.q)){let k=p.q;t=eq(k,O)?'x²':eq(k,qn(O))?'−x²':(k[1]===1n?fmt(k):'('+fmt(k)+')')+'x²';}
+ let rest=linear(p.a,p.b);if(!t)return rest;if(rest==='0')return t;
+ return t+(rest.startsWith('−')?' − '+rest.slice(1):' + '+rest);
+}
+// Determine whether each side is actually simplified, independently of term order.
+function sideState(raw){
+ const s=norm(raw),parts=[];let depth=0,start=0;
+ for(let i=0;i<s.length;i++){
+   const k=s[i];
+   if(k==='(')depth++;
+   else if(k===')')depth--;
+   else if(!depth&&i>start&&(k==='+'||k==='-')&&!/[+\-*/^(]/.test(s[i-1])){
+     parts.push(s.slice(start,i));start=i;
+   }
+ }
+ parts.push(s.slice(start));
+ let degrees=new Set(),combine=false,expand=false,calculate=false;
+ for(const t of parts){
+   const p=parseSide(t);
+   if(!p){calculate=true;continue;}
+   const degree=!zero(p.q)?2:!zero(p.a)?1:0;
+   // A reduced monomial can be written with an implicit or explicit
+   // coefficient, or with a reduced numerical fraction.
+   const mono=/^[+-]?(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?$/.test(t);
+   const number=/^[+-]?\d+(?:\.\d+)?$/.test(t);
+   const fraction=t.match(/^[+-]?\(([+-]?\d+)\/(\d+)\)\*?x(?:\^2)?$/)||
+                  t.match(/^[+-]?\d*?x(?:\^2)?\/(\d+)$/);
+   const reducedFrac=t.match(/^[+-]?\d+\/[1-9]\d*$/);
+   let fractionOK=false;
+   if(fraction||reducedFrac){
+     const coeff=degree===2?p.q:degree===1?p.a:p.b;
+     const den=BigInt(t.match(/\/(\d+)/)[1]);
+     fractionOK=den>1n&&coeff[1]===den;
+   }
+   if(!mono&&!number&&!fractionOK){
+     if(p.groups)expand=true;
+     else calculate=true;
+     continue;
+   }
+   if(degrees.has(degree)||(parts.length>1&&zero(p.q)&&zero(p.a)&&zero(p.b)))combine=true;
+   // 0x and 0x² still need to be evaluated, even as solitary terms.
+   if(mono&&zero(p.q)&&zero(p.a))calculate=true;
+   degrees.add(degree);
+ }
+ return {expand,combine,calculate};
+}
+function signedX(k){return zero(k)?'':(k[0]<0n?'−':'')+linear(k[0]<0n?qn(k):k,Z)}
+function signedN(k){return zero(k)?'':fmt(k)}
+function hintFor(v){
+ let [L,R]=parseEq(v);
+ if(rootLine(v))return ['Уравнение решено.','',''];
+ if(reverseLine(v))return ['Запиши ответ: переменная слева.','Поменяй местами части равенства.','x = '+num(task.x)];
+ let simple=poly(L)+' = '+poly(R);
+ let quadratic=!zero(L.q)||!zero(R.q);
+ let [ls,rs]=norm(v).split('='),l=sideState(ls),r=sideState(rs);
+ // Merely changing the order of the terms is never a simplification step.
+ if(norm(simple)!==norm(v)){
+   if(l.expand||r.expand){
+     return L.products||R.products?['Умножь многочлен на многочлен.','Умножь каждое слагаемое первой скобки на каждое слагаемое второй, затем приведи подобные.',simple]:['Раскрой скобки и упрости выражения.','Умножь каждое слагаемое в скобках на общий множитель. Минус перед скобками меняет знаки.',simple];
+   }
+   if(l.combine||r.combine||l.calculate||r.calculate){
+     return l.combine||r.combine?['Приведи подобные слагаемые и выполни вычисления.',quadratic?'Сложи отдельно коэффициенты при x², при x и свободные члены.':'Сложи коэффициенты при одинаковых степенях x и отдельно числа в каждой части.',simple]:['Выполни вычисления и упрости выражения.','Выполни оставшиеся действия в каждой части уравнения.',simple];
+   }
+ }
+ if(quadratic){
+   return ['Убери одинаковые слагаемые с x² из обеих частей.','Вычти из обеих частей '+(eq(L.q,O)?'x²':'('+poly({q:L.q,a:Z,b:Z})+')')+'. Получится линейное уравнение.',linear(L.a,L.b)+' = '+linear(R.a,R.b)];
+ }
+ let left=zero(R.a)&&zero(L.b),right=zero(L.a)&&zero(R.b);
+ if(left||right){
+   let k=left?L.a:R.a;
+   if(eq(k,O))return ['Выполни вычисления и запиши ответ.','Запиши окончательный результат в виде x = число.','x = '+num(task.x)];
+   return ['Раздели обе части на коэффициент при x.','Коэффициент при x равен '+fmt(k)+'.',left?'x = '+num(task.x):num(task.x)+' = x'];
+ }
+ let costLeft=Number(!zero(R.a))+Number(!zero(L.b)),costRight=Number(!zero(L.a))+Number(!zero(R.b));
+ let preferRight=costRight<costLeft||(costRight===costLeft&&qs(R.a,L.a)[0]>0n);
+ // Show the actual transfer before collecting the new like terms.
+ let join=(...items)=>sum(...items)||'0';
+ let transfer=preferRight?
+   join(signedN(L.b),signedN(qn(R.b)))+' = '+join(signedX(R.a),signedX(qn(L.a))):
+   join(signedX(L.a),signedX(qn(R.a)))+' = '+join(signedN(R.b),signedN(qn(L.b)));
+ return ['Собери слагаемые с x на удобной стороне, числа — на другой.','Переноси слагаемые, меняя знак. Например, собери иксы '+(preferRight?'справа.':'слева.'),transfer];
+}
+function nextHint(){
+ let h=hintFor(lines.at(-1)),skipped=false,used=new Set(lines.map(norm));
+ // If the student returned to an earlier intermediate form, avoid
+ // proposing a line that the duplicate-step check would reject.
+ for(let i=0;i<10&&h[2]&&used.has(norm(h[2]));i++){
+   h=hintFor(h[2]);skipped=true;
+ }
+ if(skipped&&h[2])return ['Продолжи решение, не повторяя уже записанные строки.','Можно объединить преобразования: '+h[0],h[2]];
+ return h;
+}
+function fitHistory(){
+ for(let row of $('history').children){
+   let formula=row.firstElementChild;if(!formula)continue;
+   formula.style.fontSize='';let base=parseFloat(getComputedStyle(formula).fontSize),available=row.clientWidth-2;
+   let actual=formula.getBoundingClientRect().width;
+   if(actual>available&&available>0)formula.style.fontSize=Math.max(innerWidth<760?14:16,Math.floor(base*available/actual))+'px';
+ }
+}
+function fitInput(){
+ const el=$('stepInput');el.style.fontSize='';let base=parseFloat(getComputedStyle(el).fontSize);
+ let canvas=fitInput.canvas||(fitInput.canvas=document.createElement('canvas')),ctx=canvas.getContext('2d');
+ ctx.font=base+'px '+getComputedStyle(el).fontFamily;
+ let width=ctx.measureText(el.value).width,available=el.clientWidth-32;
+ if(width>available&&available>0)el.style.fontSize=Math.max(16,Math.floor(base*available/width))+'px';
+}
+function render(){ $('hint').hidden=$('mode').value!=='free'; $('history').textContent='';for(let t of lines){let el=document.createElement('div');let f=document.createElement('span');f.className='formula';f.textContent=t.replace(/\^2/g,'²');el.append(f);$('history').append(el)}$('entry').hidden=done;$('success').hidden=!done;$('undo').disabled=lines.length<2;$('instruction').textContent=$('mode').value==='learn'?nextHint()[0]:'Выбери следующее преобразование самостоятельно.';if(done)$('finalRoot').textContent='Ответ: '+num(task.x);fitHistory();fitInput()}
+// The shared why.js is optional: if it is unavailable, the original feedback stays functional.
+let whyHelper=null,whyUsed=false;
+function currentWhyTheme(){return document.documentElement.dataset.theme==='light'?'light':'dark'}
+function ensureWhy(){
+ if(whyHelper)return whyHelper;
+ if(!window.CodeYWhy)return null;
+ try{whyHelper=window.CodeYWhy.mount($('whyArea'),{theme:currentWhyTheme(),compact:true,hints:[]});return whyHelper;}catch(e){return null;}
+}
+function showWhy(){
+ let helper=ensureWhy();if(!helper)return null;
+ $('whyArea').hidden=false;$('hint').setAttribute('aria-expanded','true');whyUsed=true;return helper;
+}
+function hideWhy(resetUsage=false){
+ if(whyHelper)whyHelper.reset();$('whyArea').hidden=true;$('hint').setAttribute('aria-expanded','false');
+ if(resetUsage)whyUsed=false;
+}
+if(typeof MutationObserver==='function'){new MutationObserver(()=>{if(whyHelper)whyHelper.setTheme(currentWhyTheme());}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}
+function whyHint(){
+ if($('mode').value!=='free'||$('trainingScreen').hidden||done)return;
+ let h=nextHint(),index=Math.min(hints++,2),message=h[index];
+ let helper=showWhy();
+ if(!helper){feedback(message);return;}
+ const title=index===0?'С чего начать?':index===1?'Почему это работает?':'Пример следующего шага';
+ helper.question(message,title);helper.setState(index===0?'question':'tangle');
+ // Do not duplicate the hint; it is now displayed by the assistant.
+ feedback('');
+}
+function feedback(t,bad=false){$('feedback').textContent=t;$('feedback').classList.toggle('bad',bad);$('stepInput').classList.toggle('bad',bad);if(bad&&whyHelper&&!$('whyArea').hidden){whyHelper.wrong('Посмотри на сообщение об ошибке. Если нужно, нажми «Подсказка» для следующей подсказки.')}}
+function newPractice(){hideWhy(true);task=makeTask(Number($('level').value));lines=[task.initial];done=false;hints=0;$('stepInput').value='';feedback('');render();window.scrollTo(0,0)}
+function check(){if(done)return;let v=$('stepInput').value.trim(),p=parseEq(v);if(!p)return feedback('Проверь запись: нужны две части уравнения; допустимы многочлены до второй степени и деление на ненулевое число.',true);let [L,R]=p,A=qs(L.a,R.a),B=qs(R.b,L.b);if(!eq(L.q,R.q))return feedback('В этом тренажёре уравнение должно сводиться к линейному: коэффициенты при x² в обеих частях должны совпадать.',true);if(zero(A)||!eq(qm(A,Q(BigInt(task.x))),B))return feedback('Уравнение неравносильно предыдущему. Проверь знаки и вычисления.',true);if(rootLine(v)&&$('mode').value==='learn'&&lines.length===1&&!rootLine(nextHint()[2]||'')){let [a,b]=parseEq(lines[0]);if((!zero(a.q)||!zero(b.q)||a.groups||b.groups||!(zero(a.a)&&zero(b.b)||zero(b.a)&&zero(a.b))) && !reverseLine(lines[0]))return feedback('Корень верный. Покажи хотя бы одно промежуточное преобразование.',true)}if(lines.some(t=>norm(t)===norm(v)))return feedback('Такая строка уже была. Выполни новое преобразование.',true);let old=parseEq(lines.at(-1));let complicated=L.groups+R.groups>old[0].groups+old[1].groups||(!old[0].groups&&!old[1].groups&&L.terms+R.terms>old[0].terms+old[1].terms+2);lines.push(v);hints=0;hideWhy();$('stepInput').value='';feedback(reverseLine(v)?'Верно! Теперь запиши ответ в виде x = число.':complicated?'Верно. Попробуй теперь упростить запись.':'Верно!');done=rootLine(v);if(done){completed++;$('count').textContent=completed}render();if(done){let helper=whyUsed?showWhy():null;if(helper)helper.correct('Все записанные преобразования сохранили корень уравнения. Ответ: x = '+num(task.x)+'.');$('nextEquation').focus()}}
+const levelDescriptions=['Перенос чисел и деление на коэффициент при x.','Перенос слагаемых с x и чисел между частями.','Приведение подобных слагаемых и решение.','Раскрытие скобок и решение линейного уравнения.','Раскрытие скобок в обеих частях уравнения.','Умножение многочленов с последующим сокращением квадратных членов.'];
+const levelNames=['Простой перенос','Иксы с двух сторон','Подобные слагаемые','Раскрытие скобок','Скобки с двух сторон','Умножение многочленов'];
+function describeSettings(){
+ $('levelInfo').textContent=levelDescriptions[Number($('level').value)-1];
+ $('modeInfo').textContent=$('mode').value==='learn'?'Каждый шаг сопровождается указанием, какое действие выполнить дальше.':'Самостоятельно выбирай преобразования. Подсказка доступна по запросу.';
+}
+function beginTraining(){
+ if(!$('settingsScreen').hidden){
+   completed=0;$('count').textContent='0';
+   $('activeLevel').textContent='Уровень '+$('level').value+' · '+levelNames[Number($('level').value)-1];
+   $('activeMode').textContent=$('mode').value==='learn'?'Изучаю':'Решаю сам';
+   $('settingsScreen').hidden=true;$('trainingScreen').hidden=false;$('counterBox').hidden=false;
+   newPractice();
+ }
+}
+function returnSettings(){
+ hideWhy(true);$('trainingScreen').hidden=true;$('settingsScreen').hidden=false;$('counterBox').hidden=true;
+ describeSettings();window.scrollTo(0,0);$('startPractice').focus({preventScroll:true});
+}
+$('level').onchange=describeSettings;$('mode').onchange=describeSettings;
+$('startPractice').onclick=beginTraining;$('backSettings').onclick=returnSettings;
+$('pn').onclick=newPractice;$('nextEquation').onclick=newPractice;$('undo').onclick=()=>{if(lines.length>1&&!done){lines.pop();hints=0;hideWhy();feedback('');render()}};$('hint').onclick=whyHint;$('check').onclick=check;$('stepInput').onkeydown=e=>{if(e.key==='Enter')check()};
+const field=$('stepInput');for(const key of ['7','8','9','x','+','4','5','6','(', '−','1','2','3',')','=','0','²','*','/','⌫',',','←','→','⎚']){let b=document.createElement('button');b.textContent=key;if(key==='²'){b.title='Степень 2: сначала x, затем ²';b.setAttribute('aria-label','Степень два')}if(!/^\d$/.test(key))b.className='op';if(key==='⎚'){b.textContent='Очистить';b.style.fontSize='14px';b.style.gridColumn='span 2'}b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{if(done)return;let a=field.selectionStart,z=field.selectionEnd;field.focus();if(key==='⎚'){field.value='';fitInput();return}if(key==='←'||key==='→'){let p=Math.max(0,Math.min(field.value.length,key==='←'?a-1:z+1));field.setSelectionRange(p,p);return}if(key==='⌫'){field.setRangeText('',a===z?Math.max(0,a-1):a,z,'end');fitInput();return}field.setRangeText(key,a,z,'end');fitInput()};$('keys').append(b)}
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{ $('feedback').textContent='Полноэкранный режим недоступен.'}};field.addEventListener('input',fitInput);window.addEventListener('resize',()=>{fitHistory();fitInput()});if(window.ResizeObserver)new ResizeObserver(entries=>{let w=entries[0].contentRect.width;if(w!==fitHistory.lastWidth){fitHistory.lastWidth=w;fitHistory();}}).observe($('history'));describeSettings();</script></body></html>
