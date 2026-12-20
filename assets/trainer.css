@@ -1,0 +1,104 @@
+/* Код Y — общее оформление тренажёров.
+   Подключать после assets/style.css. Цветовую тему определяет assets/theme.js. */
+:root{
+  --trainer-secondary:color-mix(in srgb,var(--surface) 88%,var(--accent));
+  --trainer-operator:color-mix(in srgb,var(--surface) 78%,var(--active));
+  --trainer-error:#ffb4b4;
+  --trainer-good:#8debc5;
+  --trainer-good-bg:#17453f;
+}
+:root[data-theme=light]{
+  --trainer-error:#a12235;
+  --trainer-good:#17664c;
+  --trainer-good-bg:#d9f5e5;
+}
+body.cy-trainer{
+  --cy-panel:var(--surface);
+  --cy-hero:var(--hero);
+  --cy-text:var(--text);
+  --cy-muted:var(--muted);
+  --cy-border:var(--line);
+  --cy-accent:var(--accent);
+  --cy-active:var(--active);
+  --cy-soft:var(--trainer-secondary);
+  min-height:100vh;
+  background:radial-gradient(ellipse at 82% 0%,#8251df17,transparent 55%),var(--bg);
+}
+.cy-trainer [hidden]{display:none!important}
+.cy-trainer .trainer-nav,.cy-trainer .trainer-main{max-width:1700px;padding-inline:clamp(14px,2.7vw,34px)}
+.cy-trainer .trainer-nav{min-height:64px;padding-block:12px;gap:14px}
+.cy-trainer .trainer-nav .brand-note{margin-inline-end:auto}
+.cy-trainer .trainer-home{color:var(--accent);font-weight:650;font-size:14px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:42px}
+.cy-trainer .trainer-home:hover{text-decoration:underline}
+.cy-trainer .trainer-home svg{width:19px;height:19px;flex:none}
+.cy-trainer .trainer-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0 22px}
+.cy-trainer .trainer-heading h1{font-size:clamp(29px,4vw,48px);letter-spacing:-.04em;margin:5px 0 7px;line-height:1.13}
+.cy-trainer .trainer-heading small,.cy-trainer .muted{color:var(--muted)}
+.cy-trainer .trainer-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cy-trainer .trainer-counter{color:var(--muted);padding:10px 13px;background:var(--surface);border:1px solid var(--line);border-radius:12px;white-space:nowrap;font-size:14px}
+.cy-trainer .trainer-counter b{color:var(--accent);font-size:18px;font-variant-numeric:tabular-nums}
+.cy-trainer .trainer-main{padding-top:18px;padding-bottom:30px}
+.cy-trainer button,.cy-trainer select,.cy-trainer input{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:12px;background:var(--surface);min-height:44px}
+.cy-trainer button,.cy-trainer select{font-weight:650;padding:10px 14px;cursor:pointer}
+.cy-trainer button:hover:not(:disabled),.cy-trainer select:hover{border-color:var(--accent)}
+.cy-trainer button:disabled{opacity:.45;cursor:default}
+.cy-trainer .toolbar{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.cy-trainer .toolbar select{flex:1 1 180px;min-width:0;max-width:100%}
+.cy-trainer .toolbar button{flex:0 1 auto}
+.cy-trainer .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.cy-trainer .panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,30px);box-shadow:0 8px 24px var(--shadow)}
+.cy-trainer .panel h2{color:var(--text);font-size:clamp(17px,1.5vw,21px);line-height:1.3;margin:0 0 16px}
+.cy-trainer .history{min-width:0;font-size:clamp(25px,3vw,48px);font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.cy-trainer .history div{white-space:nowrap;overflow-x:auto;overflow-y:hidden;line-height:1.55;overflow-wrap:normal;border-bottom:1px solid var(--line);padding:9px 0}
+.cy-trainer .history div:last-child{color:var(--accent);border-bottom-color:var(--accent)}
+.cy-trainer .history div .formula{display:inline-block;white-space:nowrap}
+.cy-trainer .instruction{font-size:clamp(17px,1.7vw,23px);font-weight:650;min-height:2em;margin-bottom:12px;overflow-wrap:anywhere}
+.cy-trainer input{width:100%;border:2px solid var(--line);border-radius:13px;font-size:clamp(23px,2.5vw,38px);padding:13px;background:var(--bg)}
+.cy-trainer input::placeholder{font-size:.76em;color:var(--muted);opacity:.85}
+.cy-trainer .keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.cy-trainer .keys button{min-width:0;padding:7px 0;min-height:clamp(48px,5.5vw,72px);font-size:clamp(22px,2.5vw,34px);touch-action:manipulation;background:var(--trainer-secondary)}
+.cy-trainer .keys .op{background:var(--trainer-operator);color:var(--accent)}
+.cy-trainer .actions{display:flex;gap:8px;flex-wrap:wrap}
+.cy-trainer .actions button{flex:1 1 auto;min-height:48px}
+.cy-trainer .primary,.cy-trainer button[aria-expanded=true]{background:var(--active);color:#fff;border-color:transparent}
+.cy-trainer .primary:hover:not(:disabled),.cy-trainer button[aria-expanded=true]:hover{filter:brightness(1.12)}
+.cy-trainer #feedback{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--accent);overflow-wrap:anywhere}
+.cy-trainer #feedback:empty{display:none}
+.cy-trainer .feedback.bad{color:var(--trainer-error)}
+.cy-trainer input.bad{border-color:var(--trainer-error)}
+.cy-trainer .success-card{text-align:center;padding:12px 0}
+.cy-trainer .success-mark{display:grid;place-items:center;margin:0 auto 16px;width:68px;height:68px;border-radius:50%;background:var(--trainer-good-bg);color:var(--trainer-good);font-size:36px;font-weight:700}
+.cy-trainer .success-card h2{font-size:clamp(23px,3vw,36px)}
+.cy-trainer .success-card .primary{width:100%;font-size:clamp(18px,2vw,26px);min-height:60px;margin-top:12px}
+.cy-trainer #whyArea{margin-top:14px;min-width:0}
+.cy-trainer code-y-why{--panel:var(--cy-panel);--stage:var(--cy-hero);--soft:var(--cy-soft);--line:var(--cy-border);--muted:var(--cy-muted);--accent:var(--cy-accent);--btn:var(--cy-active);--btnText:#fff;color:var(--cy-text)}
+@supports not (background:color-mix(in srgb,red,blue)){
+ :root{--trainer-secondary:var(--surface);--trainer-operator:var(--hero)}
+}
+@media(max-width:760px){
+ .cy-trainer .trainer-main{padding:14px}
+ .cy-trainer .trainer-nav{padding:10px 14px;gap:8px;flex-wrap:wrap}
+ .cy-trainer .trainer-nav .brand-note{display:none}
+ .cy-trainer .trainer-nav .logo{margin-right:auto}
+ .cy-trainer .trainer-nav button{min-height:42px;font-size:13px;padding:8px 10px}
+ .cy-trainer .trainer-home{font-size:13px}
+ .cy-trainer .trainer-heading{margin:5px 0 15px;gap:10px}
+ .cy-trainer .trainer-meta{width:100%;justify-content:space-between;gap:6px}
+ .cy-trainer .trainer-meta button{font-size:14px}
+ .cy-trainer .toolbar{margin-bottom:13px}
+ .cy-trainer .toolbar select{flex:1 1 140px;font-size:14px;padding-inline:10px}
+ .cy-trainer .toolbar button{flex:1 1 100%;min-height:44px}
+ .cy-trainer .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .cy-trainer .panel{padding:16px;border-radius:18px;box-shadow:none}
+ .cy-trainer .history{font-size:27px}
+ .cy-trainer .keys button{min-height:48px}
+}
+@media(max-width:360px){
+ .cy-trainer .trainer-home .home-label{display:none}
+ .cy-trainer .trainer-home{min-width:37px;justify-content:center}
+ .cy-trainer .trainer-nav{gap:7px}
+ .cy-trainer .actions button{padding-inline:9px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cy-trainer button,.cy-trainer a{transition:none!important}
+}
