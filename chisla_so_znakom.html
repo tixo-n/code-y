@@ -178,7 +178,7 @@ function foundation(t,l,type){
    const a=type==='choosePos'?u:neg(u),b=neg(a);prompt=type==='choosePos'?'Выбери положительное число':'Выбери отрицательное число';expr='';choices=shuffle([plain(a,l),plain(b,l),'0']);correct=plain(a,l);hint='Положительные числа справа от нуля, отрицательные — слева.';explain='Подходит '+m(a)+'.';
   }else{
    const below=['tempCold','below'].includes(type)||type==='floor'&&sg<0;r=F(below?-n:n);prompt='Запиши число со знаком';
-   expr=type==='tempCold'?n+' °C ниже нуля':type==='tempWarm'?n+' °C выше нуля':type==='floor'?n+' этажей '+(below?'ниже':'выше')+' уровня 0':n+' м '+(below?'ниже':'выше')+' уровня моря';hint='Ниже выбранного нуля — отрицательное число, выше — положительное.';explain='Относительно нуля это '+m(r)+'.';
+   expr=type==='tempCold'?n+' °C ниже нуля':type==='tempWarm'?n+' °C выше нуля':type==='floor'?n+' '+(n%100>=11&&n%100<=14?'этажей':n%10===1?'этаж':n%10>=2&&n%10<=4?'этажа':'этажей')+' '+(below?'ниже':'выше')+' уровня 0':n+' м '+(below?'ниже':'выше')+' уровня моря';hint='Ниже выбранного нуля — отрицательное число, выше — положительное.';explain='Относительно нуля это '+m(r)+'.';
   }
  }else{
   let b=v;while(eq(u,b))b=magnitude(l);
