@@ -1,0 +1,107 @@
+@import url("palette-tokens.css");
+/* Общая палитра для учебных модулей: изменяет только оформление. */
+html[data-trainer] header{position:relative;z-index:20}
+html[data-trainer] header nav,html[data-trainer] header .top{position:relative;flex-wrap:wrap}
+.palette-control{position:relative;flex:none}
+#design{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:44px}
+#design::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--swatch,linear-gradient(135deg,#6840cb 0 49%,#c5a5ff 51% 100%))}
+#design::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px}
+#design[aria-expanded=true]{outline:2px solid var(--accent);outline-offset:1px}
+#palette-panel[hidden]{display:none}
+#palette-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 16px 48px #10101b40;z-index:50}
+#palette-panel h2{margin:2px 6px 10px;font-size:17px}
+.palette-options{display:grid;gap:6px}
+.palette-options .palette-choice{display:grid;grid-template-columns:64px minmax(0,1fr) 18px;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--line);font-size:14px;font-weight:650;padding:9px 10px}
+.palette-options .palette-choice:hover{border-color:var(--accent)}
+.palette-options .palette-choice[aria-pressed=true]{background:var(--hero);color:var(--text);border:2px solid var(--accent);padding:8px 9px}
+.palette-samples{display:flex;height:25px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.palette-samples span{flex:1}
+.palette-check{color:var(--accent);font-size:17px;font-weight:800;text-align:center;visibility:hidden}
+.palette-choice[aria-pressed=true] .palette-check{visibility:visible}
+
+html[data-trainer] .palette-control #design{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);
+  color:var(--text);font:650 15px/1.3 system-ui,sans-serif;cursor:pointer;white-space:nowrap;
+}
+html[data-trainer] .palette-control #design[aria-expanded=true]{outline:2px solid var(--accent);outline-offset:1px}
+html[data-trainer] #palette-panel h2{color:var(--text);font:750 17px/1.4 system-ui,sans-serif;margin:2px 6px 10px}
+html[data-trainer] #palette-panel .palette-choice{
+  min-height:52px;font:650 14px/1.4 system-ui,sans-serif;text-align:left;background:var(--surface);
+  color:var(--text);border-color:var(--line);border-radius:11px;cursor:pointer;
+}
+html[data-trainer] #palette-panel .palette-choice[aria-pressed=true]{background:var(--hero,var(--accentSoft));color:var(--text);border:2px solid var(--accent)}
+html[data-trainer] .palette-control button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-trainer=polynomial]:not([data-design]){--line:var(--border);--hero:var(--accentSoft)}
+/* Адаптация прежних имен переменных к единой схеме. */
+:root[data-trainer][data-design]{
+  --soft:var(--art-bg);--accentSoft:var(--art-bg);--border:var(--line);
+  --accentText:var(--action-text);
+}
+:root[data-trainer=polynomial][data-design]{--shadow:0 8px 24px #12151c15}
+:root[data-trainer=polynomial][data-design][data-theme=dark]{--shadow:0 8px 24px #090e1650}
+:root[data-trainer=signed][data-design]{--second:#9bd8f8}
+:root[data-trainer=signed][data-design][data-theme=light]{--second:#185f82}
+:root[data-trainer=signed][data-design=cobalt],:root[data-trainer=signed][data-design=ice]{--second:#ffbf91}
+:root[data-trainer=signed][data-design=cobalt][data-theme=light],:root[data-trainer=signed][data-design=ice][data-theme=light]{--second:#974820}
+html[data-trainer][data-design] body.cy-trainer,html[data-trainer=signed][data-design] body{
+  background:radial-gradient(ellipse at 82% 0%,var(--hero-glow),transparent 55%),var(--bg)
+}
+html[data-trainer][data-design] .logo svg path:last-child{stroke:var(--logo-edge)}
+html[data-trainer][data-design] .mini-crystal,html[data-trainer][data-design] .brand-crystal{
+  filter:var(--crystal-filter) drop-shadow(0 6px 12px var(--visual-glow))
+}
+html[data-trainer][data-design] .example-card{background:radial-gradient(ellipse at 50% 30%,var(--hero-glow),transparent 70%),var(--hero)}
+html[data-trainer][data-design] .cy-trainer .primary,
+html[data-trainer][data-design] .cy-trainer button[aria-expanded=true]:not(#design),
+html[data-trainer][data-design] .cy-trainer button[aria-pressed=true]:not(.palette-choice),
+html[data-trainer][data-design] .cy-trainer .number-pad button:active:not(:disabled),
+html[data-trainer=signed][data-design] button.primary,
+html[data-trainer=signed][data-design] button[aria-pressed=true]:not(.palette-choice),
+html[data-trainer=polynomial][data-design] .primary{
+  background:var(--active);color:var(--action-text);border-color:transparent
+}
+html[data-trainer][data-design] .mode-grid button[aria-pressed=true] span{color:inherit}
+html[data-trainer][data-design] .cy-trainer code-y-why{--btnText:var(--action-text)}
+html[data-trainer=polynomial][data-design] .intro{
+  background:radial-gradient(ellipse at 85% 50%,var(--hero-glow),transparent 65%),var(--accentSoft)
+}
+html[data-trainer=polynomial][data-design] .gem{
+  background:linear-gradient(145deg,var(--accent),var(--active));color:var(--action-text)
+}
+html[data-trainer=signed][data-design] .hero{
+  background:radial-gradient(ellipse at 90% 30%,var(--hero-glow),transparent 65%),var(--hero)
+}
+html[data-trainer=signed][data-design] .hero-graphic{
+  background:repeating-linear-gradient(0deg,transparent 0 29px,var(--visual-grid) 30px),repeating-linear-gradient(90deg,transparent 0 29px,var(--visual-grid) 30px),var(--art-bg)
+}
+html[data-trainer=signed][data-design] .hero-graphic .symbol{
+  background:linear-gradient(125deg,#fff 8%,var(--visual-ink) 35%,var(--logo-edge) 58%,#fff 78%);background-clip:text;
+  -webkit-text-stroke:1px var(--visual-ink);filter:drop-shadow(5px 7px 0 var(--orbit-color))
+}
+html[data-trainer=signed][data-design][data-theme=light] .hero-graphic .symbol{
+  background:linear-gradient(125deg,var(--accent),var(--logo-edge) 40%,var(--accent) 72%,var(--logo-edge));background-clip:text;
+  -webkit-text-stroke:1px var(--accent)
+}
+html[data-trainer=signed][data-design] .sign-table button[aria-pressed=true] b,html[data-trainer=signed][data-design] .tile[aria-pressed=true] .art,
+html[data-trainer=signed][data-design] .tile[aria-pressed=true] small{color:inherit}
+/* Без изменения клавиатуры или сетки упражнений. На небольших экранах меню
+   занимает всю доступную ширину шапки и прокручивается по высоте. */
+@media(max-width:760px){
+ html[data-trainer] header nav,html[data-trainer] header .top{gap:7px}
+ html[data-trainer] .palette-control{position:static}
+ html[data-trainer] #palette-panel{left:12px;right:12px;top:calc(100% + 4px);width:auto;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px)}
+ html[data-trainer] .palette-control #design{font-size:13px;padding:8px 10px}
+ html[data-trainer] .palette-control #design::before{width:17px;height:17px}
+ html[data-trainer] header .top .spacer{min-width:0}
+ html[data-trainer=signed] .nav-right{margin-left:auto}
+}
+@media(max-width:400px){
+ html[data-trainer] .trainer-nav .brand-note{display:none}
+ html[data-trainer] .trainer-nav .logo{flex-basis:100%}
+ html[data-trainer] .trainer-nav .palette-control{margin-left:auto}
+ html[data-trainer] .top .logo{flex:1}
+ html[data-trainer] .top .spacer{display:none}
+ html[data-trainer=signed] nav .logo{margin-right:auto}
+ html[data-trainer=signed] .nav-right{flex:1 1 100%;justify-content:flex-end}
+}
