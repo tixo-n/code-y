@@ -1,0 +1,69 @@
+/* Альтернативная палитра главной страницы. Не меняет стили тренажёров. */
+#design{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:44px}
+#design::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:1px solid #878187;background:linear-gradient(135deg,#d9afae 0 49%,#35363b 51% 100%)}
+#design[aria-pressed=true]{background:#e2c0c0;color:#332c30;border-color:#d6b1b2}
+@media(max-width:650px){nav{flex-wrap:wrap}nav button{min-height:44px}nav .logo{margin-right:auto}}
+@media(max-width:400px){nav .logo{flex-basis:100%}nav #theme{flex:1}nav #design{flex:1}nav #season{min-width:44px}}
+
+:root[data-design=powder]{
+  --bg:#24262a;--surface:#303237;--text:#f7f2ef;--muted:#c9c4c5;--line:#535056;
+  --accent:#edbfc2;--active:#dcb4b6;--hero:#2c2d32;--shadow:#13121555;
+  --powder:#d9afae;--silver:#b0b3b9;--action-text:#30262a;
+  --art-bg:#3e3439;--art-end:#493b40;--art-line:#72575d;
+  --visual:#24262a;--visual-grid:#b0b3b917;--visual-ink:#edc7c9;
+}
+:root[data-design=powder][data-theme=light]{
+  --bg:#f4f0eb;--surface:#fffcf8;--text:#303238;--muted:#625c61;--line:#d9d0ce;
+  --accent:#824c59;--active:#34363c;--hero:#f8eae6;--shadow:#58444612;
+  --powder:#d9afae;--silver:#b0b3b9;--action-text:#fffaf6;
+  --art-bg:#f3e1df;--art-end:#ead5d4;--art-line:#e4cccc;
+  --visual:#303238;--visual-grid:#b0b3b91c;--visual-ink:#edc7c9;
+}
+[data-design=powder] header{background:var(--surface)}
+[data-design=powder] nav .logo svg{color:var(--accent)}
+[data-design=powder] nav .logo svg path:last-child{stroke:var(--powder)}
+[data-design=powder] button[aria-pressed=true]:not(#design),[data-design=powder] .cta{color:var(--action-text);background:var(--active);border-color:transparent}
+[data-design=powder] input::placeholder{color:var(--muted);opacity:1}
+[data-design=powder] .hero{
+  background:radial-gradient(ellipse at 10% 105%,#d9afae25,transparent 58%),var(--hero);
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  min-height:430px;gap:clamp(20px,4vw,48px);border-radius:26px;
+}
+[data-design=powder] .hero h1{font-size:clamp(36px,5vw,70px);font-weight:850;letter-spacing:-.055em}
+[data-design=powder] .hero em{color:var(--accent)}
+[data-design=powder] .eyebrow{letter-spacing:.15em}
+[data-design=powder] .cta{box-shadow:0 6px 18px var(--shadow)}
+[data-design=powder] .visual{
+  border-radius:20px;min-height:340px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#d9afae29,transparent 62%),
+    repeating-linear-gradient(0deg,transparent 0 31px,var(--visual-grid) 32px),
+    repeating-linear-gradient(90deg,transparent 0 31px,var(--visual-grid) 32px),var(--visual);
+  border:1px solid #b0b3b938;
+  box-shadow:inset 0 0 44px #17181b44;
+}
+[data-design=powder] .crystal-image{
+  width:min(73%,320px);
+  filter:grayscale(1) sepia(.35) saturate(1.7) hue-rotate(302deg) contrast(1.07) brightness(1.08) drop-shadow(0 16px 21px #16101365);
+}
+[data-design=powder] .f{color:var(--visual-ink);font-size:clamp(15px,1.7vw,23px)}
+[data-design=powder] .f1{left:6%;top:6%}
+[data-design=powder] .f2{right:6%;top:18%}
+[data-design=powder] .f3{right:7%;bottom:4%;font-size:36px}
+[data-design=powder] .math-graph{color:var(--visual-ink);left:6%;bottom:7%;width:23%}
+[data-design=powder] .orbit{width:88%;height:34%;border-color:#e4b7b76b;box-shadow:none}
+[data-design=powder] .orbit-two{width:80%;height:42%;border-color:#b0b3b999}
+[data-design=powder] .benefits{padding:22px 10px}
+[data-design=powder] #topics>h2,[data-design=powder] #catalog>h2{font-weight:800;letter-spacing:-.025em}
+[data-design=powder] .tile{border-radius:18px;box-shadow:0 5px 16px var(--shadow);padding:18px}
+[data-design=powder] .art{background:linear-gradient(145deg,var(--art-bg),var(--art-end));border:1px solid var(--art-line);color:var(--accent);border-radius:12px;min-height:82px}
+[data-design=powder] .tile:hover{box-shadow:0 10px 24px var(--shadow)}
+[data-design=powder] .tile:hover .art{filter:none}
+[data-design=powder] .tag{font-size:12px;letter-spacing:.015em}
+[data-design=powder] .flake{color:#c6c7cf;text-shadow:0 0 3px #8e7c84}
+@media(max-width:650px){
+  [data-design=powder] .hero{grid-template-columns:1fr;min-height:0;gap:24px;padding:24px}
+  [data-design=powder] .hero h1{font-size:clamp(34px,8vw,48px)}
+  [data-design=powder] .visual{min-height:230px}
+  [data-design=powder] .crystal-image{width:min(65%,220px)}
+  [data-design=powder] .f3{font-size:30px}
+}
