@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Таблица умножения — Код Y</title><script>// Общая тема для всех будущих страниц платформы.
+<!doctype html><html lang="ru" data-trainer="standard"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Таблица умножения — Код Y</title><script>// Общая тема для всех будущих страниц платформы.
 function readPref(key){try{return localStorage.getItem(key)}catch{return null}}
 function savePref(key,value){try{localStorage.setItem(key,value)}catch{}}
 function applyTheme(value){document.documentElement.dataset.theme=value;const b=document.getElementById('theme');if(b){b.textContent=value==='dark'?'☀ Светлая':'☾ Тёмная';b.setAttribute('aria-label',value==='dark'?'Включить светлую тему':'Включить тёмную тему')}}
@@ -138,11 +138,11 @@ body.cy-trainer{
 .number-pad [data-key="backspace"]{grid-area:back}.number-pad [data-key="clear"]{grid-area:clear}
 @media(max-width:540px){.number-pad{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"k1 k2 k3 k4" "k5 k6 k7 k8" "k9 k0 back clear";gap:6px;margin:10px auto 12px}.cy-trainer .number-pad button{min-height:50px;font-size:27px}.cy-trainer .number-pad .edit-key{font-size:24px}}
 @media(max-height:820px) and (min-width:741px){.cy-trainer #play{padding:16px!important}.cy-trainer #play .example-card{padding:12px 8px}.cy-trainer #play .example{margin:8px 0 12px;font-size:clamp(40px,6.5vw,68px)}.cy-trainer #play .play-toolbar{margin-bottom:10px}.cy-trainer #play .progress{margin:9px 0 12px}.cy-trainer #play .number-pad button{min-height:57px;font-size:30px}.cy-trainer #play .number-pad{margin:8px auto 12px}.cy-trainer #play .answer-actions button{min-height:48px}}
-</style></head><body class="cy-trainer"><header><nav class="trainer-nav" aria-label="Навигация">
+</style><link rel="stylesheet" href="assets/trainer-palettes.css"><script src="assets/palettes.js?v=2"></script></head><body class="cy-trainer"><header><nav class="trainer-nav" aria-label="Навигация">
 <a class="logo" href="index.html" aria-label="Код Y — на главную"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 4H11L16 13L21 4H29L20 20V28H12V20Z" fill="currentColor"/><path d="M3 4L16 18L29 4M16 18V28" fill="none" stroke="#d5baff" stroke-width="1.2"/></svg> КОД <b>Y</b></a>
 <span class="brand-note">Твоя территория математики</span>
 <a class="trainer-home" href="index.html" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg><span class="home-label">На главную</span></a>
-<button id="theme" type="button" aria-label="Переключить цветовую тему">☀ Светлая</button>
+<button id="theme" type="button" aria-label="Переключить цветовую тему">☀ Светлая</button><div class="palette-control"><button id="design" type="button" aria-expanded="false" aria-controls="palette-panel" aria-label="Палитра">Палитра</button><div id="palette-panel" role="group" aria-labelledby="palette-title" hidden><h2 id="palette-title">Выбери палитру</h2><div class="palette-options" id="palette-options"></div></div></div>
 </nav></header><main class="trainer-main">
 <section class="trainer-heading"><div><h1>Таблица умножения</h1><small>Изучай, тренируйся и проверяй себя</small></div><div class="trainer-meta"><button id="full" type="button">⛶ На весь экран</button></div></section>
 <section id="setup" class="panel module-panel" aria-labelledby="setup-title">
