@@ -70,6 +70,18 @@ body{margin:0;background:radial-gradient(ellipse at 82% 0%,#8251df17,transparent
 .final-score-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:7px 0;gap:12px}
 .final-score-row b{white-space:nowrap}
 @media(max-width:720px){.intro-lab-grid{grid-template-columns:1fr}.thermo-card{padding:10px}.thermo{height:130px}.topic-card-copy .lesson-state{font-size:11px}}
+/* Самостоятельный ввод множества решений */
+#answerWrap{min-width:0}
+#extraAnswers{display:grid;gap:8px;margin-top:8px}
+.solution-row{display:flex;align-items:center;justify-content:center;gap:8px;max-width:470px;margin:auto;width:100%}
+.solution-row .answer{flex:1;min-width:0}
+.solution-row button{flex:none;padding:10px 12px}
+#answerOptions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+#activeAnswerNote{margin:8px 0}
+#answerWrap .answer:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.final-score-row{flex-wrap:wrap}.final-score-row>span:first-child{flex:1;min-width:min(100%,180px)}
+.final-score-row .final-status{font-size:.92em;white-space:normal}
+.final-score-row button{font-size:14px;min-height:44px}
 </style><link rel="stylesheet" href="assets/trainer-palettes.css"><script src="assets/palettes.js?v=2"></script></head>
 <body><header><nav><a class="logo" href="index.html" aria-label="Код Y — на главную"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 4H11L16 13L21 4H29L20 20V28H12V20Z" fill="currentColor"/><path d="M3 4L16 18L29 4M16 18V28" fill="none" stroke="#d5baff" stroke-width="1.2"/></svg> КОД <b>Y</b></a><span class="brand-note">Твоя территория математики</span><div class="nav-right"><button id="board" aria-pressed="false">Доска</button><button id="theme">☀ Светлая</button><div class="palette-control"><button id="design" type="button" aria-expanded="false" aria-controls="palette-panel" aria-label="Палитра">Палитра</button><div id="palette-panel" role="group" aria-labelledby="palette-title" hidden><h2 id="palette-title">Выбери палитру</h2><div class="palette-options" id="palette-options"></div></div></div><a class="home" href="index.html" title="На главную" aria-label="На главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg><span>На главную</span></a></div></nav></header>
 <main>
@@ -91,7 +103,7 @@ body{margin:0;background:radial-gradient(ellipse at 82% 0%,#8251df17,transparent
 <div class="grid2"><div class="field"><label for="level">Уровень</label><select id="level"><option value="1">Базовый · небольшие целые</option><option value="2">Продвинутый · десятичные и целые</option><option value="3">Сложный · дроби и смешанные числа</option><option value="4">Эксперт · несколько действий</option></select></div><div class="field"><label for="count">Количество заданий</label><select id="count"><option>10</option><option>15</option><option>20</option><option>30</option></select></div></div>
 <div id="levelNote" class="note"></div>
 <div id="kindField" class="field"><label for="kind">Тип ответа</label><select id="kind"><option value="value">Вычислить результат</option><option value="sign">Определить только знак</option><option value="mixed">Знак и вычисления вперемешку</option></select></div><button id="start" class="primary">Начать →</button></div></section>
-<section id="trainScreen" class="stack" hidden><div class="row between"><button id="backSettings">← К уроку</button><span id="sessionLabel" class="muted"></span><button id="finishEarly">Завершить</button></div><div class="row between"><h2 id="trainTitle"></h2><span id="counter"></span></div><div class="progress" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100"><div id="progressBar"></div></div><div id="studyRule" class="rule" hidden></div><div id="studyLabEntry" class="row" hidden><button id="openStudyLab" type="button">Лаборатория урока →</button></div><div class="train-layout"><div class="panel stack"><div id="prompt" class="muted center"></div><div id="expression" class="math center"></div><div id="studyVisual" hidden></div><div id="studyStep" hidden class="rule stack"></div><div id="answerWrap" class="center"><label for="answer" class="note">Ответ</label><div><input id="answer" class="answer" autocomplete="off" spellcheck="false" maxlength="60" placeholder="?" inputmode="none"></div><div id="answerNote" class="note"></div></div><div id="choices" class="choice-list" hidden></div><div id="feedback" class="status" role="status" aria-live="polite"></div><div id="hintBox" class="rule" hidden></div><div id="explanation" class="rule" hidden></div><div class="row"><button id="hint">Подсказка</button><button id="skip">Пропустить</button><button id="check" class="primary" style="flex:1">Проверить</button><button id="next" class="primary" style="flex:1" hidden>Дальше →</button></div></div><aside id="keyPanel" class="panel stack"><div class="muted">Клавиатура</div><div id="keys" class="keys"></div><div class="note">Можно вводить ответ с обычной клавиатуры. Enter — проверить или перейти дальше.</div></aside></div></section>
+<section id="trainScreen" class="stack" hidden><div class="row between"><button id="backSettings">← К уроку</button><span id="sessionLabel" class="muted"></span><button id="finishEarly">Завершить</button></div><div class="row between"><h2 id="trainTitle"></h2><span id="counter"></span></div><div class="progress" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100"><div id="progressBar"></div></div><div id="studyRule" class="rule" hidden></div><div id="studyLabEntry" class="row" hidden><button id="openStudyLab" type="button">Лаборатория урока →</button></div><div class="train-layout"><div class="panel stack"><div id="prompt" class="muted center"></div><div id="expression" class="math center"></div><div id="studyVisual" hidden></div><div id="studyStep" hidden class="rule stack"></div><div id="answerWrap" class="center"><label for="answer" class="note">Ответ</label><div><input id="answer" class="answer" autocomplete="off" spellcheck="false" maxlength="60" placeholder="?" inputmode="none"></div><div id="extraAnswers" hidden></div><div id="answerOptions" hidden><button type="button" id="addAnswer">+ Добавить ответ</button><button type="button" id="noSolutions" aria-pressed="false">Решений нет</button></div><div id="activeAnswerNote" class="note" hidden>Если решений несколько, добавь отдельное поле для каждого. Если решений нет, выбери соответствующую кнопку.</div><div id="answerNote" class="note"></div></div><div id="choices" class="choice-list" hidden></div><div id="feedback" class="status" role="status" aria-live="polite"></div><div id="hintBox" class="rule" hidden></div><div id="explanation" class="rule" hidden></div><div class="row"><button id="hint">Подсказка</button><button id="skip">Пропустить</button><button id="check" class="primary" style="flex:1">Проверить</button><button id="next" class="primary" style="flex:1" hidden>Дальше →</button></div></div><aside id="keyPanel" class="panel stack"><div class="muted">Клавиатура</div><div id="keys" class="keys"></div><div class="note">Можно вводить ответ с обычной клавиатуры. Enter — проверить или перейти дальше.</div></aside></div></section>
 <section id="resultScreen" class="stack" hidden><div class="row between"><button data-go="settings">← К уроку</button><button data-go="home">Все уроки</button></div><div class="panel stack"><div class="eyebrow">Результаты</div><h2 id="resultTitle"></h2><div id="resultScore" class="math"></div><p id="resultSummary" class="muted"></p><div class="row"><button id="repair" class="primary">Работа над ошибками</button><button id="repeat">Новая тренировка</button><button id="nextLesson" hidden>Следующий урок →</button></div></div><div id="finalBreakdown" class="panel stack" hidden></div><div id="review" class="panel stack"></div></section>
 <section id="labScreen" class="stack" hidden><div class="row between"><button id="backLab">← Вернуться к изучению</button></div><div class="stack topic-heading"><div id="labTopic" class="eyebrow"></div><h2 id="labTitle">Лаборатория чисел</h2></div><div class="lab-nav" id="labTabs"><button data-lab="intro">Числа со знаком</button><button data-lab="compare">Сравнение</button><button data-lab="mirror">Зеркало чисел</button><button data-lab="module">Модуль</button><button data-lab="jump">Прыжки по прямой</button><button data-lab="signs">Правила знаков</button></div>
 <div id="introLab" class="panel stack" hidden><h3>Числа вокруг нуля</h3><p>Представь термометр: ниже 0 °C — мороз, выше 0 °C — тепло. Передвигай ползунок и наблюдай, где число окажется на координатной прямой.</p><div class="intro-lab-grid"><div class="thermo-card"><div class="thermo"><span class="thermo-label top">+10°</span><span class="thermo-label middle">0°</span><span class="thermo-label bottom">−10°</span><div class="thermo-track"><span id="thermoFill"></span><span class="thermo-zero"></span></div></div><div><div id="introValue" class="lab-value"></div><p id="introKind"></p></div></div><div class="stack"><div class="axis-wrap"><svg id="introAxis" viewBox="0 0 760 220" class="axis" role="img"></svg></div><label for="introRange">Температура</label><input id="introRange" type="range" min="-10" max="10" value="-4"><div class="row"><button data-temp="-5">−5 °C</button><button data-temp="0">0 °C</button><button data-temp="5">+5 °C</button></div></div></div><div id="introRule" class="rule" role="status"></div></div>
@@ -128,7 +140,7 @@ const operand=(a,l,m=false)=>sign(a)<0?'('+math(a,l,m)+')':math(a,l,m);
 const signText=a=>sign(a)>0?'+':sign(a)<0?'−':'0';
 const topics=[
 {n:'Противоположные числа',rule:'Противоположные ненулевые числа расположены на одинаковом расстоянии от нуля по разные стороны. У них разные знаки. Ноль противоположен самому себе.',types:['opp','opp0','oppNeg','pairYes','pairNo','double','unknown','pointOpp']},
-{n:'Модуль числа',rule:'Модуль числа — расстояние от точки до нуля. Модуль неотрицателен: |−a| = |a|. Модуль нуля равен нулю.',types:['absNeg','absPos','abs0','cmpLess','cmpGreater','cmpEqual','absEq','absEq0','numAbs']},
+{n:'Модуль числа',rule:'Модуль числа — расстояние от точки до нуля. Модуль неотрицателен: |−a| = |a|. Модуль нуля равен нулю. Уравнение |x| = a при a > 0 имеет два решения, при a = 0 — одно, при a < 0 решений нет.',types:['absNeg','absPos','abs0','cmpLess','cmpGreater','cmpEqual','absEq','absEq','absEq0','absEqNeg']},
 {n:'Сложение с одинаковыми знаками',rule:'Для двух положительных или двух отрицательных чисел сложи модули слагаемых и поставь их общий знак. Ноль не является ни положительным, ни отрицательным. Прибавление нуля не меняет число.',types:['addPP','addNN','addNN','addPP','addNN']},
 {n:'Сложение с разными знаками',rule:'Вычти меньший модуль из большего и поставь знак слагаемого с большим модулем. Сумма противоположных чисел равна нулю.',types:['addNPn','addNPp','addPNn','addPNp','addCancelN','addCancelP']},
 {n:'Сложение любых чисел',rule:'Сначала сравни знаки. Одинаковые: сложи модули, разные: вычти меньший модуль из большего. При равных модулях и разных знаках сумма равна нулю. Прибавление нуля не меняет число.',types:['addNN','addPP','addNPn','addNPp','addPNn','addPNp','addCancelN','addCancelP','addZeroA','addZeroB']},
@@ -137,7 +149,7 @@ const topics=[
 {n:'Деление чисел',rule:'При делении ненулевых чисел с одинаковыми знаками результат положительный, с разными — отрицательный. Раздели модули. Ноль делить на ненулевое число можно, на ноль делить нельзя.',types:['divPP','divNN','divNP','divPN','divZero','divOne','divMinusOne','divSelf','divOpp','divUndefined']},
 {n:'Все действия с числами',rule:'Сначала действия в скобках, затем умножение и деление, потом сложение и вычитание. Действия одной ступени выполняй слева направо.',types:['addNN','addNPp','addCancelN','subPN','subNN','mulNN','mulNP','divNP','divNN','divZero']},
 {n:'Положительные и отрицательные числа',rule:'Положительные числа больше нуля, отрицательные — меньше нуля. На координатной прямой положительные числа справа от нуля, отрицательные — слева. Ноль не относится ни к тем, ни к другим.',types:['whichPos','whichNeg','whichZero','tempCold','tempWarm','point','floor','below','above','choosePos','chooseNeg']},
-{n:'Сравнение чисел',rule:'Из двух чисел больше то, которое расположено правее на координатной прямой. Любое положительное число больше нуля, а любое отрицательное — меньше. Из двух отрицательных чисел больше то, которое ближе к нулю.',types:['cmpPP','cmpNN','cmpNP','cmpPN','cmpZeroN','cmpZeroP','cmpEqual','cmpNNrev','cmpNP','cmpPN']},
+{n:'Сравнение чисел',rule:'Из двух чисел больше то, которое расположено правее на координатной прямой. Любое положительное число больше нуля, а любое отрицательное — меньше. Из двух отрицательных чисел больше то, которое ближе к нулю.',types:['cmpPP','cmpNN','cmpNP','cmpPN','cmpZeroN','cmpZeroP','cmpEqual','cmpNNrev','numAbs','cmpNP','cmpPN']},
 {n:'Итоговая проверка знаний',rule:'Самостоятельно выполни задания по всем изученным урокам.',types:[]}
 ];
 const lessonOrder=[9,0,1,10,2,3,4,5,6,7,8,11],lessonNumber=t=>lessonOrder.indexOf(t)+1;
@@ -173,7 +185,7 @@ function foundation(t,l,type){
   if(type==='whichPos'||type==='whichNeg'||type==='whichZero'){
    const a=type==='whichPos'?u:type==='whichNeg'?neg(u):F(0);expr=m(a);prompt='Какое это число?';choices=resultChoices;correct=resultKind(a);hint='Сравни число с нулём.';explain=sign(a)>0?'Число больше нуля, значит, положительное.':sign(a)<0?'Число меньше нуля, значит, отрицательное.':'Ноль не является ни положительным, ни отрицательным.';
   }else if(type==='point'){
-   r=F(sg*n);if(n>8)r=F(sg*rand(1,8));expr='A';prompt='Определи координату точки A';visual={mode:'point',n:Number(r.n)};hint='От нуля считай единичные отрезки: вправо положительные, влево отрицательные.';explain='Координата точки A: '+m(r)+'.';
+   r=F(rand(-8,8));expr='A';prompt='Определи координату точки A';visual={mode:'point',n:Number(r.n)};hint='От нуля считай единичные отрезки: вправо положительные, влево отрицательные.';explain='Координата точки A: '+m(r)+'.';
   }else if(type==='choosePos'||type==='chooseNeg'){
    const a=type==='choosePos'?u:neg(u),b=neg(a);prompt=type==='choosePos'?'Выбери положительное число':'Выбери отрицательное число';expr='';choices=shuffle([plain(a,l),plain(b,l),'0']);correct=plain(a,l);hint='Положительные числа справа от нуля, отрицательные — слева.';explain='Подходит '+m(a)+'.';
   }else{
@@ -181,13 +193,36 @@ function foundation(t,l,type){
    expr=type==='tempCold'?n+' °C ниже нуля':type==='tempWarm'?n+' °C выше нуля':type==='floor'?n+' '+(n%100>=11&&n%100<=14?'этажей':n%10===1?'этаж':n%10>=2&&n%10<=4?'этажа':'этажей')+' '+(below?'ниже':'выше')+' уровня 0':n+' м '+(below?'ниже':'выше')+' уровня моря';hint='Ниже выбранного нуля — отрицательное число, выше — положительное.';explain='Относительно нуля это '+m(r)+'.';
   }
  }else{
-  let b=v;while(eq(u,b))b=magnitude(l);
+  if(type==='numAbs'){
+    const a=pick([u,neg(u),F(0)]),b=abs(a);expr=m(a)+' ◇ |'+m(a)+'|';prompt='Выбери знак сравнения';choices=['<','=','>'];correct=cmp(a,b)<0?'<':'=';hint='Сначала вычисли модуль, затем сравни числа.';explain='Модуль числа '+m(a)+' равен '+m(b)+'. Сравним: '+m(a)+' '+esc(correct)+' '+m(b)+'.';
+   }else{
+   let b=v;while(eq(u,b))b=magnitude(l);
   let a=u,hi=cmp(u,b)>0?u:b,lo=eq(hi,u)?b:u;
   const pairs={cmpPP:[u,b],cmpNN:[neg(hi),neg(lo)],cmpNNrev:[neg(lo),neg(hi)],cmpNP:[neg(u),b],cmpPN:[u,neg(b)],cmpZeroN:pick([[F(0),neg(u)],[neg(u),F(0)]]),cmpZeroP:pick([[F(0),u],[u,F(0)]]),cmpEqual:[p,p]};
   [a,b]=pairs[type];expr=m(a)+' ◇ '+m(b);prompt='Выбери знак сравнения';choices=['<','=','>'];correct=cmp(a,b)<0?'<':cmp(a,b)>0?'>':'=';hint='Правее на координатной прямой — больше. Два отрицательных числа: больше то, которое ближе к нулю.';explain=eq(a,b)?'Оба числа равны.':(m(a)+' '+esc(correct)+' '+m(b)+'. '+(sign(a)<0&&sign(b)<0?'Из двух отрицательных чисел больше то, которое ближе к нулю.':'Большее число находится правее на прямой.'));
   if(a.d===1n&&b.d===1n&&abs(a).n<=10n&&abs(b).n<=10n)visual={mode:'compare',a:Number(a.n),b:Number(b.n)};
+   }
  }
- return {t,l,type,kind:'value',r,expr,prompt,choices,correct,explain,hint,step:null,visual,key:prompt+'|'+expr.replace(/<[^>]*>/g,'')+'|'+(visual?.mode==='point'?visual.n:choices?choices.slice().sort().join(','):'')};
+ return {t,l,type,kind:'value',r,expr,prompt,choices,correct,explain,hint,step:null,visual,key:prompt+'|'+markupKey(expr)+'|'+(visual?.mode==='point'?visual.n:choices?choices.slice().sort().join(','):'')};
+}
+function combinedExpression(l,type,kind){
+ const n=()=>{let a=l===1?F(rand(1,8)):l===2?F(rand(2,45),10):F(rand(1,8),pick([2,3,4,5,6,8]));return pick([a,neg(a)])};
+ const a=n(),b=n(),c=n(),d=n(),e=n(),mixed=l===3&&Math.random()<.5,m=x=>math(x,l,mixed),o=x=>operand(x,l,mixed),op=(x,s,y)=>m(x)+' '+s+' '+o(y);
+ let expr,steps=[],values=[];
+ const record=(x,s,y)=>{const r=calc(x,s,y);steps.push(op(x,s,y)+' = '+m(r));values.push(r);return r};
+ const shape=rand(0,l===1?5:8);
+ if(shape===0){expr=m(a)+' + '+o(b)+' · '+o(c);const x=record(b,'·',c);record(a,'+',x)}
+ else if(shape===1){expr='('+op(a,'+',b)+') · '+o(c);const x=record(a,'+',b);record(x,'·',c)}
+ else if(shape===2){expr=m(a)+' − '+o(b)+' · '+o(c);const x=record(b,'·',c);record(a,'−',x)}
+ else if(shape===3){const p=mul(b,c);expr=o(p)+' : '+o(b)+' + '+o(a);const x=record(p,':',b);record(x,'+',a)}
+ else if(shape===4){const p=mul(b,c);expr=m(a)+' − '+o(p)+' : '+o(b);const x=record(p,':',b);record(a,'−',x)}
+ else if(shape===5){expr=m(a)+' − ('+op(b,'+',c)+')';const x=record(b,'+',c);record(a,'−',x)}
+ else if(shape===6){expr='('+op(a,'−',b)+') · '+o(c)+' + '+o(d);const x=record(a,'−',b),y=record(x,'·',c);record(y,'+',d)}
+ else if(shape===7){const p=mul(d,e);expr=o(a)+' · '+o(b)+' − '+o(p)+' : '+o(e);const x=record(a,'·',b),y=record(p,':',e);record(x,'−',y)}
+ else {expr=m(a)+' + '+o(b)+' − '+o(c)+' · '+o(d);const x=record(c,'·',d),y=record(a,'+',b);record(y,'−',x)}
+ const r=values.at(-1),first=values[0],hint='Сначала скобки, затем умножение и деление, потом сложение и вычитание. Действия одной ступени выполняй слева направо.';
+ const step={q:'Чему равен результат первого действия?',choices:shuffle([first,add(first,F(1)),sub(first,F(1))].map(x=>plain(x,l))),correct:plain(first,l),why:hint};
+ return {t:8,l,type,kind,r,expr,prompt:kind==='sign'?'Какой будет результат?':'Вычисли',choices:kind==='sign'?resultChoices:null,correct:kind==='sign'?resultKind(r):null,step,visual:null,hint,explain:steps.map((x,i)=>(i+1)+') '+x).join('<br>'),key:'arithmetic|'+markupKey(expr)};
 }
 function fullExpression(type,kind){
  const n=()=>rand(1,6)*pick([-1,1]),a=n(),b=n(),c=n(),d=n(),e=n(),k=n(),O=v=>v<0?'('+fmt(v)+')':fmt(v),S=fmt;
@@ -200,22 +235,27 @@ function fullExpression(type,kind){
  if(s===4){first=b*c;expr=S(a)+' + '+O(b)+' · '+O(c)+' − '+O(d);values=[first,a+first,a+first-d];steps=[S(b)+' · '+O(c),S(a)+' + '+O(first),S(a+first)+' − '+O(d)];}
  if(s===5){first=a+b;expr='('+S(a)+' + '+O(b)+') · ('+S(c)+' − '+O(d)+')';values=[first,c-d,first*(c-d)];steps=[S(a)+' + '+O(b),S(c)+' − '+O(d),S(first)+' · '+O(c-d)];}
  const r=F(values.at(-1)),step={q:'Чему равен результат первого действия?',choices:shuffle([S(first),S(first-1),S(first+1)]),correct:S(first),why:s===4?'Сначала выполняем умножение.':'Сначала вычисляем выражение в первых скобках.'};
- return {t:8,l:4,type,kind,r,expr,prompt:kind==='sign'?'Какой будет результат?':'Вычисли',choices:kind==='sign'?resultChoices:null,correct:kind==='sign'?resultKind(r):null,step,visual:null,hint:'Сначала скобки, затем умножение и деление, потом сложение и вычитание. Действия одной ступени выполняй слева направо.',explain:steps.map((x,i)=>(i+1)+') '+x+' = '+S(values[i])).join('<br>'),key:'arithmetic|'+expr};
+ return {t:8,l:4,type,kind,r,expr,prompt:kind==='sign'?'Какой будет результат?':'Вычисли',choices:kind==='sign'?resultChoices:null,correct:kind==='sign'?resultKind(r):null,step,visual:null,hint:'Сначала скобки, затем умножение и деление, потом сложение и вычитание. Действия одной ступени выполняй слева направо.',explain:steps.map((x,i)=>(i+1)+') '+x+' = '+S(values[i])).join('<br>'),key:'arithmetic|'+markupKey(expr)};
 }
 function gen(t,l,type,kind='value'){
- if(t===9||t===10)return foundation(t,l,type);if(t===8&&l===4)return fullExpression(type,kind);
- let u=magnitude(l),v=magnitude(l),p=pick([u,neg(u)]),r=null,expr='',prompt='Вычисли',explain='',hint='',choices=null,correct=null,step=null,visual=null,mixed=l===3&&Math.random()<.55,m=x=>math(x,l,mixed),opnd=x=>operand(x,l,mixed);
+ if(t===9||t===10)return foundation(t,l,type);if(t===8)return l===4?fullExpression(type,kind):combinedExpression(l,type,kind);
+ let u=magnitude(l),v=magnitude(l),p=pick([u,neg(u)]),r=null,expr='',prompt='Вычисли',explain='',hint='',choices=null,correct=null,step=null,visual=null,solutions=null,mixed=l===3&&Math.random()<.55,m=x=>math(x,l,mixed),opnd=x=>operand(x,l,mixed);
  if(t===0){
   if(type==='pointOpp')p=F(rand(1,8)*pick([-1,1]));if(type==='opp0')p=F(0);if(type==='oppNeg')p=neg(u);
   r=neg(p);prompt='Запиши число, противоположное данному';expr=m(p);hint='Найди число на том же расстоянии от нуля по другую сторону. Для нуля получится ноль.';explain=sign(p)?'Противоположное числу '+m(p)+' — '+m(r)+'. Числа находятся по разные стороны от нуля на одинаковом расстоянии.':'Ноль противоположен самому себе.';
   if(type==='pairYes'||type==='pairNo'){let q=type==='pairYes'?neg(p):pick([p,sign(p)>0?v:neg(v)]);if(type==='pairNo'&&eq(q,neg(p)))q=p;expr=m(p)+' и '+m(q);prompt='Эти числа противоположные?';choices=['Да','Нет'];correct=eq(q,neg(p))?'Да':'Нет';r=null;explain=correct==='Да'?'Да. Числа расположены симметрично относительно нуля.':'Нет. Число, противоположное первому, — '+m(neg(p))+'.'}
   if(type==='double'){p=neg(u);r=neg(p);expr='−'+opnd(p);prompt='Запиши значение выражения';explain='Минус перед скобками означает противоположное число: −'+opnd(p)+' = '+m(r)+'.'}
-  if(type==='unknown'){expr='−x = '+m(p);prompt='Найди x';explain='Если −x = '+m(p)+', то x — число, противоположное '+m(p)+': '+m(r)+'.'}
+  if(type==='unknown'){expr='−x = '+m(p);prompt='Найди все решения уравнения';solutions=[r];explain='Если −x = '+m(p)+', то x — число, противоположное '+m(p)+': '+m(r)+'.'}
   if(type==='pointOpp'){prompt='Найди число, противоположное координате точки A';expr='A';visual={mode:'point',n:Number(p.n)}}else if(p.d===1n&&abs(p).n<=15n&&['opp','opp0','oppNeg'].includes(type))visual={mode:'mirror',n:Number(p.n)};
  }else if(t===1){
   if(type==='absNeg')p=neg(u);if(type==='absPos')p=u;if(type==='abs0')p=F(0);r=abs(p);expr='|'+m(p)+'|';hint='Модуль — расстояние от числа до нуля, оно не может быть отрицательным.';explain='Расстояние от '+m(p)+' до нуля равно '+m(r)+'.';
   if(type.startsWith('cmp')||type==='numAbs'){let q;if(type==='numAbs'){p=pick([neg(u),u,F(0)]);q=abs(p);expr=m(p)+' ◇ |'+m(p)+'|';correct=cmp(p,q)<0?'<':'='}else{while(eq(u,v))v=magnitude(l);let hi=cmp(u,v)>0?u:v,lo=eq(hi,u)?v:u;p=neg(type==='cmpLess'?lo:hi);q=type==='cmpEqual'?abs(p):type==='cmpLess'?hi:lo;expr='|'+m(p)+'| ◇ |'+m(q)+'|';correct=cmp(abs(p),abs(q))<0?'<':eq(abs(p),abs(q))?'=':'>'}prompt='Выбери знак сравнения';choices=['<','=','>'];r=null;explain='После вычисления модулей получаем: '+(type==='numAbs'?m(p):m(abs(p)))+' '+esc(correct)+' '+m(abs(q))+'.'}
-  if(type==='absEq0'){expr='|x| = 0';prompt='Найди x';r=F(0);explain='Только ноль находится от нуля на расстоянии 0.';}else if(type==='absEq'){p=u;expr='|x| = '+m(p);prompt='Какие числа подходят?';choices=['Только положительное','Только отрицательное','Два противоположных'];correct=choices[2];r=null;explain='Подходят два числа: '+m(p)+' и '+m(neg(p))+'. Они находятся на одинаковом расстоянии от нуля.'}
+  if(['absEq','absEq0','absEqNeg'].includes(type)){
+    p=type==='absEq0'?F(0):type==='absEqNeg'?neg(u):u;expr='|x| = '+m(p);prompt='Найди все решения уравнения';r=null;
+    solutions=sign(p)<0?[]:sign(p)===0?[F(0)]:[neg(p),p];
+    hint='Модуль — расстояние до нуля. Какие точки могут находиться на таком расстоянии?';
+    explain=sign(p)<0?'Модуль не может быть отрицательным. Решений нет.':sign(p)===0?'Только ноль находится от нуля на расстоянии 0.':'Подходят два числа: '+m(neg(p))+' и '+m(p)+'. Они находятся на одинаковом расстоянии от нуля.';
+   }
  if(p.d===1n&&abs(p).n<=15n&&['absNeg','absPos','abs0'].includes(type))visual={mode:'module',n:Number(p.n)};
  }else{
   let {a,b,o,res}=operation(type,l);r=res;expr=m(a)+' '+o+' '+opnd(b);hint=o==='−'?'Замени вычитание сложением противоположного числа.':o==='+'?'Сравни знаки, затем модули.':o===':'?'Проверь, не равен ли делитель нулю. Затем сравни знаки и раздели модули.':'Проверь, есть ли ноль, затем сравни знаки и умножь модули.';
@@ -236,7 +276,13 @@ function gen(t,l,type,kind='value'){
   if(!r){prompt='Что можно сказать о выражении?';choices=['Равно 0','Не определено','Равно 1'];correct='Не определено'}
   else if(kind==='sign'){prompt='Какой будет результат?';choices=resultChoices;correct=resultKind(r);if(step?.q==='Каким будет результат?')step=null}
  }
- return {t,l,type,kind,expr,prompt,r,choices,correct,explain,hint,step,visual,key: t===0&&type==='pointOpp'?prompt+'|'+visual.n:(t>=2?'arithmetic':prompt)+'|'+expr.replace(/<[^>]*>/g,'')};
+ return {t,l,type,kind,expr,prompt,r,solutions,choices,correct,explain,hint,step,visual,key: t===0&&type==='pointOpp'?prompt+'|'+visual.n:(t>=2?'arithmetic':prompt)+'|'+markupKey(expr)};
+}
+function markupKey(html){
+ return html.replace(/<span class="num">((?:[^<]|<span class="frac"><span>\d+<\/span><span>\d+<\/span><\/span>)*)<\/span>/g,(_,v)=>{
+  const raw=v.replace(/<span class="frac"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,'$1/$2'),r=parse(raw);
+  return r?String(r.n)+(r.d===1n?'':'/'+r.d):raw;
+ }).replace(/<[^>]*>/g,'').replace(/\s+/g,'').replace(/−/g,'-');
 }
 function build(t,l,count,kind){if(t===11)return buildFinal(l,count);let types=topics[t].types,q=[],seen=new Set();while(q.length<count){let cycle=shuffle(types);for(let type of cycle){if(q.length===count)break;let k=kind==='mixed'?(q.length%2===0?'sign':'value'):kind;let task;for(let i=0;i<80;i++){task=gen(t,l,type,k);if(!seen.has(task.key))break}if(seen.has(task.key)){// Fixed zero concepts are meaningful once; fill from other templates.
  for(let i=0;i<120;i++){task=gen(t,l,pick(types),k);if(!seen.has(task.key))break}}
@@ -246,8 +292,8 @@ function buildFinal(l,count){
  for(let offset=0;offset<count;offset+=list.length){
   for(const t of shuffle(list).slice(0,Math.min(list.length,count-offset))){
    const level=l===4&&!arithmetic(t)?1:l;
-   let q;for(let i=0;i<120;i++){q=gen(t,level,pick(topics[t].types),'value');if(!seen.has(q.key+'|'+t))break}
-   if(seen.has(q.key+'|'+t))throw Error('Недостаточно уникальных заданий');seen.add(q.key+'|'+t);tasks.push(q);
+   let q;for(let i=0;i<120;i++){q=gen(t,level,pick(topics[t].types),'value');if(!seen.has(q.key))break}
+   if(seen.has(q.key))throw Error('Недостаточно уникальных заданий');seen.add(q.key);tasks.push(q);
   }
  }
  return shuffle(tasks);
@@ -270,10 +316,10 @@ const topicLabs=[
 ];
 const lessonGuide=[
 {intro:'Посмотри на числа 3 и −3. Они находятся на одинаковом расстоянии от нуля, но с разных сторон. Такие числа называются противоположными.',examples:[['К числу 5 противоположно −5','Слева и справа от нуля на 5 единиц.'],['К числу −7 противоположно 7','Меняем знак числа.'],['К нулю противоположен 0','Он не перемещается при отражении.']]},
-{intro:'Модуль показывает не направление, а расстояние до нуля. Длина не бывает отрицательной.',examples:[['|−6| = 6','От точки −6 до нуля 6 единиц.'],['|4| = 4','От точки 4 до нуля 4 единицы.'],['|0| = 0','Ноль находится на расстоянии 0 от самого себя.']]},
+{intro:'Модуль показывает не направление, а расстояние до нуля. Длина не бывает отрицательной.',examples:[['|−6| = 6','От точки −6 до нуля 6 единиц.'],['|4| = 4','От точки 4 до нуля 4 единицы.'],['|0| = 0','Ноль находится на расстоянии 0 от самого себя.'],['|x| = 5','Два числа находятся на расстоянии 5 от нуля: −5 и 5. Введи первое число, затем нажми «Добавить ответ» и введи второе.'],['|x| = 0','Только 0 находится на расстоянии 0 от нуля. Достаточно одного поля.'],['|x| = −5','Расстояние не может быть отрицательным. Выбери «Решений нет».']]},
 {intro:'На координатной прямой два положительных слагаемых направляют нас вправо, два отрицательных — влево. Поэтому длины складываются, а направление сохраняется.',examples:[['(−3) + (−4) = −7','Сложим модули: 3 + 4 = 7. Оба числа отрицательные, значит, ответ −7.'],['3 + 4 = 7','Оба числа положительные: ответ 7.']]},
 {intro:'Разные знаки означают движения в противоположные стороны. Часть пути компенсируется; остаётся направление более длинного движения.',examples:[['−7 + 3 = −4','7 − 3 = 4; больше модуль у −7, ответ отрицательный.'],['−3 + 7 = 4','7 − 3 = 4; больше модуль у 7, ответ положительный.'],['−5 + 5 = 0','Движения компенсируют друг друга.']]},
-{intro:'Сначала посмотри на знаки. Если есть ноль, второе число не изменяется. Если знаки одинаковые — складываем модули, если разные — вычитаем меньший из большего.',examples:[['−2 + (−6) = −8','Одинаковые знаки: 2 + 6 = 8, знак −.'],['5 + (−8) = −3','Разные знаки: 8 − 5 = 3, знак −.'],['−4 + 0 = −4','Прибавление нуля не меняет число.']]},
+{intro:'Сначала посмотри на знаки. Если одно из слагаемых равно нулю, сумма равна другому слагаемому. Если знаки одинаковые — складываем модули, если разные — вычитаем меньший из большего.',examples:[['−2 + (−6) = −8','Одинаковые знаки: 2 + 6 = 8, знак −.'],['5 + (−8) = −3','Разные знаки: 8 − 5 = 3, знак −.'],['−4 + 0 = −4','Прибавление нуля не меняет число.']]},
 {intro:'Вычитание — это прибавление числа, противоположного вычитаемому. Меняем знак только у второго числа и заменяем вычитание сложением.',examples:[['7 − 3 = 7 + (−3) = 4','Вычитаем положительное число.'],['7 − (−3) = 7 + 3 = 10','Вычитаем отрицательное число.'],['−7 − 3 = −7 + (−3) = −10','Сначала заменяем вычитание, затем складываем.'],['−7 − (−3) = −7 + 3 = −4','Знак первого числа не меняем.']]},
 {intro:'Умножение положительного целого числа на отрицательное можно представить как сложение: 3 · (−2) = (−2) + (−2) + (−2). В лаборатории узнаем, почему произведение двух отрицательных чисел положительное.',examples:[['3 · (−2) = −6','Знаки разные; 3 · 2 = 6, ответ −6.'],['(−3) · (−2) = 6','Знаки одинаковые; 3 · 2 = 6, ответ положительный.'],['−5 · 0 = 0','При умножении на ноль получается ноль.']]},
 {intro:'Деление — действие, обратное умножению. Чтобы найти −12 : (−3), ищем число, которое при умножении на −3 даёт −12.',examples:[['−12 : (−3) = 4','Проверка: 4 · (−3) = −12.'],['12 : (−3) = −4','Проверка: (−4) · (−3) = 12.'],['0 : (−4) = 0','Проверка: 0 · (−4) = 0. На ноль делить нельзя.']]},
@@ -323,7 +369,7 @@ function settingsChanged(){
  $('settingsHeading').textContent=learn?'Пробую сам':mode==='practice'?'Настройки тренировки':'Настройки проверки';
  $('start').textContent=learn?'К заданиям с объяснением →':mode==='practice'?'Начать тренировку →':'Начать проверку →';
  show('kindField',arithmetic(t));
- $('levelNote').textContent=final?'Все 11 уроков представлены поровну; при экспертном уровне простые понятия проверяются на базовом уровне.':!expert(t)?'Три уровня: усложняем числа, не смешивая новые правила.':t===8?'Уровни 1–3 повторяют отдельные операции; эксперт — выражения с тремя и четырьмя действиями.':'На уровне «Эксперт» — два действия в пределах урока.'
+ $('levelNote').textContent=final?'Все 11 уроков представлены поровну. 11 заданий — экспресс-проверка; 22 или 33 помогают точнее найти пробелы. На экспертном уровне простые понятия проверяются на базовом уровне.':!expert(t)?'Три уровня: усложняем числа, не смешивая новые правила.':t===8?'Базовый — два действия с целыми числами; продвинутый и сложный — два-три действия с дробями; эксперт — три-четыре действия.':'На уровне «Эксперт» — два действия в пределах урока.'
 }
 $('level').onchange=settingsChanged;
 function openTopicLab(from){
@@ -346,34 +392,94 @@ function begin(tasks,config,repair=false){session={tasks,config,repair,i:0,recor
 $('start').onclick=()=>{let t=+$('topic').value,l=+$('level').value,count=+$('count').value,kind=arithmetic(t)?$('kind').value:'value';try{begin(build(t,l,count,kind),{t,l,count,kind,mode})}catch(e){alert('Не удалось создать тренировку. '+e.message)}};
 function task(){return session.tasks[session.i]}
 function updateProgress(){let v=Math.round(session.records.length/session.tasks.length*100);$('progressBar').style.width=v+'%';$('progressBar').parentElement.setAttribute('aria-valuenow',v);$('counter').textContent='Задание '+Math.min(session.i+1,session.tasks.length)+' из '+session.tasks.length}
-function renderTask(){let q=task(),learn=session.config.mode==='learn',test=session.config.mode==='test';Object.assign(session,{attempts:0,usedHint:false,hadError:false,locked:false,selected:null,stepDone:!learn||!q.step,stepError:false,firstWrong:null,stepFailures:0});$('trainTitle').textContent=session.repair?'Работа над ошибками':topics[session.config.t].n;$('sessionLabel').textContent=session.repair?'Повторение':modes.find(x=>x[0]===session.config.mode)[1];updateProgress();show('studyLabEntry',learn);show('studyRule',learn);$('studyRule').innerHTML='<b>Правило.</b> '+topics[q.t].rule;$('prompt').textContent=q.prompt;$('expression').innerHTML=q.expr;show('studyVisual',false);show('studyStep',!session.stepDone);if(!session.stepDone)renderStudyStep();$('answer').value='';$('answer').disabled=false;$('feedback').textContent='';$('feedback').className='status';show('hintBox',false);show('explanation',false);show('hint',!learn&&!test);show('skip',true);show('check',true);show('next',false);$('check').textContent=test?'Сохранить ответ':'Проверить';$('check').disabled=false;$('hint').disabled=false;$('skip').disabled=false;renderAnswer();if(q.visual&&q.visual.mode==='point'){show('studyVisual');renderMini(q.visual,0,true)}else if(learn&&q.visual){show('studyVisual');$('studyVisual').innerHTML='<button id="miniStart">Показать на координатной прямой</button>';$('miniStart').onclick=()=>renderMini(q.visual,0,false)}}
-function renderStudyStep(){let q=task(),s=q.step;$('studyStep').innerHTML='<b>'+esc(s.q)+'</b><div class="choice-list">'+s.choices.map((v,i)=>'<button data-step="'+i+'">'+esc(v)+'</button>').join('')+'</div><div id="stepFeedback" role="status"></div>';all('[data-step]').forEach(b=>b.onclick=()=>{if(s.choices[+b.dataset.step]===s.correct){session.stepDone=true;show('studyStep',false);renderAnswer();$('feedback').textContent='Верно. Теперь запиши ответ.';$('feedback').className='status good'}else{session.hadError=true;session.stepError=true;session.stepFailures++;$('stepFeedback').textContent=s.why;$('stepFeedback').className='bad';if(session.stepFailures>=2){session.usedHint=true;$('hintBox').innerHTML='<b>Разберём решение вместе.</b> '+q.explain;show('hintBox')}}})}
-function renderAnswer(){let q=task(),active=session.stepDone;show('answerWrap',active&&!q.choices);show('choices',active&&!!q.choices);show('keyPanel',active&&!q.choices);show('check',active);if(q.choices){$('choices').innerHTML=q.choices.map((c,i)=>'<button data-choice="'+i+'" aria-pressed="false">'+esc(c)+'</button>').join('');all('[data-choice]').forEach(b=>b.onclick=()=>{if(session.locked)return;session.selected=q.choices[+b.dataset.choice];all('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})}
+function renderTask(){let q=task(),learn=session.config.mode==='learn',test=session.config.mode==='test';Object.assign(session,{attempts:0,usedHint:false,hadError:false,locked:false,selected:null,stepDone:!learn||!q.step,stepError:false,firstWrong:null,stepFailures:0});$('trainTitle').textContent=session.repair?'Работа над ошибками':topics[session.config.t].n;$('sessionLabel').textContent=session.repair?'Повторение':modes.find(x=>x[0]===session.config.mode)[1];updateProgress();show('studyLabEntry',learn);show('studyRule',learn);$('studyRule').innerHTML='<b>Правило.</b> '+topics[q.t].rule;$('prompt').textContent=q.prompt;$('expression').innerHTML=q.expr;show('studyVisual',false);show('studyStep',!session.stepDone);if(!session.stepDone)renderStudyStep();$('extraAnswers').innerHTML='';session.activeAnswer=$('answer');session.noSolutions=false;session.answerId=0;$('answer').value='';$('answer').disabled=false;$('feedback').textContent='';$('feedback').className='status';show('hintBox',false);show('explanation',false);show('hint',!learn&&!test);show('skip',true);show('check',true);show('next',false);$('check').textContent=test?'Сохранить ответ':'Проверить';$('check').disabled=false;$('hint').disabled=false;$('skip').disabled=false;renderAnswer();if(q.visual&&q.visual.mode==='point'){show('studyVisual');renderMini(q.visual,0,true)}else if(learn&&q.visual){show('studyVisual');$('studyVisual').innerHTML='<button id="miniStart">Показать на координатной прямой</button>';$('miniStart').onclick=()=>renderMini(q.visual,0,false)}}
+function renderStudyStep(){let q=task(),s=q.step;$('studyStep').innerHTML='<b>'+esc(s.q)+'</b><div class="choice-list">'+s.choices.map((v,i)=>'<button data-step="'+i+'">'+esc(v)+'</button>').join('')+'</div><div id="stepFeedback" role="status"></div>';all('[data-step]').forEach(b=>b.onclick=()=>{if(s.choices[+b.dataset.step]===s.correct){session.stepDone=true;show('studyStep',false);renderAnswer();$('feedback').textContent=q.choices?'Верно. Теперь выбери ответ.':'Верно. Теперь запиши ответ.';$('feedback').className='status good'}else{session.hadError=true;session.stepError=true;session.stepFailures++;$('stepFeedback').textContent=s.why;$('stepFeedback').className='bad';if(session.stepFailures>=2){session.usedHint=true;$('hintBox').innerHTML='<b>Разберём решение вместе.</b> '+q.explain;show('hintBox')}}})}
+function renderAnswer(){let q=task(),active=session.stepDone;show('answerWrap',active&&!q.choices);show('choices',active&&!!q.choices);show('keyPanel',active&&!q.choices);show('check',active);show('answerOptions',active&&Array.isArray(q.solutions));show('activeAnswerNote',active&&Array.isArray(q.solutions));show('extraAnswers',active&&Array.isArray(q.solutions));$('noSolutions').setAttribute('aria-pressed','false');$('noSolutions').disabled=false;$('addAnswer').disabled=false;if(q.choices){$('choices').innerHTML=q.choices.map((c,i)=>'<button data-choice="'+i+'" aria-pressed="false">'+esc(c)+'</button>').join('');all('[data-choice]').forEach(b=>b.onclick=()=>{if(session.locked)return;session.selected=q.choices[+b.dataset.choice];all('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})}
  $('answerNote').textContent=q.l===3?'Дробь: 3/4. Смешанное число: −1 2/3.':q.l===2?'Десятичную дробь пиши через запятую.':'Можно вводить знак + или −.';let keys=['7','8','9','⌫','4','5','6','−','1','2','3','+','0',...(q.l===2?[',','/']:q.l===3?[',','/','пробел']:[]),'Очистить'];$('keys').innerHTML=keys.map(k=>'<button data-key="'+esc(k)+'" '+(k==='Очистить'?'class="wide"':'')+'>'+esc(k)+'</button>').join('');all('[data-key]').forEach(b=>b.onclick=()=>key(b.dataset.key));}
-function key(k){if(session.locked)return;let a=$('answer'),s=a.value;if(k==='Очистить')a.value='';else if(k==='⌫')a.value=s.slice(0,-1);else if(s.length<60)a.value=s+(k==='пробел'?' ':k);a.focus()}
-function classify(q,parsed,selected){if(q.choices)return q.correct===selected?'':'Ошибка выбора';if(eq(parsed,q.r))return '';let e=[];if(sign(parsed)!==sign(q.r))e.push('Знак');if(!eq(abs(parsed),abs(q.r)))e.push('Вычисление');return e.join(' и ')}
+function answerInputs(){return all('#answerWrap input.answer')}
+function bindAnswer(input){
+ input.onfocus=()=>{if(session&&!session.locked)session.activeAnswer=input};
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();session.locked?next():check()}};
+}
+bindAnswer($('answer'));
+function updateSolutionControls(){
+ const off=session.noSolutions,locked=session.locked;
+ $('noSolutions').setAttribute('aria-pressed',String(off));
+ $('addAnswer').disabled=off||locked||answerInputs().length>=6;
+ $('noSolutions').disabled=locked;
+ answerInputs().forEach(x=>x.disabled=off||locked);
+ all('[data-remove-answer]').forEach(x=>x.disabled=off||locked);
+ show('keyPanel',!off&&!task().choices&&session.stepDone);
+}
+$('addAnswer').onclick=()=>{
+ if(!session||session.locked||session.noSolutions||!Array.isArray(task().solutions)||answerInputs().length>=6)return;
+ const row=document.createElement('div');row.className='solution-row';const id='answerExtra'+(++session.answerId);
+ row.innerHTML='<input id="'+id+'" class="answer" autocomplete="off" spellcheck="false" maxlength="60" placeholder="?" inputmode="none" aria-label="Дополнительный ответ"><button type="button" data-remove-answer aria-label="Удалить дополнительный ответ" title="Удалить ответ">×</button>';
+ $('extraAnswers').append(row);const input=$(id);bindAnswer(input);row.querySelector('button').onclick=()=>{if(session.locked||session.noSolutions)return;const wasActive=session.activeAnswer===input;row.remove();if(wasActive){session.activeAnswer=$('answer');$('answer').focus()}updateSolutionControls()};updateSolutionControls();input.focus();
+};
+$('noSolutions').onclick=()=>{
+ if(!session||session.locked||!Array.isArray(task().solutions))return;
+ session.noSolutions=!session.noSolutions;updateSolutionControls();if(!session.noSolutions)(session.activeAnswer||$('answer')).focus();
+};
+function key(k){
+ if(!session||session.locked||session.noSolutions)return;
+ let a=session.activeAnswer;if(!a||!a.isConnected||a.disabled)a=$('answer');
+ let s=a.value,start=a.selectionStart??s.length,end=a.selectionEnd??s.length;
+ if(k==='Очистить'){a.value='';start=0}
+ else if(k==='⌫'){let i=start===end?Math.max(0,start-1):start;a.value=s.slice(0,i)+s.slice(end);start=i}
+ else if(s.length-(end-start)<60){let v=k==='пробел'?' ':k;a.value=s.slice(0,start)+v+s.slice(end);start+=v.length}
+ a.focus();a.setSelectionRange(start,start);
+}
+function readResponse(q){
+ if(Array.isArray(q.solutions)){
+  if(session.noSolutions)return {raw:'Решений нет',parsed:[],valid:true};
+  const entries=answerInputs().map(x=>x.value.trim()),parsed=entries.map(parse);
+  return {raw:entries.join('; '),parsed,valid:parsed.every(x=>x!==null)};
+ }
+ if(q.choices)return {raw:session.selected,parsed:null,valid:session.selected!==null};
+ const raw=$('answer').value,parsed=parse(raw);return {raw,parsed,valid:parsed!==null};
+}
+function classify(q,parsed,selected){
+ if(Array.isArray(q.solutions)){
+  if(parsed.length!==q.solutions.length)return 'Количество решений';
+  if(parsed.some((x,i)=>parsed.slice(0,i).some(y=>eq(x,y))))return 'Повторяющееся решение';
+  return parsed.every(x=>q.solutions.some(y=>eq(x,y)))?'':'Неверное решение';
+ }
+ if(q.choices)return q.correct===selected?'':'Ошибка выбора';
+ if(eq(parsed,q.r))return '';let e=[];if(sign(parsed)!==sign(q.r))e.push('Знак');if(!eq(abs(parsed),abs(q.r)))e.push('Вычисление');return e.join(' и ');
+}
+function correctAnswerHTML(q){
+ return Array.isArray(q.solutions)?(q.solutions.length?q.solutions.map(x=>math(x,q.l)).join('; '):'Решений нет'):q.choices?esc(q.correct):math(q.r,q.l);
+}
 function feedback(s,cls=''){$('feedback').textContent=s;$('feedback').className='status '+cls}
-function finishRecord(correct,raw,error,skipped=false){let q=task();session.records.push({q,correct,raw,error,skipped,first:correct&&!session.hadError&&!session.usedHint,usedHint:session.usedHint,firstWrong:session.firstWrong,stepError:session.stepError});session.locked=true;$('answer').disabled=true;all('[data-choice], [data-key], [data-step]').forEach(b=>b.disabled=true);show('check',false);show('skip',false);show('hint',false);show('next');show('studyStep',false);$('next').textContent=session.i===session.tasks.length-1?'К результатам →':'Дальше →';updateProgress()}
-function check(){if(!session||session.locked||!session.stepDone)return;let q=task(),v=q.choices?session.selected:$('answer').value,parsed=q.choices?null:parse(v);
- if(q.choices?v===null:parsed===null){feedback(q.choices?'Выбери один вариант.':'Проверь формат ответа. Это не считается ошибкой.','bad');return}
+function finishRecord(correct,raw,error,skipped=false){let q=task();session.records.push({q,correct,raw,error,skipped,first:correct&&!session.hadError&&!session.usedHint,usedHint:session.usedHint,firstWrong:session.firstWrong,stepError:session.stepError});session.locked=true;answerInputs().forEach(x=>x.disabled=true);$('addAnswer').disabled=true;$('noSolutions').disabled=true;all('[data-remove-answer], [data-choice], [data-key], [data-step]').forEach(b=>b.disabled=true);show('check',false);show('skip',false);show('hint',false);show('next');show('studyStep',false);$('next').textContent=session.i===session.tasks.length-1?'К результатам →':'Дальше →';updateProgress()}
+function check(){if(!session||session.locked||!session.stepDone)return;let q=task(),{raw:v,parsed,valid}=readResponse(q);
+ if(!valid){feedback(q.choices?'Выбери один вариант.':Array.isArray(q.solutions)?'Заполни все поля числами, удали лишние поля или выбери «Решений нет». Это не считается ошибкой.':'Проверь формат ответа. Это не считается ошибкой.','bad');return}
  let error=classify(q,parsed,v),correct=!error,test=session.config.mode==='test';session.attempts++;
  if(test){finishRecord(correct,v,error);feedback('Ответ сохранён.');return}
  if(correct){finishRecord(true,v,'');feedback('Верно!','good');$('explanation').innerHTML=q.explain;show('explanation');}
  else{session.hadError=true;if(!session.firstWrong)session.firstWrong={raw:v,error};feedback(error==='Знак'?'Модуль верный. Проверь знак.':error==='Вычисление'?'Знак верный. Проверь вычисления.':error==='Знак и Вычисление'?'Проверь и знак, и вычисления.':'Пока неверно. Попробуй ещё раз.','bad');if(session.attempts>=2&&session.config.mode==='practice'&&!session.usedHint)$('feedback').textContent+=' Можно запросить подсказку.';if(session.attempts>=2&&session.config.mode==='learn'){session.usedHint=true;$('hintBox').innerHTML='<b>Разберём решение вместе.</b> '+q.explain;show('hintBox');}}
 }
-$('check').onclick=check;$('answer').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();session.locked?next():check()}};
+$('check').onclick=check;
 $('hint').onclick=()=>{session.usedHint=true;$('hintBox').innerHTML='<b>Подсказка.</b> '+task().hint;show('hintBox');$('hint').disabled=true};
-$('skip').onclick=()=>{if(session.locked)return;let q=task();finishRecord(false,q.choices?session.selected||'':$('answer').value,'Пропуск',true);feedback(session.config.mode==='test'?'Задание пропущено.':'Задание пропущено.','');if(session.config.mode!=='test'){$('explanation').innerHTML=q.explain;show('explanation')}};
+$('skip').onclick=()=>{if(session.locked)return;let q=task();finishRecord(false,readResponse(q).raw||'','Пропуск',true);feedback(session.config.mode==='test'?'Задание пропущено.':'Задание пропущено.','');if(session.config.mode!=='test'){$('explanation').innerHTML=q.explain;show('explanation')}};
 function next(){if(!session||!session.locked)return;if(session.i+1>=session.tasks.length)results();else{session.i++;renderTask()}}
 $('next').onclick=next;$('finishEarly').onclick=()=>{if(confirm('Завершить тренировку и посмотреть результаты?'))results()};$('backSettings').onclick=()=>{if(confirm('Вернуться к уроку? Текущая тренировка завершится.'))screen('settings')};
-function results(){let rec=session.records,n=session.tasks.length,first=rec.filter(x=>x.first).length,solved=rec.filter(x=>x.correct).length,miss=rec.filter(x=>!x.first).length;markResult();screen('result');renderFinalBreakdown();show('nextLesson',session.config.t!==11);$('resultTitle').textContent=rec.length===n?'Тренировка завершена':'Тренировка завершена досрочно';$('resultScore').textContent=first+' / '+n;$('resultSummary').textContent=(session.config.mode==='learn'?'Верно с первой попытки без дополнительной помощи: ':'Верно самостоятельно с первой попытки: ')+first+'. Решено верно всего: '+solved+'. Сдано заданий: '+rec.length+' из '+n+'. Не выполнено: '+(n-rec.length)+'.';show('repair',miss>0);$('review').innerHTML='<h3>Разбор заданий</h3>'+rec.map((x,i)=>'<div class="review"><div class="row between"><b>№ '+(i+1)+' · '+esc(topics[x.q.t].n)+'</b><span class="'+(x.first?'good':'bad')+'">'+(x.first?'Верно':x.correct?'Исправлено / с помощью':esc(x.error||'Неверно'))+'</span></div><div class="note">'+esc(x.q.prompt)+'</div><div class="math">'+(x.q.visual?.mode==='point'?'A('+fmt(x.q.visual.n)+')':x.q.expr)+'</div><div>Ответ: '+esc(x.raw||'—')+' · Правильно: '+(x.q.choices?esc(x.q.correct):math(x.q.r,x.q.l))+'</div>'+(x.firstWrong?'<div class="bad">Первая ошибка: '+esc(x.firstWrong.raw)+' ('+esc(x.firstWrong.error)+')</div>':'')+(x.stepError?'<div class="bad">Ошибка на шаге выбора правила</div>':'')+(x.usedHint?'<div class="muted">Использована подсказка</div>':'')+'<div class="note">'+x.q.explain+'</div></div>').join('')+(rec.length?'':'<p class="muted">Нет сданных заданий.</p>')}
+function results(){let rec=session.records,n=session.tasks.length,first=rec.filter(x=>x.first).length,solved=rec.filter(x=>x.correct).length,miss=rec.filter(x=>!x.first).length;markResult();screen('result');renderFinalBreakdown();show('nextLesson',session.config.t!==11);$('resultTitle').textContent=rec.length!==n?'Тренировка завершена досрочно':session.config.t===11&&!session.repair?(first/n>=.8?'Итоговая проверка пройдена':'Итоговая проверка пока не пройдена'):'Тренировка завершена';$('resultScore').textContent=first+' / '+n;$('resultSummary').textContent=(session.config.mode==='learn'?'Верно с первой попытки без дополнительной помощи: ':'Верно самостоятельно с первой попытки: ')+first+'. Решено верно всего: '+solved+'. Сдано заданий: '+rec.length+' из '+n+'. Не выполнено: '+(n-rec.length)+'.';show('repair',miss>0||rec.length<n);$('review').innerHTML='<h3>Разбор заданий</h3>'+rec.map((x,i)=>'<div class="review"><div class="row between"><b>№ '+(i+1)+' · '+esc(topics[x.q.t].n)+'</b><span class="'+(x.first?'good':'bad')+'">'+(x.first?'Верно':x.correct?'Исправлено / с помощью':esc(x.error||'Неверно'))+'</span></div><div class="note">'+esc(x.q.prompt)+'</div><div class="math">'+(x.q.visual?.mode==='point'?'A('+fmt(x.q.visual.n)+')':x.q.expr)+'</div><div>Ответ: '+esc(x.raw||'—')+' · Правильно: '+correctAnswerHTML(x.q)+'</div>'+(x.firstWrong?'<div class="bad">Первая ошибка: '+esc(x.firstWrong.raw)+' ('+esc(x.firstWrong.error)+')</div>':'')+(x.stepError?'<div class="bad">Ошибка на шаге выбора правила</div>':'')+(x.usedHint?'<div class="muted">Использована подсказка</div>':'')+'<div class="note">'+x.q.explain+'</div></div>').join('')+(rec.length?'':'<p class="muted">Нет сданных заданий.</p>')}
 function renderFinalBreakdown(){
  const final=session.config.t===11;show('finalBreakdown',final);if(!final)return;
- $('finalBreakdown').innerHTML='<h3>Результаты по урокам</h3>'+lessonOrder.filter(t=>t!==11).map(t=>{const tasks=session.tasks.filter(q=>q.t===t),rec=session.records.filter(x=>x.q.t===t),ok=rec.filter(x=>x.first).length;return '<div class="final-score-row"><span>'+esc(topics[t].n)+'</span><b>'+(tasks.length?ok+' / '+tasks.length:'—')+'</b></div>'}).join('');
+ const rows=lessonOrder.filter(t=>t!==11).map(t=>{const tasks=session.tasks.filter(q=>q.t===t),rec=session.records.filter(x=>x.q.t===t),ok=rec.filter(x=>x.first).length;
+  return {t,total:tasks.length,done:rec.length,ok,good:tasks.length>0&&rec.length===tasks.length&&ok/tasks.length>=.8};
+ });
+ const hasWeak=rows.some(x=>x.total&&!x.good),short=session.tasks.length===11;
+ $('finalBreakdown').innerHTML='<h3>Результаты по урокам</h3><p class="note">'+(session.repair?'Результат только по повторённым заданиям.':short?'Экспресс-проверка: один пример на урок. Для более надёжной диагностики выбери 22 или 33 задания.':'Результат отражает только выполненные задания; для каждой темы ориентир — не менее 80%.')+'</p>'+
+ (hasWeak?'<p class="rule">Даже при хорошем общем результате стоит повторить отмеченные уроки.</p>':'')+
+ rows.map(x=>'<div class="final-score-row"><span>'+esc(topics[x.t].n)+'</span><b>'+(x.total?x.ok+' / '+x.total:'—')+'</b><span class="final-status '+(!x.total?'muted':x.good?'good':'bad')+'">'+(!x.total?'Не проверялось':x.done<x.total?'Не завершено':x.good?'Верно ≥ 80%':'Стоит повторить')+'</span>'+(x.total&&!x.good?'<button type="button" data-repeat-topic="'+x.t+'">К уроку →</button>':'')+'</div>').join('');
+ all('[data-repeat-topic]').forEach(b=>b.onclick=()=>chooseTopic(+b.dataset.repeatTopic));
 }
 $('nextLesson').onclick=()=>{let t=lessonOrder[lessonNumber(session.config.t)];if(t!==undefined)chooseTopic(t)};
 $('repeat').onclick=()=>{let c=session.config;begin(build(c.t,c.l,c.count,c.kind),c)};
-$('repair').onclick=()=>{let c=session.config,old=session.records.filter(x=>!x.first),seen=new Set(session.tasks.map(q=>q.key)),tasks=[];for(let x of old){let q;for(let i=0;i<120;i++){q=gen(x.q.t,x.q.l,x.q.type,x.q.kind);if(!seen.has(q.key))break}if(seen.has(q.key)&&!['opp0','abs0','absEq0'].includes(q.type)){// still preserve targeted skill; exact repeat only where fixed
+$('repair').onclick=()=>{let c=session.config,old=[...session.records.filter(x=>!x.first),...session.tasks.slice(session.records.length).map(q=>({q}))],seen=new Set(session.tasks.map(q=>q.key)),tasks=[];for(let x of old){let q;for(let i=0;i<120;i++){q=gen(x.q.t,x.q.l,x.q.type,x.q.kind);if(!seen.has(q.key))break}if(seen.has(q.key)&&!['opp0','abs0','absEq0'].includes(q.type)){// still preserve targeted skill; exact repeat only where fixed
  for(let i=0;i<120;i++){q=gen(x.q.t,x.q.l,x.q.type,x.q.kind);if(!seen.has(q.key))break}}
  seen.add(q.key);tasks.push(q)}if(tasks.length)begin(shuffle(tasks),{...c,mode:'practice'},true)};
 const svgLine=(x,y,x2,y2,stroke='currentColor',width=2,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
