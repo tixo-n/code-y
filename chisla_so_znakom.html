@@ -98,7 +98,7 @@ body{margin:0;background:radial-gradient(ellipse at 82% 0%,#8251df17,transparent
 <div class="lab-entry"><div class="stack"><h3>Исследую</h3><b id="labCardTitle"></b><p id="labCardDesc" class="muted"></p></div><button id="openTopicLab" type="button" class="primary">Открыть лабораторию →</button></div>
 <div class="worked-section stack"><h3>Смотрю пример</h3><div id="workedExample" class="worked-examples"></div></div>
 </div>
-<div id="finalOverview" class="panel stack" hidden><h3>Итоговая проверка</h3><p>Задания по всем 11 урокам: от координатной прямой до действий с числами. Выбери уровень и количество заданий; подсказок нет. После завершения увидишь результат по каждому уроку и сможешь поработать над ошибками.</p></div>
+<div id="finalOverview" class="panel stack" hidden><h3>Итоговая проверка</h3><p>Задания по всем 11 урокам: от координатной прямой до действий с числами. Варианты проверяют обязательные навыки; при увеличении количества заданий проверяются дополнительные навыки. Подсказок нет. После завершения увидишь результат по каждому уроку и сможешь поработать над ошибками.</p></div>
 <div class="panel stack"><h3 id="settingsHeading">Настройки</h3><input id="topic" type="hidden" value="0">
 <div class="grid2"><div class="field"><label for="level">Уровень</label><select id="level"><option value="1">Базовый · небольшие целые</option><option value="2">Продвинутый · десятичные и целые</option><option value="3">Сложный · дроби и смешанные числа</option><option value="4">Эксперт · несколько действий</option></select></div><div class="field"><label for="count">Количество заданий</label><select id="count"><option>10</option><option>15</option><option>20</option><option>30</option></select></div></div>
 <div id="levelNote" class="note"></div>
@@ -210,7 +210,7 @@ function combinedExpression(l,type,kind){
  const a=n(),b=n(),c=n(),d=n(),e=n(),mixed=l===3&&Math.random()<.5,m=x=>math(x,l,mixed),o=x=>operand(x,l,mixed),op=(x,s,y)=>m(x)+' '+s+' '+o(y);
  let expr,steps=[],values=[];
  const record=(x,s,y)=>{const r=calc(x,s,y);steps.push(op(x,s,y)+' = '+m(r));values.push(r);return r};
- const shape=rand(0,l===1?5:8);
+ const shape=type==='orderPriority'?pick(l===1?[0,2]:[0,2,8]):type==='orderBrackets'?pick(l===1?[1,5]:[1,5,6]):type==='orderDivision'?pick(l===1?[3,4]:[3,4,7]):rand(0,l===1?5:8);
  if(shape===0){expr=m(a)+' + '+o(b)+' · '+o(c);const x=record(b,'·',c);record(a,'+',x)}
  else if(shape===1){expr='('+op(a,'+',b)+') · '+o(c);const x=record(a,'+',b);record(x,'·',c)}
  else if(shape===2){expr=m(a)+' − '+o(b)+' · '+o(c);const x=record(b,'·',c);record(a,'−',x)}
@@ -227,7 +227,7 @@ function combinedExpression(l,type,kind){
 function fullExpression(type,kind){
  const n=()=>rand(1,6)*pick([-1,1]),a=n(),b=n(),c=n(),d=n(),e=n(),k=n(),O=v=>v<0?'('+fmt(v)+')':fmt(v),S=fmt;
  let expr,values,steps,first;
- const s=pick([0,1,2,3,4,5]);
+ const s=type==='orderPriority'?4:type==='orderBrackets'?pick([0,1,5]):type==='orderDivision'?pick([2,3]):pick([0,1,2,3,4,5]);
  if(s===0){first=a+b;expr='('+S(a)+' + '+O(b)+') · '+O(c)+' − '+O(d);values=[first,first*c,first*c-d];steps=[S(a)+' + '+O(b),S(first)+' · '+O(c),S(first*c)+' − '+O(d)];}
  if(s===1){first=b+c;expr=S(a)+' − ('+S(b)+' + '+O(c)+') · '+O(d);values=[first,first*d,a-first*d];steps=[S(b)+' + '+O(c),S(first)+' · '+O(d),S(a)+' − '+O(first*d)];}
  if(s===2){const z=b+c*k;first=z-b;expr='('+S(z)+' − '+O(b)+') : '+O(c)+' + '+O(d)+' · '+O(e);values=[first,k,d*e,k+d*e];steps=[S(z)+' − '+O(b),S(first)+' : '+O(c),S(d)+' · '+O(e),S(k)+' + '+O(d*e)];}
@@ -287,13 +287,29 @@ function markupKey(html){
 function build(t,l,count,kind){if(t===11)return buildFinal(l,count);let types=topics[t].types,q=[],seen=new Set();while(q.length<count){let cycle=shuffle(types);for(let type of cycle){if(q.length===count)break;let k=kind==='mixed'?(q.length%2===0?'sign':'value'):kind;let task;for(let i=0;i<80;i++){task=gen(t,l,type,k);if(!seen.has(task.key))break}if(seen.has(task.key)){// Fixed zero concepts are meaningful once; fill from other templates.
  for(let i=0;i<120;i++){task=gen(t,l,pick(types),k);if(!seen.has(task.key))break}}
  if(seen.has(task.key))throw Error('Недостаточно уникальных заданий');seen.add(task.key);q.push(task)}}return shuffle(q)}
+// План итоговой диагностики: каждый следующий объём добавляет новый навык.
+const finalPlan={
+ 9:[['tempCold','below'],['point'],['tempWarm','above','whichZero']],
+ 0:[['oppNeg'],['unknown','double','pointOpp'],['opp0','pairYes','pairNo']],
+ 1:[['absEq'],['absNeg','absPos','abs0'],['absEqNeg','absEq0']],
+ 10:[['cmpNN','cmpNNrev'],['cmpNP','cmpPN'],['cmpZeroN','cmpZeroP','cmpEqual','numAbs']],
+ 2:[['addNN'],['addPP'],['addNN']],
+ 3:[['addNPn','addPNn'],['addNPp','addPNp'],['addCancelN','addCancelP']],
+ 4:[['addZeroA','addZeroB'],['addNPn','addNPp','addPNn','addPNp'],['addNN','addPP']],
+ 5:[['subNN'],['subPN','subNP'],['subPP','subZeroA','subZeroB','subEqual']],
+ 6:[['mulNN'],['mulNP','mulPN'],['mulZero']],
+ 7:[['divNN'],['divNP','divPN'],['divUndefined']],
+ 8:[['orderPriority'],['orderBrackets'],['orderDivision']]
+};
 function buildFinal(l,count){
  const list=lessonOrder.filter(t=>t!==11),tasks=[],seen=new Set();
- for(let offset=0;offset<count;offset+=list.length){
-  for(const t of shuffle(list).slice(0,Math.min(list.length,count-offset))){
-   const level=l===4&&!arithmetic(t)?1:l;
-   let q;for(let i=0;i<120;i++){q=gen(t,level,pick(topics[t].types),'value');if(!seen.has(q.key))break}
-   if(seen.has(q.key))throw Error('Недостаточно уникальных заданий');seen.add(q.key);tasks.push(q);
+ if(![11,22,33].includes(count))throw Error('Выбери 11, 22 или 33 задания');
+ for(let slot=0;slot<count/list.length;slot++){
+  for(const t of shuffle(list)){
+   const level=l===4&&!arithmetic(t)?1:l,types=finalPlan[t][slot];
+   let q;for(let i=0;i<240;i++){q=gen(t,level,pick(types),'value');if(!seen.has(q.key))break}
+   if(seen.has(q.key))throw Error('Недостаточно уникальных заданий для обязательного навыка');
+   seen.add(q.key);tasks.push(q);
   }
  }
  return shuffle(tasks);
@@ -369,7 +385,7 @@ function settingsChanged(){
  $('settingsHeading').textContent=learn?'Пробую сам':mode==='practice'?'Настройки тренировки':'Настройки проверки';
  $('start').textContent=learn?'К заданиям с объяснением →':mode==='practice'?'Начать тренировку →':'Начать проверку →';
  show('kindField',arithmetic(t));
- $('levelNote').textContent=final?'Все 11 уроков представлены поровну. 11 заданий — экспресс-проверка; 22 или 33 помогают точнее найти пробелы. На экспертном уровне простые понятия проверяются на базовом уровне.':!expert(t)?'Три уровня: усложняем числа, не смешивая новые правила.':t===8?'Базовый — два действия с целыми числами; продвинутый и сложный — два-три действия с дробями; эксперт — три-четыре действия.':'На уровне «Эксперт» — два действия в пределах урока.'
+ $('levelNote').textContent=final?'Все 11 уроков представлены поровну. 11 заданий — по одному ключевому навыку на урок; 22 и 33 — дополнительные навыки в каждой теме. Числа и порядок заданий меняются. На экспертном уровне простые понятия проверяются на базовом уровне.':!expert(t)?'Три уровня: усложняем числа, не смешивая новые правила.':t===8?'Базовый — два действия с целыми числами; продвинутый и сложный — два-три действия с дробями; эксперт — три-четыре действия.':'На уровне «Эксперт» — два действия в пределах урока.'
 }
 $('level').onchange=settingsChanged;
 function openTopicLab(from){
@@ -465,16 +481,17 @@ $('hint').onclick=()=>{session.usedHint=true;$('hintBox').innerHTML='<b>Подс
 $('skip').onclick=()=>{if(session.locked)return;let q=task();finishRecord(false,readResponse(q).raw||'','Пропуск',true);feedback(session.config.mode==='test'?'Задание пропущено.':'Задание пропущено.','');if(session.config.mode!=='test'){$('explanation').innerHTML=q.explain;show('explanation')}};
 function next(){if(!session||!session.locked)return;if(session.i+1>=session.tasks.length)results();else{session.i++;renderTask()}}
 $('next').onclick=next;$('finishEarly').onclick=()=>{if(confirm('Завершить тренировку и посмотреть результаты?'))results()};$('backSettings').onclick=()=>{if(confirm('Вернуться к уроку? Текущая тренировка завершится.'))screen('settings')};
-function results(){let rec=session.records,n=session.tasks.length,first=rec.filter(x=>x.first).length,solved=rec.filter(x=>x.correct).length,miss=rec.filter(x=>!x.first).length;markResult();screen('result');renderFinalBreakdown();show('nextLesson',session.config.t!==11);$('resultTitle').textContent=rec.length!==n?'Тренировка завершена досрочно':session.config.t===11&&!session.repair?(first/n>=.8?'Итоговая проверка пройдена':'Итоговая проверка пока не пройдена'):'Тренировка завершена';$('resultScore').textContent=first+' / '+n;$('resultSummary').textContent=(session.config.mode==='learn'?'Верно с первой попытки без дополнительной помощи: ':'Верно самостоятельно с первой попытки: ')+first+'. Решено верно всего: '+solved+'. Сдано заданий: '+rec.length+' из '+n+'. Не выполнено: '+(n-rec.length)+'.';show('repair',miss>0||rec.length<n);$('review').innerHTML='<h3>Разбор заданий</h3>'+rec.map((x,i)=>'<div class="review"><div class="row between"><b>№ '+(i+1)+' · '+esc(topics[x.q.t].n)+'</b><span class="'+(x.first?'good':'bad')+'">'+(x.first?'Верно':x.correct?'Исправлено / с помощью':esc(x.error||'Неверно'))+'</span></div><div class="note">'+esc(x.q.prompt)+'</div><div class="math">'+(x.q.visual?.mode==='point'?'A('+fmt(x.q.visual.n)+')':x.q.expr)+'</div><div>Ответ: '+esc(x.raw||'—')+' · Правильно: '+correctAnswerHTML(x.q)+'</div>'+(x.firstWrong?'<div class="bad">Первая ошибка: '+esc(x.firstWrong.raw)+' ('+esc(x.firstWrong.error)+')</div>':'')+(x.stepError?'<div class="bad">Ошибка на шаге выбора правила</div>':'')+(x.usedHint?'<div class="muted">Использована подсказка</div>':'')+'<div class="note">'+x.q.explain+'</div></div>').join('')+(rec.length?'':'<p class="muted">Нет сданных заданий.</p>')}
+function results(){let rec=session.records,n=session.tasks.length,first=rec.filter(x=>x.first).length,solved=rec.filter(x=>x.correct).length,miss=rec.filter(x=>!x.first).length,skipped=rec.filter(x=>x.skipped).length,answered=rec.length-skipped;markResult();screen('result');renderFinalBreakdown();show('nextLesson',session.config.t!==11);$('resultTitle').textContent=rec.length!==n?'Тренировка завершена досрочно':session.config.t===11&&!session.repair?(first/n>=.8?'Итоговая проверка пройдена':'Итоговая проверка пока не пройдена'):'Тренировка завершена';$('resultScore').textContent=first+' / '+n;const remaining=rec.length<n?' Без ответа из-за досрочного завершения: '+(n-rec.length)+'.':'';
+ $('resultSummary').textContent=(session.config.mode==='test'?'Ответов дано: '+answered+' из '+n+'. Верно: '+solved+'. Неверно: '+(answered-solved)+'.':(session.config.mode==='learn'?'Верно с первой попытки без дополнительной помощи: ':'Верно самостоятельно с первой попытки: ')+first+'. Решено верно всего: '+solved+'. Ответов дано: '+answered+' из '+n+'.')+' Пропущено: '+skipped+'.'+remaining;show('repair',miss>0||rec.length<n);$('review').innerHTML='<h3>Разбор заданий</h3>'+rec.map((x,i)=>'<div class="review"><div class="row between"><b>№ '+(i+1)+' · '+esc(topics[x.q.t].n)+'</b><span class="'+(x.first?'good':'bad')+'">'+(x.first?'Верно':x.correct?'Исправлено / с помощью':esc(x.error||'Неверно'))+'</span></div><div class="note">'+esc(x.q.prompt)+'</div><div class="math">'+(x.q.visual?.mode==='point'?'A('+fmt(x.q.visual.n)+')':x.q.expr)+'</div><div>Ответ: '+esc(x.raw||'—')+' · Правильно: '+correctAnswerHTML(x.q)+'</div>'+(x.firstWrong?'<div class="bad">Первая ошибка: '+esc(x.firstWrong.raw)+' ('+esc(x.firstWrong.error)+')</div>':'')+(x.stepError?'<div class="bad">Ошибка на шаге выбора правила</div>':'')+(x.usedHint?'<div class="muted">Использована подсказка</div>':'')+'<div class="note">'+x.q.explain+'</div></div>').join('')+(rec.length?'':'<p class="muted">Нет сданных заданий.</p>')}
 function renderFinalBreakdown(){
  const final=session.config.t===11;show('finalBreakdown',final);if(!final)return;
- const rows=lessonOrder.filter(t=>t!==11).map(t=>{const tasks=session.tasks.filter(q=>q.t===t),rec=session.records.filter(x=>x.q.t===t),ok=rec.filter(x=>x.first).length;
-  return {t,total:tasks.length,done:rec.length,ok,good:tasks.length>0&&rec.length===tasks.length&&ok/tasks.length>=.8};
+ const rows=lessonOrder.filter(t=>t!==11).map(t=>{const tasks=session.tasks.filter(q=>q.t===t),rec=session.records.filter(x=>x.q.t===t),ok=rec.filter(x=>x.first).length,skipped=rec.filter(x=>x.skipped).length;
+  return {t,total:tasks.length,done:rec.length,skipped,ok,good:tasks.length>0&&rec.length===tasks.length&&ok/tasks.length>=.8};
  });
  const hasWeak=rows.some(x=>x.total&&!x.good),short=session.tasks.length===11;
- $('finalBreakdown').innerHTML='<h3>Результаты по урокам</h3><p class="note">'+(session.repair?'Результат только по повторённым заданиям.':short?'Экспресс-проверка: один пример на урок. Для более надёжной диагностики выбери 22 или 33 задания.':'Результат отражает только выполненные задания; для каждой темы ориентир — не менее 80%.')+'</p>'+
- (hasWeak?'<p class="rule">Даже при хорошем общем результате стоит повторить отмеченные уроки.</p>':'')+
- rows.map(x=>'<div class="final-score-row"><span>'+esc(topics[x.t].n)+'</span><b>'+(x.total?x.ok+' / '+x.total:'—')+'</b><span class="final-status '+(!x.total?'muted':x.good?'good':'bad')+'">'+(!x.total?'Не проверялось':x.done<x.total?'Не завершено':x.good?'Верно ≥ 80%':'Стоит повторить')+'</span>'+(x.total&&!x.good?'<button type="button" data-repeat-topic="'+x.t+'">К уроку →</button>':'')+'</div>').join('');
+ $('finalBreakdown').innerHTML='<h3>Результаты по урокам</h3><p class="note">'+(session.repair?'Результат только по повторённым заданиям.':short?'Экспресс-проверка: один ключевой навык на урок. В вариантах на 22 и 33 задания проверяются дополнительные навыки.':'Ориентир по каждой теме — не менее 80% запланированных заданий. Пропуски не засчитываются.')+'</p>'+
+ (hasWeak?'<p class="rule">Повтори отмеченные уроки и выполни пропущенные задания.</p>':'')+
+ rows.map(x=>'<div class="final-score-row"><span>'+esc(topics[x.t].n)+'</span><b>'+(x.total?x.ok+' / '+x.total:'—')+'</b><span class="final-status '+(!x.total?'muted':x.good?'good':'bad')+'">'+(!x.total?'Не проверялось':x.done<x.total?'Не завершено'+(x.skipped?' · пропущено: '+x.skipped:''):x.good?'Верно ≥ 80%':x.skipped===x.total?'Все задания пропущены':x.skipped?'Стоит повторить · пропущено: '+x.skipped:'Стоит повторить')+'</span>'+(x.total&&!x.good?'<button type="button" data-repeat-topic="'+x.t+'">К уроку →</button>':'')+'</div>').join('');
  all('[data-repeat-topic]').forEach(b=>b.onclick=()=>chooseTopic(+b.dataset.repeatTopic));
 }
 $('nextLesson').onclick=()=>{let t=lessonOrder[lessonNumber(session.config.t)];if(t!==undefined)chooseTopic(t)};
