@@ -138,6 +138,30 @@ footer{color:var(--muted);max-width:1250px;padding:0 30px 24px;margin:auto;font-
 .river-quiz .quiz-buttons button{font-size:clamp(19px,2vw,25px);min-width:120px;min-height:48px;font-weight:800}
 .river-quiz .quiz-feedback{color:var(--bad);margin:7px 0 0;font-size:15px;min-height:0}
 .river-token.predicting{filter:drop-shadow(0 0 10px #ffe786) drop-shadow(0 0 5px white);outline:3px solid #fff;outline-offset:3px}
+.grade-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.grade-rules{grid-column:1/-1;border-radius:12px;background:var(--soft);border:1px solid var(--line);padding:12px 14px;color:var(--text);font-size:15px;line-height:1.55}
+.grade-rules p{margin:0}.grade-rules p+p{margin-top:7px;font-weight:650;color:var(--accent)}
+#gradeProgress{margin:0 0 16px}.grade-progress-head{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;gap:8px;margin-bottom:8px}
+.grade-track{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.grade-track>div{height:100%;width:0;background:linear-gradient(115deg,#5146bd,#426ce0);border-radius:99px;transition:width .25s}
+.grade-submit-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.grade-submit-row button{flex:1 1 120px;font-weight:700}.grade-submit-row #gradeSubmit{flex:2 1 180px}
+#gradeAccepted{text-align:center;padding:22px 10px}.grade-record-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;margin:0 auto 16px;background:var(--soft);border:1px solid var(--line);color:var(--accent);font-size:27px;font-weight:800}
+#gradeAccepted p{color:var(--muted);max-width:330px;margin:0 auto 18px}
+.grade-results{max-width:960px;margin:auto;display:grid;gap:18px}
+.grade-result-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.grade-mark-box{display:grid;place-items:center;min-width:120px;padding:12px 22px;background:var(--soft);border:1px solid var(--line);border-radius:15px}
+.grade-mark-box span{font-size:14px;font-weight:700;color:var(--muted)}#gradeResultMark{font-size:clamp(52px,8vw,82px);font-weight:850;line-height:1.04;color:var(--accent)}#gradeResultMark[data-mark="4"],#gradeResultMark[data-mark="5"]{color:var(--good)}#gradeResultMark[data-mark="2"]{color:var(--bad)}
+.grade-result-text{flex:1;min-width:180px}.grade-result-text h2{margin-bottom:7px}.grade-result-text p{margin:5px 0;color:var(--muted)}
+.grade-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}.grade-result-stats>div{background:var(--soft);padding:12px;text-align:center;border-radius:12px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.grade-result-stats b{display:block;color:var(--text);font-size:clamp(21px,4vw,32px);line-height:1.25}
+.grade-result-actions{display:flex;gap:8px;flex-wrap:wrap}.grade-result-actions button{flex:1 1 150px;font-weight:750}
+.grade-review-item{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0;padding:12px 14px}
+.grade-review-item summary{font-weight:750;cursor:pointer;list-style-position:inside;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grade-review-item summary>span:first-child{min-width:0;overflow-wrap:anywhere;flex:1;font-size:clamp(17px,2.7vw,23px)}
+.grade-review-status{padding:4px 8px;border-radius:8px;font-size:13px;font-weight:750;white-space:nowrap}.grade-review-status.correct{color:var(--good);background:var(--good-bg)}.grade-review-status.incorrect{color:var(--bad);background:var(--bad-bg)}
+.grade-review-reason{font-weight:650;margin:12px 0 8px}.grade-review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grade-review-grid>div{min-width:0;background:var(--soft);padding:11px 12px;border-radius:10px}
+.grade-review-grid h3{margin:0 0 8px;font-size:14px;color:var(--muted)}.grade-review-grid p{margin:0;color:var(--muted)}.grade-review-formula{font-size:clamp(17px,2.5vw,25px);font-weight:650;overflow-wrap:anywhere;line-height:1.5;padding:4px 7px;border-radius:6px}.grade-bad-step{color:var(--bad);background:var(--bad-bg)}.grade-good-step{color:var(--good);background:var(--good-bg)}
+@media(max-width:600px){.grade-settings,.grade-review-grid{grid-template-columns:1fr}.grade-result-stats>div{padding:9px 5px}.grade-mark-box{min-width:86px;padding:8px 14px}.grade-result-top{gap:12px}}
+
+#trainingScreen.grade-mode .feedback{color:var(--muted)}
 </style>
 <script>
 try{let t=localStorage.getItem('code-y-theme')||localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch{}
@@ -155,16 +179,16 @@ try{let t=localStorage.getItem('code-y-theme')||localStorage.getItem('theme');if
 <section class="settings" id="settingsScreen" aria-labelledby="settingsTitle"><div class="panel">
 <h2 id="settingsTitle">Настройки тренировки</h2>
 <div class="settings-grid"><div class="setting"><label for="level">Уровень сложности</label><select id="level"><option value="1">1 · Коэффициент перед x</option><option value="2">2 · Перенос слагаемых</option><option value="3">3 · Раскрытие скобок</option></select><p id="levelInfo"></p><div id="levelExample" class="example"></div></div>
-<div class="setting"><label for="mode">Режим работы</label><select id="mode"><option value="learn">Изучаю</option><option value="free">Решаю сам</option></select><p id="modeInfo"></p></div></div>
-<details class="theory" id="levelTheory"><summary>Как решать уравнения этого уровня?</summary><p id="theoryText"></p><div class="theory-example" id="theoryExample"></div></details><div class="settings-actions"><button class="primary start" type="button" id="startPractice">Начать тренировку →</button><button class="river-launch" type="button" id="openRiver">🌊 Река Равно · наглядная лаборатория</button></div>
+<div class="setting"><label for="mode">Режим работы</label><select id="mode"><option value="learn">Изучаю</option><option value="free">Решаю сам</option><option value="grade">Проверка на оценку</option></select><p id="modeInfo"></p></div></div>
+<div class="grade-settings" id="gradeSettings" hidden><div class="setting"><label for="gradeCount">Количество заданий</label><select id="gradeCount"><option value="4">4 задания</option><option value="6" selected>6 заданий</option></select></div><div class="setting"><label for="gradeCriterion">Что оцениваем</label><select id="gradeCriterion"><option value="solution">Решение и ответ</option><option value="answer">Только корень</option></select></div><div class="grade-rules"><p id="gradeRules"></p><p id="gradeScale"></p></div></div><details class="theory" id="levelTheory"><summary>Как решать уравнения этого уровня?</summary><p id="theoryText"></p><div class="theory-example" id="theoryExample"></div></details><div class="settings-actions"><button class="primary start" type="button" id="startPractice">Начать тренировку →</button><button class="river-launch" type="button" id="openRiver">🌊 Река Равно · наглядная лаборатория</button></div>
 </div></section>
 <section id="trainingScreen" hidden aria-label="Тренировка">
 <div class="toolbar"><button id="backSettings" type="button">← Настройки</button><div class="chips" aria-label="Выбранные настройки"><span class="chip" id="activeLevel"></span><span class="chip" id="activeMode"></span></div><button id="openRiverDuring" type="button">🌊 Река Равно</button><button id="pn" type="button">Новое уравнение</button></div>
-<div class="layout"><section class="panel" aria-label="Ход решения"><h2>Решение</h2><p id="levelProgress"></p><div class="history" id="history"></div></section>
-<section class="panel"><div id="entry"><h2>Следующий шаг</h2><div class="instruction" id="instruction"></div><div id="stepWhy" hidden></div><input id="stepInput" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Следующая строка уравнения" placeholder="Введите уравнение"><div class="keys" id="keys" aria-label="Математическая клавиатура"></div><div class="actions"><button id="undo" type="button">↶ Отменить шаг</button><button id="hint" type="button" aria-controls="hintCard" aria-expanded="false" hidden>Подсказка</button><button id="check" type="button" class="primary">Проверить шаг</button></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p><div class="hint-card" id="hintCard" hidden><strong id="hintTitle"></strong><p id="hintText"></p></div></div>
-<div id="success" class="success-card" hidden><div class="success-mark" aria-hidden="true">✓</div><h2>Уравнение решено!</h2><div id="finalRoot"></div><button id="rootVerify" type="button" aria-controls="rootVerification" aria-expanded="false">Проверка корня</button><div id="rootVerification" class="root-verification" hidden><div class="muted" id="rootStatement"></div><div id="rootSubstitution" class="root-formula"></div><div id="rootEquality" class="root-formula good"></div><div id="rootConclusion"></div></div><div class="success-actions"><button id="nextEquation" class="primary" type="button">Новое уравнение</button><button id="nextLevel" type="button">Следующий уровень →</button></div></div></section></div>
+<div id="gradeProgress" hidden><div class="grade-progress-head"><span id="gradeTaskNumber"></span><span id="gradeCompleted"></span></div><div id="gradeBar" class="grade-track" role="progressbar" aria-label="Сдано заданий" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="gradeBarFill"></div></div></div><div class="layout"><section class="panel" aria-label="Ход решения"><h2>Решение</h2><p id="levelProgress"></p><div class="history" id="history"></div></section>
+<section class="panel"><div id="entry"><h2 id="entryTitle">Следующий шаг</h2><div class="instruction" id="instruction"></div><div id="stepWhy" hidden></div><input id="stepInput" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Следующая строка уравнения" placeholder="Введите уравнение"><div class="keys" id="keys" aria-label="Математическая клавиатура"></div><div class="actions"><button id="undo" type="button">↶ Отменить шаг</button><button id="hint" type="button" aria-controls="hintCard" aria-expanded="false" hidden>Подсказка</button><button id="check" type="button" class="primary">Проверить шаг</button></div><div class="grade-submit-row"><button type="button" class="primary" id="gradeSubmit" hidden>Сдать задание →</button><button type="button" id="gradeSkip" hidden>Пропустить</button></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p><div class="hint-card" id="hintCard" hidden><strong id="hintTitle"></strong><p id="hintText"></p></div></div>
+<div id="gradeAccepted" hidden><div class="grade-record-icon" aria-hidden="true">▤</div><h2 id="gradeAcceptedTitle">Задание принято</h2><p>Правильность будет показана после завершения всей работы.</p><button class="primary" type="button" id="gradeNext">Следующее задание →</button></div><div id="success" class="success-card" hidden><div class="success-mark" aria-hidden="true">✓</div><h2>Уравнение решено!</h2><div id="finalRoot"></div><button id="rootVerify" type="button" aria-controls="rootVerification" aria-expanded="false">Проверка корня</button><div id="rootVerification" class="root-verification" hidden><div class="muted" id="rootStatement"></div><div id="rootSubstitution" class="root-formula"></div><div id="rootEquality" class="root-formula good"></div><div id="rootConclusion"></div></div><div class="success-actions"><button id="nextEquation" class="primary" type="button">Новое уравнение</button><button id="nextLevel" type="button">Следующий уровень →</button></div></div></section></div>
 </section>
-<section id="riverScreen" hidden aria-labelledby="riverTitle">
+<section id="gradeResultScreen" class="grade-results" hidden aria-label="Результаты проверочной работы"><div class="panel"><div class="grade-result-top"><div class="grade-mark-box"><span>Оценка</span><strong id="gradeResultMark"></strong></div><div class="grade-result-text"><h2 id="gradeResultTitle"></h2><p id="gradeResultMeta"></p><p id="gradeResultScale"></p></div></div><div class="grade-result-stats"><div><b id="gradeScore"></b>Баллов</div><div><b id="gradeResultCorrect"></b>Выполнено верно</div><div><b id="gradeResultErrors"></b>Не засчитано</div></div><div class="grade-result-actions"><button class="primary" type="button" id="gradeAgain">Новый вариант</button><button type="button" id="gradeSettingsBack">← Настройки</button></div><p class="muted" style="font-size:13px;margin:12px 0 0">Результат остаётся на этом устройстве и автоматически никуда не отправляется.</p></div><div class="panel"><h2>Разбор заданий</h2><div id="gradeReview"></div></div></section><section id="riverScreen" hidden aria-labelledby="riverTitle">
  <div class="toolbar"><button id="riverBack" type="button">← Назад</button><button id="riverPractice" class="primary" type="button">Решать это уравнение →</button></div>
  <div class="panel river-panel"><div class="river-head"><div><h2 id="riverTitle">Тайна реки Равно</h2><p class="muted" id="riverIntro">Собери слагаемые с x на одном берегу, а числа — на другом.</p></div><div class="river-legend"><span>Синие: с x</span><span>Оранжевые: без x</span></div></div>
  <div id="riverEquation" class="river-formula" aria-live="polite"></div>
@@ -399,7 +423,7 @@ function checkLearning(oldLine,newLine,t){
 }
 const LEVELS=[
  {name:'Коэффициент перед x',description:'Найди неизвестный множитель: раздели обе части на коэффициент перед x.',example:'7x = 56',theory:'Равенство сохраняется, если разделить обе части на одно и то же ненулевое число. Коэффициент перед x должен стать равен 1.',worked:'7x = 56\n7x : 7 = 56 : 7\nx = 8'},
- {name:'Перенос слагаемых',description:'Собери слагаемые с x в одной части, числа — в другой. Приведи подобные и найди x.',example:'7x + 4 = 3x + 28'},
+ {name:'Перенос слагаемых',description:'Перенеси все нужные слагаемые за один шаг: x в одну часть, числа — в другую. Приведи подобные и найди x.',example:'7x + 4 = 3x + 28',theory:'Собери иксы на одном берегу, а числа — на другом. При переносе меняется знак только у перенесённых слагаемых. Это сокращённая запись одинакового действия в обеих частях.',worked:'7x + 4 = 3x + 28\n7x − 3x = 28 − 4\n4x = 24\nx = 6'},
  {name:'Раскрытие скобок',description:'Раскрой скобки, приведи подобные, перенеси слагаемые и найди x.',example:'5(x + 2) = 2x + 25',theory:'Умножь каждое слагаемое в скобках на множитель перед ними. Если в скобках разность, сохраняется действие вычитания. После раскрытия собери x и числа в разных частях.',worked:'5(x + 2) = 2x + 25\n5x + 10 = 2x + 25\n5x − 2x = 25 − 10\n3x = 15\nx = 5'}
 ];
 let task=null,lines=[],completed=0,levelCompleted={1:0,2:0,3:0},done=false,hintCount=0,previousTask='';
@@ -407,11 +431,11 @@ const field=$('stepInput');
 function describeSettings(){
  const info=LEVELS[Number($('level').value)-1];
  $('levelInfo').textContent=info.description;$('levelExample').textContent=info.example;$('theoryText').textContent=info.theory;$('theoryExample').textContent=info.worked;
- $('modeInfo').textContent=$('mode').value==='learn'?'Каждый шаг сопровождается указанием и объяснением. Показывай отдельно раскрытие скобок, перенос и деление.':'Самостоятельно выбирай преобразования. Подсказка доступна по запросу.';
+ $('modeInfo').textContent=$('mode').value==='learn'?'Каждый шаг сопровождается указанием и объяснением. Показывай отдельно раскрытие скобок, перенос и деление.':$('mode').value==='grade'?'Выполни проверочную работу без подсказок. Оценка и разбор будут показаны в конце.':'Самостоятельно выбирай преобразования. Подсказка доступна по запросу.';gradeDescribe();
 }
 function selectedSettings(){
  $('activeLevel').textContent='Уровень '+$('level').value+' · '+LEVELS[Number($('level').value)-1].name;
- $('activeMode').textContent=$('mode').value==='learn'?'Изучаю':'Решаю сам';
+ $('activeMode').textContent=$('mode').value==='learn'?'Изучаю':$('mode').value==='grade'?'Проверка на оценку':'Решаю сам';
 }
 function displayLine(v){return norm(v).replace(/=/g,' = ').replace(/\+/g,' + ').replace(/-/g,' − ').replace(/\*/g,' · ').replace(/\//g,' : ').replace(/\./g,',').replace(/\s+/g,' ').trim()}
 function setFeedback(message='',bad=false){
@@ -431,6 +455,8 @@ function fitInput(){
  if(width>w)field.style.fontSize=Math.max(16,Math.floor(fs*w/width))+'px';
 }
 function render(){
+ if(gradeActive()){renderGrade();return}
+ $('trainingScreen').classList.remove('grade-mode');$('gradeProgress').hidden=true;$('gradeAccepted').hidden=true;$('gradeSubmit').hidden=true;$('gradeSkip').hidden=true;$('openRiverDuring').hidden=false;$('pn').hidden=false;$('undo').hidden=false;$('entryTitle').textContent='Следующий шаг';$('check').textContent='Проверить шаг';field.placeholder='Введите уравнение';
  $('history').replaceChildren();lines.forEach((v,i)=>{
    const row=document.createElement('div');row.className='history-row'+(done&&i===lines.length-1?' done':'');
    const f=document.createElement('span');f.className='formula';f.textContent=displayLine(v);row.append(f);$('history').append(row);
@@ -454,10 +480,12 @@ function newPractice(){
  hideHint();setFeedback();selectedSettings();render();window.scrollTo(0,0);
 }
 function beginTraining(){
- completed=0;levelCompleted={1:0,2:0,3:0};previousTask='';$('settingsScreen').hidden=true;$('trainingScreen').hidden=false;
+ if($('mode').value==='grade'){gradeStart();return}
+ gradeSession=null;$('gradeResultScreen').hidden=true;completed=0;levelCompleted={1:0,2:0,3:0};previousTask='';$('settingsScreen').hidden=true;$('trainingScreen').hidden=false;
  $('counterBox').hidden=false;newPractice();
 }
 function returnSettings(){
+ if(gradeSession&&!gradeExit())return;
  $('trainingScreen').hidden=true;$('settingsScreen').hidden=false;$('counterBox').hidden=true;
  hideHint();describeSettings();window.scrollTo(0,0);$('startPractice').focus({preventScroll:true});
 }
@@ -467,6 +495,7 @@ function nextLevel(){
  describeSettings();newPractice();
 }
 function check(){
+ if(gradeActive()){gradeRecordLine();return}
  if(!task||done)return;
  const v=field.value.trim();
  if(!v)return setFeedback('Запиши следующую строку уравнения.',true);
@@ -814,6 +843,180 @@ $('riverDemo').onclick=riverDemo;$('riverPredict').onclick=riverPredict;$('river
 $('riverReset').onclick=()=>riverInit(riverTask,riverLinked);
 $('riverNew').onclick=()=>{riverProgress++;riverInit(makeTask(2,riverProgress+4),false)};
 $('riverNext').onclick=riverNext;
+
+// Проверочная работа: никаких подсказок или проверки шагов до конца.
+let gradeSession=null;
+function gradeActive(){return !!gradeSession&&gradeSession.phase!=='result'}
+function gradeMark(n,total){return n===total?5:n===total-1?4:n>=Math.ceil(total/2)?3:2}
+function gradeScaleText(total){return total===4?'4 — «5» · 3 — «4» · 2 — «3» · 0–1 — «2»':'6 — «5» · 5 — «4» · 3–4 — «3» · 0–2 — «2»'}
+function gradeDescribe(){
+ const isGrade=$('mode').value==='grade',n=Number($('gradeCount').value),criterion=$('gradeCriterion').value;
+ $('gradeSettings').hidden=!isGrade;$('levelTheory').hidden=isGrade;$('openRiver').hidden=isGrade;
+ $('gradeRules').textContent=(criterion==='solution'?'Один балл за верный корень и равносильные строки решения. На уровнях 2–3 покажи хотя бы одно существенное промежуточное преобразование. ':'Один балл за верный итоговый корень. Решение можно выполнять в тетради. ')+'Подсказок нет. После сдачи задание изменить нельзя; правильность и отметка — после всей работы.';
+ $('gradeScale').textContent='Шкала: '+gradeScaleText(n)+'.';
+ $('startPractice').textContent=isGrade?'Начать проверочную работу →':'Начать тренировку →';
+}
+function gradeBuildQuestions(level,n){
+ // Проверяем разные изученные типы, а не только первые учебные примеры.
+ const families=level===1?Array.from({length:n},(_,i)=>i):level===2?(n===4?[0,1,2,3]:[0,1,2,3,4,pick([2,3,4])]):(n===4?[0,1,pick([2,3]),pick([5,6])]:[0,1,2,3,5,6]);
+ let out=[],used=new Set();
+ for(let i=0;i<families.length;i++){
+   let t,key;
+   for(let tries=0;tries<100;tries++){
+     t=makeTask(level,families[i]*2+1);
+     if(level===1){
+       let [l,r]=t.initial.split(' = '),xLeft=norm(l).includes('x');
+       // Both directions of a*x=b appear in every variant.
+       if(xLeft!==(i%2===0))t.initial=r+' = '+l;
+     }
+     key=norm(t.initial).split('=').sort().join('=');
+     if(!used.has(key))break;
+   }
+   if(used.has(key))throw Error('Не удалось создать разные задания.');
+   used.add(key);out.push(t);
+ }
+ return out;
+}
+function gradeRoot(raw,t){
+ const s=norm(raw);
+ if(/^\+?\d+(?:\.\d+)?$/.test(s)){
+   try{return eq(rational(s.replace(/^\+/,'')),Q(BigInt(t.x)))}catch{return false}
+ }
+ return s.split('=').length===2&&(rootLine(s,t)||reverseRoot(s,t));
+}
+function gradeEvaluate(t,record,criterion){
+ if(record.skipped)return {ok:false,reason:'Задание пропущено.',badStep:-1};
+ const entered=record.student,final=entered.at(-1)||'';
+ if(criterion==='answer'){
+   const ok=gradeRoot(final,t);
+   return {ok,reason:ok?'Корень верный.':'Итоговый корень неверен или не записан числом.',badStep:-1};
+ }
+ // Проверяем каждую записанную строку, а не один лишь правильный корень.
+ // Не требуем конкретного порядка равносильных преобразований.
+ const initial=oriented(parseEq(t.initial,t.x));
+ let meaningful=false;
+ for(let i=0;i<entered.length-1;i++){
+   const raw=entered[i],p=parseEq(raw,t.x);
+   if(!p||!equivalent(p,t))return {ok:false,reason:'Строка '+(i+1)+' не является равносильным уравнением.',badStep:i};
+   if(!gradeRoot(raw,t)&&(!sameSides(initial,oriented(p))||bracketCount(raw)<bracketCount(t.initial)))meaningful=true;
+ }
+ if(!gradeRoot(final,t))return {ok:false,reason:'Итоговый корень неверен или не записан числом.',badStep:entered.length-1};
+ if(t.level>=2&&!meaningful)return {ok:false,reason:'Корень верный, но не показано существенное промежуточное преобразование.',badStep:-1};
+ return {ok:true,reason:'Корень и все записанные преобразования верны.',badStep:-1};
+}
+function gradeReference(t){
+ let v=t.initial,a=[v];
+ // Тот же проверенный математический путь, что используется в обучении.
+ for(let i=0;i<12&&!rootLine(v,t);i++){
+   const next=hintFor(v,t).example;
+   if(!next||norm(next)===norm(v))break;
+   a.push(next);v=next;
+ }
+ return a;
+}
+function gradeStart(){
+ const level=Number($('level').value),n=Number($('gradeCount').value),criterion=$('gradeCriterion').value;
+ gradeSession={level,n,criterion,questions:gradeBuildQuestions(level,n),records:[],i:0,phase:'solving'};
+ completed=0;levelCompleted={1:0,2:0,3:0};previousTask='';
+ $('gradeResultScreen').hidden=true;$('settingsScreen').hidden=true;$('trainingScreen').hidden=false;$('riverScreen').hidden=true;$('counterBox').hidden=true;
+ gradeLoad();
+}
+function gradeLoad(){
+ gradeSession.phase='solving';task=gradeSession.questions[gradeSession.i];lines=[task.initial];done=false;field.value='';
+ resetRootCheck();hideHint();setFeedback();selectedSettings();renderGrade();window.scrollTo(0,0);
+}
+function gradeNeutral(message){$('feedback').textContent=message;$('feedback').classList.remove('bad');field.classList.remove('bad')}
+function renderGrade(){
+ $('trainingScreen').classList.add('grade-mode');
+ const s=gradeSession,submitted=s.phase==='submitted',answerOnly=s.criterion==='answer';
+ $('history').replaceChildren();lines.forEach((v,i)=>{
+   let row=document.createElement('div');row.className='history-row';
+   let f=document.createElement('span');f.className='formula';f.textContent=displayLine(v);row.append(f);$('history').append(row);
+ });
+ $('openRiverDuring').hidden=true;$('pn').hidden=true;$('success').hidden=true;$('entry').hidden=submitted;
+ $('gradeAccepted').hidden=!submitted;$('gradeProgress').hidden=false;
+ $('gradeTaskNumber').textContent='Задание '+(s.i+1)+' из '+s.n;
+ $('gradeCompleted').textContent='Сдано: '+s.records.length+' из '+s.n;
+ $('gradeBarFill').style.width=(s.records.length/s.n*100)+'%';$('gradeBar').setAttribute('aria-valuenow',String(s.records.length));
+ $('gradeBar').setAttribute('aria-valuemax',String(s.n));
+ $('levelProgress').textContent=answerOnly?'Реши в тетради или устно. Запиши корень.':'Сохраняй строки решения. Проверка — после всей работы.';
+ $('entryTitle').textContent=answerOnly?'Итоговый ответ':'Запись решения';
+ $('instruction').textContent=answerOnly?'Введи x = число или само число.':'Запиши очередную строку. Когда найдёшь x, нажми «Сдать задание». Можно объединять преобразования.';
+ $('stepWhy').hidden=true;$('hint').hidden=true;$('hintCard').hidden=true;$('undo').hidden=answerOnly;$('undo').disabled=lines.length<2;
+ field.placeholder=answerOnly?'Введите корень':'Введите строку решения';
+ $('check').textContent=answerOnly?'Сдать ответ →':'Записать строку';
+ $('gradeSubmit').hidden=answerOnly;$('gradeSkip').hidden=false;
+ $('gradeSubmit').textContent='Сдать задание →';
+ $('gradeNext').textContent=s.i===s.n-1?'Получить оценку →':'Следующее задание →';
+ fitInput();
+}
+function gradeRecordLine(){
+ if(!gradeActive()||gradeSession.phase!=='solving')return;
+ if(gradeSession.criterion==='answer')return gradeSubmitTask(false);
+ const v=field.value.trim();
+ if(!v)return gradeNeutral('Введи строку решения.');
+ if(v.length>150)return gradeNeutral('Запись слишком длинная. Раздели решение на строки.');
+ // Записываем без подсказки о математической правильности.
+ lines.push(v);field.value='';gradeNeutral('Строка записана.');renderGrade();
+}
+function gradeSubmitTask(skip=false){
+ const s=gradeSession;
+ if(!gradeActive()||s.phase!=='solving')return;
+ const v=field.value.trim(),answerOnly=s.criterion==='answer';
+ if(v.length>150)return gradeNeutral('Запись слишком длинная. Раздели решение на строки.');
+ if(skip&&!confirm('Пропустить это задание? Оно будет отмечено как пропущенное.'))return;
+ if(!skip&&!(v||(!answerOnly&&lines.length>1)))return gradeNeutral('Запиши ответ или нажми «Пропустить».');
+ let student=answerOnly?(v?[v]:[]):[...lines.slice(1)];
+ if(!answerOnly&&v)student.push(v);
+ s.records.push({student,skipped:skip});
+ lines=[task.initial,...student];field.value='';done=true;s.phase='submitted';
+ gradeNeutral('');$('gradeAcceptedTitle').textContent=skip?'Задание пропущено':'Задание принято';renderGrade();
+ $('gradeNext').focus({preventScroll:true});
+}
+function gradeNextTask(){
+ const s=gradeSession;if(!s||s.phase!=='submitted')return;
+ if(s.i===s.n-1){gradeFinish();return}
+ s.i++;gradeLoad();
+}
+function gradeFinish(){
+ const s=gradeSession;if(!s||s.records.length!==s.n)return;
+ s.phase='result';
+ const results=s.questions.map((t,i)=>gradeEvaluate(t,s.records[i],s.criterion));
+ const n=results.filter(r=>r.ok).length,mark=gradeMark(n,s.n);
+ $('trainingScreen').hidden=true;$('gradeResultScreen').hidden=false;
+ $('gradeResultMark').textContent=String(mark);$('gradeResultMark').dataset.mark=String(mark);
+ $('gradeScore').textContent=n+' из '+s.n;$('gradeResultCorrect').textContent=String(n);
+ $('gradeResultErrors').textContent=String(s.n-n);
+ $('gradeResultTitle').textContent=mark===5?'Отличная работа!':mark===4?'Хорошая работа!':mark===3?'Есть над чем поработать':'Потренируйся ещё';
+ $('gradeResultMeta').textContent='Уровень '+s.level+' · '+LEVELS[s.level-1].name+' · '+(s.criterion==='solution'?'Решение и ответ':'Только корень');
+ $('gradeResultScale').textContent='Шкала: '+gradeScaleText(s.n)+'.';
+ const box=$('gradeReview');box.replaceChildren();
+ s.questions.forEach((t,i)=>{
+   const record=s.records[i],res=results[i],item=document.createElement('details');
+   item.className='grade-review-item';item.open=!res.ok;
+   const head=document.createElement('summary'),status=document.createElement('span'),problem=document.createElement('span');
+   status.className='grade-review-status '+(res.ok?'correct':'incorrect');status.textContent=res.ok?'✓ Верно':'✗ С ошибкой';
+   if(record.skipped)status.textContent='Пропущено';
+   problem.textContent=(i+1)+'. '+displayLine(t.initial);head.append(problem,status);item.append(head);
+   const desc=document.createElement('p');desc.className='grade-review-reason';desc.textContent=res.reason;item.append(desc);
+   const row=document.createElement('div');row.className='grade-review-grid';
+   const student=document.createElement('div'),example=document.createElement('div');
+   const labelA=document.createElement('h3'),labelB=document.createElement('h3');labelA.textContent='Твоя запись';labelB.textContent='Один из способов решения';student.append(labelA);example.append(labelB);
+   if(!record.student.length){const p=document.createElement('p');p.textContent='Нет записи.';student.append(p)}
+   record.student.forEach((line,j)=>{const p=document.createElement('div');p.className='grade-review-formula'+(res.badStep===j?' grade-bad-step':'');p.textContent=displayLine(line);student.append(p)});
+   gradeReference(t).forEach((line,j,a)=>{const p=document.createElement('div');p.className='grade-review-formula'+(j===a.length-1?' grade-good-step':'');p.textContent=displayLine(line);example.append(p)});
+   row.append(student,example);item.append(row);box.append(item);
+ });
+ window.scrollTo(0,0);$('gradeAgain').focus({preventScroll:true});
+}
+function gradeExit(){
+ if(gradeActive()&&!confirm('Выйти из проверочной работы? Незавершённый результат не будет сохранён.'))return false;
+ gradeSession=null;$('gradeResultScreen').hidden=true;$('gradeAccepted').hidden=true;$('gradeProgress').hidden=true;
+ return true;
+}
+$('gradeCount').onchange=gradeDescribe;$('gradeCriterion').onchange=gradeDescribe;
+$('gradeSubmit').onclick=()=>gradeSubmitTask(false);$('gradeSkip').onclick=()=>gradeSubmitTask(true);
+$('gradeNext').onclick=gradeNextTask;$('gradeAgain').onclick=gradeStart;$('gradeSettingsBack').onclick=returnSettings;
 
 window.addEventListener('resize',fitInput);describeSettings();updateThemeButton();
 </script></body></html>
