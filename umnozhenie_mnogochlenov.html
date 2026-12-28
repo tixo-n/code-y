@@ -42,9 +42,9 @@ html[data-theme=dark]{color-scheme:dark;--bg:#100f29;--surface:#201d40;--soft:#1
 </section>
 <section id="session" hidden><div class="status"><button class="secondary" id="back">← Настройки</button><span id="modeLabel"></span><span id="counter"></span></div><div class="progress" role="progressbar" aria-label="Выполнено заданий" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
 <div class="panel"><div class="problem"><div id="taskLabel" class="label"></div><div id="expr" class="math"></div></div>
-<div id="steps" hidden><h3 id="stageTitle"></h3><div id="stagePrompt" class="muted"></div><div class="table-wrap"><table id="productTable" class="prod-table" aria-label="Таблица произведений"></table></div><div id="expanded" class="expanded math" hidden></div></div>
+<div id="steps" hidden><h3 id="stageTitle"></h3><div id="stagePrompt" class="muted"></div><div id="productPaint" class="cell-palette" role="group" aria-label="Выделение подобных слагаемых" hidden><div class="cell-palette-label">Выдели подобные слагаемые одним цветом</div><div class="cell-palette-tools"><button type="button" class="paint-tool" data-paint="input" aria-pressed="true" aria-label="Без выделения">Без выделения</button><button type="button" class="paint-tool paint-swatch" data-paint="yellow" title="Жёлтый" aria-label="Жёлтый цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="blue" title="Голубой" aria-label="Голубой цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="pink" title="Розовый" aria-label="Розовый цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="mint" title="Мятный" aria-label="Мятный цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="lilac" title="Сиреневый" aria-label="Сиреневый цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="orange" title="Персиковый" aria-label="Персиковый цвет" aria-pressed="false"></button><button type="button" class="paint-tool" data-paint="erase" aria-pressed="false">Ластик</button><button type="button" class="paint-tool paint-clear" data-paint="clear">Снять все цвета</button></div><p class="cell-palette-note muted small" aria-live="polite"></p></div><div class="table-wrap"><table id="productTable" class="prod-table" aria-label="Таблица произведений"></table></div><div id="expanded" class="expanded math" hidden></div></div>
 <div id="scratchControls" class="scratch-controls" hidden><button type="button" class="secondary" id="toggleScratch" aria-expanded="false" aria-controls="scratchPanel">Показать таблицу</button></div>
-<div id="scratchPanel" class="scratch-panel" hidden><h3>Таблица для черновика</h3><p class="muted small">При желании запиши множители в верхней строке и левом столбце, а произведения — внутри таблицы. Заполнять её необязательно. Проверяется только итоговый ответ.</p><div class="table-wrap"><table id="scratchTable" class="prod-table" aria-label="Необязательная таблица произведений"></table></div><button id="toFinal" type="button" class="secondary">К итоговому ответу ↓</button></div>
+<div id="scratchPanel" class="scratch-panel" hidden><h3>Таблица для черновика</h3><p class="muted small">При желании запиши множители в верхней строке и левом столбце, а произведения — внутри таблицы. Заполнять её необязательно. Проверяется только итоговый ответ.</p><div id="scratchPaint" class="cell-palette" role="group" aria-label="Выделение подобных слагаемых"><div class="cell-palette-label">Выдели подобные слагаемые одним цветом</div><div class="cell-palette-tools"><button type="button" class="paint-tool" data-paint="input" aria-pressed="true" aria-label="Режим ввода">Ввод</button><button type="button" class="paint-tool paint-swatch" data-paint="yellow" title="Жёлтый" aria-label="Жёлтый цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="blue" title="Голубой" aria-label="Голубой цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="pink" title="Розовый" aria-label="Розовый цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="mint" title="Мятный" aria-label="Мятный цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="lilac" title="Сиреневый" aria-label="Сиреневый цвет" aria-pressed="false"></button><button type="button" class="paint-tool paint-swatch" data-paint="orange" title="Персиковый" aria-label="Персиковый цвет" aria-pressed="false"></button><button type="button" class="paint-tool" data-paint="erase" aria-pressed="false">Ластик</button><button type="button" class="paint-tool paint-clear" data-paint="clear">Снять все цвета</button></div><p class="cell-palette-note muted small" aria-live="polite"></p></div><div class="table-wrap"><table id="scratchTable" class="prod-table" aria-label="Необязательная таблица произведений"></table></div><button id="toFinal" type="button" class="secondary">К итоговому ответу ↓</button></div>
 <div id="answerArea" hidden><p id="prompt" class="prompt"></p><div class="inputrow"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ" placeholder="Например, −3x² + 2x"><button id="check" class="primary" type="button">Проверить</button></div><p id="keyboardTarget" class="label" hidden></p><div id="keyboard" class="keyboard" aria-label="Математическая клавиатура"></div><p class="muted small">Степени можно вводить как x² или x^2. Порядок букв и слагаемых не важен.</p></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
 <div class="actions"><button id="demo" class="primary" hidden>Показать шаг</button><button id="hint" class="secondary" hidden>Подсказка</button><button id="solution" class="secondary" hidden>Показать решение</button><button id="skip" class="secondary" hidden>Пропустить</button><button id="next" class="primary" hidden>Далее →</button></div>
@@ -58,6 +58,28 @@ html[data-theme=dark]{color-scheme:dark;--bg:#100f29;--surface:#201d40;--soft:#1
 .prod-table td.active{padding:3px}.cell-input{width:100%;min-width:0;box-sizing:border-box;display:block;padding:7px 3px;border:1px solid var(--accent);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;text-align:center;outline-offset:1px}.cell-input::placeholder{color:var(--muted);opacity:.85}.cell-input:focus{outline:2px solid var(--accent);outline-offset:1px}.inputrow:has(#answer[hidden]){justify-content:flex-start}.inputrow:has(#answer[hidden]) #check{width:auto}.prod-table td.active:focus-within{box-shadow:0 0 0 2px var(--accentSoft)}
 @media(max-width:520px){.prod-table:has(.cell-input){min-width:320px}.prod-table:has(tr>th:nth-child(4)){min-width:390px}.cell-input{font-size:16px;padding:8px 2px}.inputrow:has(#answer[hidden]) #check{width:100%}}
 .scratch-controls{margin:8px 0 16px}.scratch-panel{margin:12px 0 18px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--soft)}.scratch-panel h3{margin:0 0 5px}.scratch-panel .prod-table td{padding:3px}.scratch-panel .cell-input{border-color:var(--border);font-weight:500}.scratch-panel .scratch-input.selected{border:2px solid var(--accent);background:var(--accentSoft)}.scratch-panel .prod-table th{background:var(--accentSoft);padding:3px}.scratch-panel .prod-table th .cell-input{background:var(--surface)}@media(max-width:520px){.scratch-panel{padding:9px}.scratch-panel .prod-table{min-width:290px}.scratch-panel .prod-table:has(tr>th:nth-child(4)){min-width:390px}}
+
+/* Ручная маркировка подобных слагаемых: цвета не участвуют в проверке. */
+[data-paint="yellow"],[data-cell-color="yellow"]{--mark-bg:#ffe49b;--mark-border:#a57a19}
+[data-paint="blue"],[data-cell-color="blue"]{--mark-bg:#bce3ff;--mark-border:#3c83bc}
+[data-paint="pink"],[data-cell-color="pink"]{--mark-bg:#ffc6df;--mark-border:#b45380}
+[data-paint="mint"],[data-cell-color="mint"]{--mark-bg:#bdebd3;--mark-border:#3b9875}
+[data-paint="lilac"],[data-cell-color="lilac"]{--mark-bg:#ddcbff;--mark-border:#8061bb}
+[data-paint="orange"],[data-cell-color="orange"]{--mark-bg:#ffc9aa;--mark-border:#b96935}
+.cell-palette{margin:12px 0 6px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.cell-palette-label{font-size:15px;font-weight:650;margin-bottom:8px}
+.cell-palette-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.paint-tool{min-height:44px;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--text);font-size:14px;font-weight:650}
+.paint-tool[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.paint-tool.paint-swatch{background:var(--mark-bg);border:2px solid var(--mark-border);width:44px;min-width:44px;padding:0;display:grid;place-items:center;color:#231f30;font-size:23px}
+.paint-swatch[aria-pressed=true]::after{content:"✓"}
+.cell-palette-note{margin:9px 0 0;min-height:1.5em}
+.prod-table td[data-cell-color]{background:var(--mark-bg);color:#251f30;border-color:var(--mark-border);box-shadow:inset 0 0 0 1px var(--mark-border)}
+.scratch-panel .prod-table td[data-cell-color] .scratch-input{background:var(--mark-bg);color:#251f30;border-color:var(--mark-border)}
+.scratch-panel .prod-table td[data-cell-color] .scratch-input.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.prod-table.painting td[data-paint-cell],.prod-table.painting td[data-paint-cell] input{cursor:crosshair}
+.prod-table td[data-paint-cell]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:520px){.cell-palette{padding:9px}.paint-tool{font-size:13px;padding:7px 9px}.cell-palette-tools{gap:7px}}
 </style>
 <script>
 'use strict';
@@ -116,8 +138,56 @@ let topic='distribute',mode='learn',level=1,questions=[],idx=0,records=[],state=
 function show(id){for(let x of ['home','session','result'])$(x).hidden=x!==id;window.scrollTo(0,0)}
 function feedback(type,title,detail=''){let box=$('feedback');box.className='feedback '+type;box.replaceChildren();let b=document.createElement('b');b.textContent=title;box.append(b);if(detail){let p=document.createElement('p');p.textContent=detail;box.append(p)}box.hidden=false}
 function assisted(){return mode==='learn'||mode==='guided'}
+
+const paintNames={"yellow":"Жёлтый","blue":"Голубой","pink":"Розовый","mint":"Мятный","lilac":"Сиреневый","orange":"Персиковый"};
+let paintTool='input';
+function paintEnabled(){return paintTool!=='input'&&state&&!state.completed}
+function markCell(td,store,n){let color=store[n];if(color)td.dataset.cellColor=color;else delete td.dataset.cellColor}
+function applyPaint(td,store,n){
+ if(!paintEnabled())return;
+ if(paintTool==='erase')delete store[n];else store[n]=paintTool;
+ markCell(td,store,n);
+}
+function connectPaintCell(td,store,n,field=null){
+ td.dataset.paintCell=String(n);markCell(td,store,n);
+ if(!field)td.tabIndex=0;
+ td.addEventListener('pointerdown',e=>{if(paintEnabled()){e.preventDefault()}});
+ td.addEventListener('click',()=>{if(paintEnabled())applyPaint(td,store,n)});
+ td.addEventListener('keydown',e=>{if(e.key==='Escape'){setPaintTool('input');return}if(paintEnabled()&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();applyPaint(td,store,n)}});
+}
+function setPaintTool(tool){
+ if(tool!=='input'&&tool!=='erase'&&!Object.hasOwn(paintNames,tool))return;
+ paintTool=tool;
+ if(tool!=='input'&&independent()){if(document.activeElement?.matches('#scratchTable .scratch-input'))document.activeElement.blur();selectScratch(null)}
+ syncPaint();
+}
+function syncPaint(){
+ const enabled=state&&!state.completed;
+ for(const id of ['productPaint','scratchPaint']){
+  const panel=$(id);
+  if(id==='productPaint')panel.hidden=!assisted()||phase==='cell'||!enabled;
+  for(const button of panel.querySelectorAll('[data-paint]')){
+    const tool=button.dataset.paint;button.disabled=!enabled;
+    if(tool!=='clear')button.setAttribute('aria-pressed',String(tool===paintTool));
+  }
+  panel.querySelector('.cell-palette-note').textContent=paintTool==='input'?(id==='scratchPaint'?'Вводи выражения или выбери цвет.':'Выбери цвет и нажми на клетки.') :paintTool==='erase'?'Нажми на клетку, чтобы снять цвет.':paintNames[paintTool]+' цвет: нажимай на клетки.'+(id==='scratchPaint'?' Для записи выбери «Ввод».':'');
+ }
+ for(const id of ['productTable','scratchTable'])$(id).classList.toggle('painting',!!enabled&&paintTool!=='input');
+ all('#scratchTable td[data-paint-cell] .scratch-input').forEach(f=>f.readOnly=!!enabled&&paintTool!=='input');
+}
+function clearPaint(){
+ if(!state||state.completed)return;
+ const marks=independent()?state.scratchMarks:state.productMarks;
+ for(const n of Object.keys(marks))delete marks[n];
+ const table=$(independent()?'scratchTable':'productTable');
+ table.querySelectorAll('td[data-cell-color]').forEach(td=>delete td.dataset.cellColor);
+}
+for(const button of all('.cell-palette [data-paint]')){
+ button.onclick=()=>{if(!state||state.completed)return;if(button.dataset.paint==='clear')clearPaint();else setPaintTool(button.dataset.paint)};
+}
+
 function renderTable(){let q=state.q,table=$('productTable');table.replaceChildren();let head=document.createElement('tr');let th=document.createElement('th');th.textContent='×';head.append(th);q.B.forEach((b,j)=>{let h=document.createElement('th');h.scope='col';h.textContent=mono(b);if(phase==='cell'&&j===focusCell%q.B.length)h.className='factor';head.append(h)});table.append(head);q.A.forEach((a,i)=>{let row=document.createElement('tr'),h=document.createElement('th');h.scope='row';h.textContent=mono(a);if(phase==='cell'&&i===Math.floor(focusCell/q.B.length))h.className='factor';row.append(h);q.B.forEach((b,j)=>{let n=i*q.B.length+j,td=document.createElement('td');const active=n===focusCell&&phase==='cell';td.className=state.filled[n]?'filled':active?'active':'';
-if(state.filled[n])td.textContent=mono(q.products[n]);
+if(state.filled[n]){td.textContent=mono(q.products[n]);connectPaintCell(td,state.productMarks,n)}
 else if(active&&mode==='guided'){
  const inp=document.createElement('input');inp.id='cellAnswer';inp.type='text';inp.className='cell-input';inp.placeholder='?';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('aria-label','Произведение '+mono(a)+' на '+mono(b));inp.maxLength=80;
  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
@@ -126,15 +196,15 @@ else if(active&&mode==='guided'){
 let scratchOpen=false,scratchIndex=null;
 const independent=()=>mode==='test'||mode==='grade';
 function selectScratch(i){scratchIndex=i;all('#scratchTable .scratch-input').forEach((el,j)=>{el.classList.toggle('selected',i===j)});$('keyboardTarget').hidden=!independent()||!scratchOpen;$('keyboardTarget').textContent=i===null?'Клавиатура: итоговый ответ':'Клавиатура: '+($('scratch-'+i)?.getAttribute('aria-label')||'таблица')}
-function finalFocus(){selectScratch(null);$('answer').focus({preventScroll:true})}
+function finalFocus(){setPaintTool('input');selectScratch(null);$('answer').focus({preventScroll:true})}
 function renderScratch(){
  const table=$('scratchTable'),q=state.q;table.replaceChildren();let index=0;
  function cell(tag,label){
   const td=document.createElement(tag),f=document.createElement('input'),n=index++;
   f.id='scratch-'+n;f.type='text';f.className='cell-input scratch-input';f.autocomplete='off';f.autocapitalize='off';f.spellcheck=false;f.maxLength=80;f.value='';f.setAttribute('aria-label',label);
-  f.onfocus=()=>selectScratch(n);f.onclick=()=>selectScratch(n);
-  f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const next=$('scratch-'+(n+1));if(next){selectScratch(n+1);focusInput()}else finalFocus()}};
-  td.append(f);return td;
+  f.onfocus=()=>{if(tag==='th'&&paintEnabled())setPaintTool('input');if(!paintEnabled())selectScratch(n)};f.onclick=()=>{if(tag==='th'&&paintEnabled())setPaintTool('input');if(!paintEnabled())selectScratch(n)};
+  f.onkeydown=e=>{if(paintEnabled()&&tag==='td'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Enter'){e.preventDefault();const next=$('scratch-'+(n+1));if(next){selectScratch(n+1);focusInput()}else finalFocus()}};
+  td.append(f);if(tag==='td')connectPaintCell(td,state.scratchMarks,n,f);return td;
  }
  const head=document.createElement('tr'),corner=document.createElement('th');corner.textContent='×';head.append(corner);
  q.B.forEach((_,j)=>{const h=cell('th','верхний множитель '+(j+1));h.scope='col';head.append(h)});table.append(head);
@@ -146,11 +216,11 @@ function activeInput(){if(independent()&&scratchOpen&&scratchIndex!==null)return
 function focusInput(){if(mode!=='learn'&&!state.completed){const f=activeInput();if(f){f.focus({preventScroll:true});const wrap=f.closest?.('.table-wrap');if(wrap){const a=f.getBoundingClientRect(),b=wrap.getBoundingClientRect();if(a.right>b.right)wrap.scrollLeft+=a.right-b.right+6;else if(a.left<b.left)wrap.scrollLeft-=b.left-a.left+6}}}}
 function syncInput(){const inCell=mode==='guided'&&phase==='cell';$('answer').hidden=inCell;$('answer').disabled=inCell||state.completed;$('check').textContent=mode==='grade'?'Принять ответ':inCell?'Проверить клетку':'Проверить';if(inCell)$('prompt').textContent='Введи произведение в выделенную клетку';}
 function setProgress(n){$('bar').style.width=(n/questions.length*100)+'%';document.querySelector('.progress').setAttribute('aria-valuenow',Math.round(n/questions.length*100))}
-function renderQuestion(){let q=questions[idx];state={q,filled:Array(q.products.length).fill(false),wrong:false,hint:false,student:[],completed:false,final:'',correct:false};phase=assisted()?'cell':'final';focusCell=0;scratchIndex=null;$('toggleScratch').disabled=false;$('toFinal').disabled=false;if(independent())renderScratch();syncScratch();$('modeLabel').textContent=modes[mode]+' · уровень '+level;$('counter').textContent='Задание '+(idx+1)+' из '+questions.length;$('taskLabel').textContent=names[q.kind];$('expr').textContent=q.expr;$('feedback').hidden=true;$('next').hidden=true;$('skip').hidden=mode!=='grade';$('skip').disabled=false;$('steps').hidden=!assisted();$('expanded').hidden=true;$('answer').disabled=false;$('check').disabled=false;$('answer').value='';$('check').textContent=mode==='grade'?'Принять ответ':'Проверить';$('hint').hidden=mode!=='guided';$('solution').hidden=mode!=='guided';$('demo').hidden=mode!=='learn';$('answerArea').hidden=mode==='learn';setProgress(idx);renderKeys(q);updateStage();focusInput()}
-function updateStage(){let q=state.q;if(assisted()){renderTable();if(phase==='cell'){let a=q.A[Math.floor(focusCell/q.B.length)],b=q.B[focusCell%q.B.length];$('stageTitle').textContent='Раскрываем скобки: произведение '+(focusCell+1)+' из '+q.products.length;$('stagePrompt').textContent='Умножь '+mono(a)+' на '+(b.c<0?'('+mono(b)+')':mono(b))+'.';$('prompt').textContent='Запиши произведение этих одночленов';$('demo').textContent='Показать произведение';}else{$('stageTitle').textContent=mode==='guided'?'Собери итоговый многочлен':'Приводим подобные слагаемые';$('stagePrompt').textContent=mode==='guided'?'Запиши все произведения из таблицы с их знаками. '+(q.extra?'Учти также слагаемое за скобками. ':'')+'Приведи подобные, если они есть.':'Все произведения получены. Сложи коэффициенты подобных слагаемых, если они есть.';$('expanded').hidden=mode==='guided';$('expanded').textContent=mode==='guided'?'':expression(q.expanded);$('prompt').textContent='Запиши итоговый ответ в стандартном виде';$('demo').textContent='Показать итог';}}else $('prompt').textContent='Выполни умножение и запиши ответ в стандартном виде';syncInput()}
+function renderQuestion(){let q=questions[idx];paintTool='input';state={q,productMarks:{},scratchMarks:{},filled:Array(q.products.length).fill(false),wrong:false,hint:false,student:[],completed:false,final:'',correct:false};phase=assisted()?'cell':'final';focusCell=0;scratchIndex=null;$('toggleScratch').disabled=false;$('toFinal').disabled=false;if(independent())renderScratch();syncScratch();$('modeLabel').textContent=modes[mode]+' · уровень '+level;$('counter').textContent='Задание '+(idx+1)+' из '+questions.length;$('taskLabel').textContent=names[q.kind];$('expr').textContent=q.expr;$('feedback').hidden=true;$('next').hidden=true;$('skip').hidden=mode!=='grade';$('skip').disabled=false;$('steps').hidden=!assisted();$('expanded').hidden=true;$('answer').disabled=false;$('check').disabled=false;$('answer').value='';$('check').textContent=mode==='grade'?'Принять ответ':'Проверить';$('hint').hidden=mode!=='guided';$('solution').hidden=mode!=='guided';$('demo').hidden=mode!=='learn';$('answerArea').hidden=mode==='learn';setProgress(idx);renderKeys(q);updateStage();focusInput()}
+function updateStage(){let q=state.q;if(assisted()){renderTable();if(phase==='cell'){let a=q.A[Math.floor(focusCell/q.B.length)],b=q.B[focusCell%q.B.length];$('stageTitle').textContent='Раскрываем скобки: произведение '+(focusCell+1)+' из '+q.products.length;$('stagePrompt').textContent='Умножь '+mono(a)+' на '+(b.c<0?'('+mono(b)+')':mono(b))+'.';$('prompt').textContent='Запиши произведение этих одночленов';$('demo').textContent='Показать произведение';}else{$('stageTitle').textContent=mode==='guided'?'Собери итоговый многочлен':'Приводим подобные слагаемые';$('stagePrompt').textContent=mode==='guided'?'Запиши все произведения из таблицы с их знаками. '+(q.extra?'Учти также слагаемое за скобками. ':'')+'Приведи подобные, если они есть.':'Все произведения получены. Сложи коэффициенты подобных слагаемых, если они есть.';$('expanded').hidden=mode==='guided';$('expanded').textContent=mode==='guided'?'':expression(q.expanded);$('prompt').textContent='Запиши итоговый ответ в стандартном виде';$('demo').textContent='Показать итог';}}else $('prompt').textContent='Выполни умножение и запиши ответ в стандартном виде';syncInput();syncPaint()}
 function start(list){scratchOpen=false;scratchIndex=null;level=Number($('level').value);questions=list||generate(topic,level,mode==='grade'?(Number($('count').value)===4?4:6):Number($('count').value));idx=0;records=[];show('session');renderQuestion()}
 function advanceCell(){state.filled[focusCell]=true;focusCell++;if(focusCell>=state.q.products.length)phase='final';$('answer').value='';updateStage();if(mode==='guided')focusInput()}
-function finish(correct,title,detail=''){state.correct=correct;state.completed=true;phase='done';$('toggleScratch').disabled=true;$('toFinal').disabled=true;all('#scratchTable .scratch-input').forEach(f=>f.disabled=true);$('keyboardTarget').hidden=true;records.push({...state});$('answer').disabled=true;$('check').disabled=true;all('.key').forEach(b=>b.disabled=true);$('hint').hidden=true;$('solution').hidden=true;$('skip').hidden=true;$('demo').hidden=true;if(assisted()){renderTable();$('expanded').hidden=false;$('expanded').textContent=expression(state.q.expanded)+(expression(state.q.expanded)===expression(state.q.answer)?'':' = '+expression(state.q.answer))}feedback(mode==='grade'?'neutral':mode==='learn'?'neutral':correct?'good':'bad',title,detail);setProgress(idx+1);$('next').hidden=false;$('next').textContent=idx===questions.length-1?(mode==='grade'?'Получить оценку →':'Результат →'):'Следующее задание →';$('next').focus({preventScroll:true})}
+function finish(correct,title,detail=''){state.correct=correct;state.completed=true;phase='done';$('toggleScratch').disabled=true;$('toFinal').disabled=true;all('#scratchTable .scratch-input').forEach(f=>f.disabled=true);$('keyboardTarget').hidden=true;paintTool='input';syncPaint();records.push({...state});$('answer').disabled=true;$('check').disabled=true;all('.key').forEach(b=>b.disabled=true);$('hint').hidden=true;$('solution').hidden=true;$('skip').hidden=true;$('demo').hidden=true;if(assisted()){renderTable();$('expanded').hidden=false;$('expanded').textContent=expression(state.q.expanded)+(expression(state.q.expanded)===expression(state.q.answer)?'':' = '+expression(state.q.answer))}feedback(mode==='grade'?'neutral':mode==='learn'?'neutral':correct?'good':'bad',title,detail);setProgress(idx+1);$('next').hidden=false;$('next').textContent=idx===questions.length-1?(mode==='grade'?'Получить оценку →':'Результат →'):'Следующее задание →';$('next').focus({preventScroll:true})}
 function check(){if(state.completed||mode==='learn')return;if(independent())selectScratch(null);let f=activeInput();if(!f)return;let raw=f.value.trim();if(!raw){feedback('neutral','Введи ответ.');focusInput();return}let q=state.q,cell=phase==='cell',expected=cell?[q.products[focusCell]]:q.answer,ts=parsePoly(raw),ok=samePoly(ts,expected)&&standard(ts||[]);
  if(cell)ok=ok&&ts.length===1;
  state.student.push((cell?'Произведение '+(focusCell+1)+': ':'')+raw);
@@ -171,7 +241,7 @@ function results(){show('result');let graded=mode==='grade',learning=mode==='lea
 function selectMode(m){if(mode!=='grade')practiceCount=$('count').value;mode=m;all('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===m)));$('count').disabled=false;$('count12').disabled=m==='grade';$('count12').hidden=m==='grade';$('count').value=m==='grade'?'6':practiceCount;$('rules').hidden=m!=='grade';if(m==='grade')updateGradeScale();$('start').textContent=m==='grade'?'Начать проверку':'Начать'}
 $('count').onchange=()=>{if(mode==='grade')updateGradeScale()};
 all('[data-topic]').forEach(b=>b.onclick=()=>{topic=b.dataset.topic;all('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
-all('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));$('start').onclick=()=>start();$('back').onclick=()=>{if(confirm('Вернуться к настройкам? Текущая работа не сохранится.'))show('home')};$('toggleScratch').onclick=toggleScratch;$('toFinal').onclick=finalFocus;$('answer').onfocus=()=>{if(independent())selectScratch(null)};$('answer').onclick=()=>{if(independent())selectScratch(null)};$('check').onclick=()=>check();$('answer').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};$('hint').onclick=showHint;$('solution').onclick=reveal;$('demo').onclick=reveal;$('skip').onclick=()=>{if(mode==='grade'&&!state.completed&&confirm('Пропустить задание? За него будет 0 баллов.')){state.wrong=true;state.final='Пропущено';finish(false,'Ответ записан.','Результат будет показан в конце.')}};$('next').onclick=()=>{if(!state.completed)return;idx++;if(idx===questions.length)results();else renderQuestion()};$('again').onclick=()=>start();$('settingsBack').onclick=()=>show('home');$('retry').onclick=()=>{let retry=records.filter(r=>r.wrong||r.hint).map(r=>r.q);if(retry.length&&mode!=='grade')start(retry)};
+all('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));$('start').onclick=()=>start();$('back').onclick=()=>{if(confirm('Вернуться к настройкам? Текущая работа не сохранится.'))show('home')};$('toggleScratch').onclick=toggleScratch;$('toFinal').onclick=finalFocus;$('answer').onfocus=()=>{if(independent()){if(paintEnabled())setPaintTool('input');selectScratch(null)}};$('answer').onclick=()=>{if(independent())selectScratch(null)};$('check').onclick=()=>check();$('answer').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};$('hint').onclick=showHint;$('solution').onclick=reveal;$('demo').onclick=reveal;$('skip').onclick=()=>{if(mode==='grade'&&!state.completed&&confirm('Пропустить задание? За него будет 0 баллов.')){state.wrong=true;state.final='Пропущено';finish(false,'Ответ записан.','Результат будет показан в конце.')}};$('next').onclick=()=>{if(!state.completed)return;idx++;if(idx===questions.length)results();else renderQuestion()};$('again').onclick=()=>start();$('settingsBack').onclick=()=>show('home');$('retry').onclick=()=>{let retry=records.filter(r=>r.wrong||r.hint).map(r=>r.q);if(retry.length&&mode!=='grade')start(retry)};
 function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀ Светлая':'☾ Тёмная';$('theme').setAttribute('aria-label',t==='dark'?'Включить светлую тему':'Включить тёмную тему');try{localStorage.setItem('code-y-theme',t)}catch{}}
 let stored;try{stored=localStorage.getItem('code-y-theme')}catch{};theme(stored==='light'?'light':'dark');$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 </script></body></html>
