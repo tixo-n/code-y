@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Решаю уравнения · 6 класс | Код Y</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+ --bg:#f4f6fb;--panel:#fff;--text:#20253a;--muted:#666d83;--line:#dce1ee;
+ --soft:#f4f5fd;--accent:#5146bd;--accent2:#426ce0;--accent-ink:#fff;
+ --good:#167451;--good-bg:#e9f8ef;--bad:#b52940;--bad-bg:#fff0f2;
+ --shadow:0 10px 32px #28396c0d;--focus:#695ede;
+ color-scheme:light;
+}
+:root[data-theme="dark"]{
+ --bg:#101321;--panel:#1a2033;--text:#edf0ff;--muted:#b3bad0;--line:#38405a;
+ --soft:#222a40;--accent:#b4a9ff;--accent2:#768bff;--accent-ink:#11182a;
+ --good:#91e7b6;--good-bg:#15372e;--bad:#ffacba;--bad-bg:#40242e;
+ --shadow:0 10px 32px #0003;--focus:#b0a7ff;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:9px 14px;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:var(--soft);border-color:var(--accent)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+nav{max-width:1250px;margin:auto;padding:12px clamp(14px,3vw,30px);display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:850;font-size:20px;letter-spacing:.045em;white-space:nowrap;color:var(--accent)}
+.logo svg{flex:none}
+.brand-note{font-size:13px;color:var(--muted);flex:1}
+.home{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:8px 12px;border-radius:11px;min-height:44px}
+.home svg{width:20px;height:20px}
+#theme{white-space:nowrap}
+main{max-width:1250px;margin:auto;padding:clamp(16px,3vw,30px)}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 25px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.12;letter-spacing:-.045em;margin:8px 0 7px}
+h2{font-size:clamp(19px,2.4vw,26px);letter-spacing:-.025em;line-height:1.2;margin:0 0 17px}
+.muted{color:var(--muted)}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.counter{padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);white-space:nowrap}
+.panel{padding:clamp(16px,2.5vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}
+.settings{max-width:860px;margin:0 auto 28px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.setting{min-width:0;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:15px}
+.setting label{display:block;font-weight:750;margin:0 0 9px}
+.setting select{width:100%;font-size:16px;padding-right:24px}
+.setting p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.example{font-size:clamp(21px,3vw,28px);font-weight:650;margin:10px 0 0;color:var(--accent);overflow-wrap:anywhere}
+.primary{border:0;background:linear-gradient(115deg,#5146bd,#426ce0);color:#fff;font-weight:750}
+.primary:hover:not(:disabled){background:linear-gradient(115deg,#443aa9,#325acb)}
+.start{width:100%;font-size:18px;min-height:54px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;flex:1}
+.chip{display:inline-flex;align-items:center;min-height:35px;padding:5px 10px;border:1px solid var(--line);border-radius:9px;background:var(--soft);font-size:13px;font-weight:650;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.history{display:flex;flex-direction:column;gap:10px}
+.history-row{position:relative;display:grid;place-items:center;min-height:68px;padding:12px 10px;border:1px solid var(--line);border-radius:13px;background:var(--soft);text-align:center;overflow-wrap:anywhere}
+.history-row:last-child{border:2px solid var(--accent);background:var(--panel)}
+.history-row.done{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.formula{font-size:clamp(24px,3.8vw,40px);font-weight:650;line-height:1.35;max-width:100%;font-variant-numeric:tabular-nums}
+.instruction{font-size:clamp(16px,1.65vw,19px);font-weight:650;margin:0 0 13px;min-height:52px;display:flex;align-items:center;background:var(--soft);border-radius:11px;padding:12px}
+#stepInput{display:block;width:100%;height:66px;min-width:0;border:2px solid var(--line);border-radius:13px;background:var(--panel);font-size:clamp(22px,3.2vw,32px);font-weight:650;text-align:center;padding:8px 10px;caret-color:var(--accent)}
+#stepInput::placeholder{font-size:16px;font-weight:500;color:var(--muted)}
+#stepInput.bad{border-color:var(--bad)}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.key{padding:5px;min-height:50px;font-weight:650;font-size:clamp(21px,2.7vw,28px);font-variant-numeric:tabular-nums;line-height:1.1}
+.key.op{background:var(--soft);color:var(--accent)}
+.key.small{font-size:clamp(15px,1.6vw,19px)}
+.key.wide{grid-column:span 2}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1 1 auto;padding-inline:10px;font-weight:650}
+.actions .primary{flex:1 1 100%;min-height:52px;font-weight:800;font-size:17px}
+.feedback{margin:12px 0 0;min-height:24px;font-weight:650;color:var(--good)}
+.feedback.bad{color:var(--bad)}
+.hint-card{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:11px;background:var(--soft);padding:12px 14px;color:var(--text)}
+.hint-card strong{display:block;color:var(--accent);font-size:14px;margin-bottom:5px}
+.hint-card p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.success-card{text-align:center;padding:24px 10px}
+.success-mark{width:70px;height:70px;margin:0 auto 15px;border-radius:50%;background:var(--good-bg);color:var(--good);display:grid;place-items:center;font-size:36px;font-weight:850}
+.success-actions{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto}.success-actions button{min-height:50px;font-weight:750}.success-actions #nextLevel{color:var(--accent);border-color:var(--accent)}
+#finalRoot{font-size:32px;font-weight:750;margin:14px 0 22px;color:var(--good)}
+footer{color:var(--muted);max-width:1250px;padding:0 30px 24px;margin:auto;font-size:13px}
+@media(max-width:760px){
+ .brand-note,.home-label{display:none}.home{padding:8px 11px}.heading{margin-bottom:18px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:12px}.settings-grid{grid-template-columns:1fr;gap:12px}
+ .chips{order:3;flex:1 1 100%}.toolbar>button{flex:1}
+ .panel{border-radius:16px}.key{min-height:48px}.history-row{min-height:54px;padding:8px}
+ .history{gap:7px}.instruction{min-height:0}.heading .meta{gap:6px}#theme{font-size:13px;padding:8px}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s,border-color .12s}}
+</style>
+<script>
+try{let t=localStorage.getItem('code-y-theme')||localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch{}
+</script>
+</head>
+<body>
+<header><nav aria-label="Навигация">
+<a class="logo" href="index.html" aria-label="Код Y — на главную"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 4H11L16 13L21 4H29L20 20V28H12V20Z" fill="currentColor"/><path d="M3 4L16 18L29 4M16 18V28" fill="none" stroke="#d5baff" stroke-width="1.2"/></svg> КОД Y</a>
+<span class="brand-note">Твоя территория математики</span>
+<a class="home" href="index.html" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg><span class="home-label">На главную</span></a>
+<button id="theme" type="button" aria-label="Переключить цветовую тему"></button>
+</nav></header>
+<main>
+<section class="heading"><div><div class="eyebrow">6 КЛАСС · МАТЕМАТИКА</div><h1>Решаю уравнения</h1><div class="muted">Пошаговая тренировка · 3 уровня · без отрицательных чисел</div></div><div class="meta"><button id="full" type="button">⛶ На весь экран</button><span class="counter" id="counterBox" hidden>Решено: <b id="count">0</b></span></div></section>
+<section class="settings" id="settingsScreen" aria-labelledby="settingsTitle"><div class="panel">
+<h2 id="settingsTitle">Настройки тренировки</h2>
+<div class="settings-grid"><div class="setting"><label for="level">Уровень сложности</label><select id="level"><option value="1">1 · Коэффициент перед x</option><option value="2">2 · Перенос слагаемых</option><option value="3">3 · Раскрытие скобок</option></select><p id="levelInfo"></p><div id="levelExample" class="example"></div></div>
+<div class="setting"><label for="mode">Режим работы</label><select id="mode"><option value="learn">Изучаю</option><option value="free">Решаю сам</option></select><p id="modeInfo"></p></div></div>
+<button class="primary start" type="button" id="startPractice">Начать тренировку →</button>
+</div></section>
+<section id="trainingScreen" hidden aria-label="Тренировка">
+<div class="toolbar"><button id="backSettings" type="button">← Настройки</button><div class="chips" aria-label="Выбранные настройки"><span class="chip" id="activeLevel"></span><span class="chip" id="activeMode"></span></div><button id="pn" type="button">Новое уравнение</button></div>
+<div class="layout"><section class="panel" aria-label="Ход решения"><h2>Решение</h2><div class="history" id="history"></div></section>
+<section class="panel"><div id="entry"><h2>Следующий шаг</h2><div class="instruction" id="instruction"></div><input id="stepInput" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Следующая строка уравнения" placeholder="Введите уравнение"><div class="keys" id="keys" aria-label="Математическая клавиатура"></div><div class="actions"><button id="undo" type="button">↶ Отменить шаг</button><button id="hint" type="button" aria-controls="hintCard" aria-expanded="false" hidden>Подсказка</button><button id="check" type="button" class="primary">Проверить шаг</button></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p><div class="hint-card" id="hintCard" hidden><strong id="hintTitle"></strong><p id="hintText"></p></div></div>
+<div id="success" class="success-card" hidden><div class="success-mark" aria-hidden="true">✓</div><h2>Уравнение решено!</h2><div id="finalRoot"></div><div class="success-actions"><button id="nextEquation" class="primary" type="button">Новое уравнение</button><button id="nextLevel" type="button">Следующий уровень →</button></div></div></section></div>
+</section>
+</main><footer>Код Y</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const coin=()=>rnd(0,1)===1;
+const xterm=n=>n===0?'':n===1?'x':n+'x';
+function joined(...items){return items.filter(Boolean).join(' + ')||'0'}
+function lin(a,b,swap=false){let t=xterm(a),n=b?String(b):'';return swap?joined(n,t):joined(t,n)}
+function group(m,n,v,swap=false){return m+'('+lin(n,v,swap)+')'}
+function makeTask(level){
+ // Generate from an integer root. Both sides have nonnegative integer terms.
+ // If both sides have x terms, the larger x coefficient is on the side
+ // with the smaller constant, so a safe, nonnegative transfer always exists.
+ const x=rnd(1,12);
+ let L,R,a,b,c,d,kind;
+ if(level===1){
+   a=rnd(2,12);b=0;c=0;d=a*x;L=xterm(a);R=String(d);kind='coefficient';
+ }else if(level===2){
+   c=coin()?0:rnd(1,8);a=c+rnd(2,9);b=rnd(1,15);d=b+(a-c)*x;
+   L=lin(a,b,coin());R=lin(c,d,coin());kind=c?'both':'one';
+ }else{
+   // Several families: one bracket, a bracket and extra x, and two brackets.
+   // Bracket contents always use addition; the resulting constants are positive.
+   kind=pick(['simple','extra','both','outside']);
+   let m=rnd(2,5),n=kind==='simple'?1:rnd(1,3),v=rnd(1,8);
+   let k=kind==='extra'?rnd(1,4):0,u=kind==='outside'?rnd(1,8):0;
+   a=m*n+k;b=m*v+u;
+   L=joined(group(m,n,v,coin()),xterm(k),u?String(u):'');
+   if(kind==='both'){
+     // Use the smaller of the two x coefficients on the other side.
+     if(a<3)return makeTask(level);
+     let q=rnd(2,Math.min(4,a-1)),j=rnd(1,Math.min(2,Math.floor((a-1)/q)));
+     c=q*j;d=b+(a-c)*x;
+     let w=rnd(1,Math.min(8,Math.floor(d/q))),offset=d-q*w;
+     R=coin()?joined(group(q,j,w,coin()),offset?String(offset):''):joined(offset?String(offset):'',group(q,j,w,coin()));
+   }else{
+     c=kind==='simple'?0:rnd(1,a-1);d=b+(a-c)*x;R=lin(c,d,coin());
+   }
+ }
+ if(coin())[L,R]=[R,L];
+ return {initial:L+' = '+R,x,level,kind};
+}
+// Exact rational, linear parser without eval. A negative intermediate coefficient
+// or free term is flagged, even if a later operation would cancel it.
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a||1n}
+function Q(n,d=1n){if(!d)throw Error('division');if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]}
+const Z=Q(0n),O=Q(1n),qa=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),qs=(a,b)=>Q(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),qm=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),qd=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],zero=a=>a[0]===0n;
+function rational(s){let [a,b='']=s.split('.');return Q(BigInt(a+b),10n**BigInt(b.length))}
+function norm(s){return String(s).toLowerCase().replace(/х/g,'x').replace(/[−–—]/g,'-').replace(/[×·⋅]/g,'*').replace(/[÷:]/g,'/').replace(/,/g,'.').replace(/\s/g,'')}
+function parseSide(raw){
+ let s=norm(raw),i=0,groups=0,negative=false;
+ if(!s||s.length>150)return null;
+ const track=v=>{if(v.some(q=>q[0]<0n))negative=true;return v};
+ function atom(){
+   if(s[i]==='('){i++;groups++;let v=add();if(s[i++]!==')')throw Error('parentheses');return v}
+   if(s[i]==='x'){i++;return [O,Z]}
+   let m=s.slice(i).match(/^\d+(?:\.\d+)?/);
+   if(!m||m[0].length>18)throw Error('number');
+   i+=m[0].length;return [Z,rational(m[0])];
+ }
+ function unary(){
+   if(s[i]==='+'){i++;return unary()}
+   if(s[i]==='-'){i++;let p=unary();return track(p.map(a=>Q(-a[0],a[1])))}
+   return atom();
+ }
+ function mul(){
+   let v=unary();
+   while(i<s.length&&/[*/(x]/.test(s[i])){
+     let op=s[i];if(op==='*'||op==='/')i++;else op='*';
+     let w=unary();
+     if(op==='/'){if(!zero(w[0])||zero(w[1]))throw Error('division');v=track(v.map(q=>qd(q,w[1])))}
+     else{if(!zero(v[0])&&!zero(w[0]))throw Error('degree');v=track([qa(qm(v[0],w[1]),qm(v[1],w[0])),qm(v[1],w[1])])}
+   }
+   return v;
+ }
+ function add(){let v=mul();while(s[i]==='+'||s[i]==='-'){let op=s[i++],w=mul();v=track(v.map((q,j)=>op==='+'?qa(q,w[j]):qs(q,w[j])))}return v}
+ try{let [a,b]=add();if(i!==s.length)return null;return {a,b,groups,negative}}catch{return null}
+}
+function parseEq(s){const p=norm(s).split('=');if(p.length!==2)return null;const L=parseSide(p[0]),R=parseSide(p[1]);return L&&R?[L,R]:null}
+function fmt(q){return String(q[0]).replace('-','−')+(q[1]===1n?'':'/'+q[1])}
+function fmtX(q){return zero(q)?'':eq(q,O)?'x':(q[1]===1n?fmt(q):'('+fmt(q)+')')+'x'}
+function fmtLinear(p){return joined(fmtX(p.a),zero(p.b)?'':fmt(p.b))}
+function numOnly(s){return /^\d+(?:\.\d+)?$/.test(s)}
+function rootLine(v,t){const [l,r]=norm(v).split('=');return l==='x'&&numOnly(r)&&eq(rational(r),Q(BigInt(t.x)))}
+function reverseRoot(v,t){const [l,r]=norm(v).split('=');return r==='x'&&numOnly(l)&&eq(rational(l),Q(BigInt(t.x)))}
+function equivalent(p,t){const [L,R]=p;let A=qs(L.a,R.a),B=qs(R.b,L.b);return !zero(A)&&eq(qm(A,Q(BigInt(t.x))),B)}
+function noNeg(p){return p.every(s=>!s.negative&&s.a[0]>=0n&&s.b[0]>=0n)}
+function splitTerms(s){let depth=0,start=0,out=[];for(let i=0;i<s.length;i++){if(s[i]==='(')depth++;else if(s[i]===')')depth--;else if(depth===0&&i>start&&/[+-]/.test(s[i])&&!/[+\-*/(]/.test(s[i-1])){out.push(s.slice(start,i));start=i}}out.push(s.slice(start));return out}
+function sideSimple(raw){
+ let s=norm(raw),terms=splitTerms(s),seenX=false,seenN=false;
+ for(let t of terms){
+   t=t.replace(/^\+/,'');
+   const p=parseSide(t);if(!p||p.negative)return false;
+   let xmono=/^(?:\d+(?:\.\d+)?\*?)?x$/.test(t)||/^\(\d+\/[1-9]\d*\)\*?x$/.test(t);
+   let numeric=numOnly(t)||/^\d+\/[1-9]\d*$/.test(t);
+   if(xmono&&!zero(p.a)&&!seenX){seenX=true;continue}
+   if(numeric&&!seenN&&!(terms.length>1&&zero(p.b))){
+     // A fraction that can be evaluated to an integer is not reduced.
+     if(t.includes('/')&&p.b[1]===1n)return false;
+     seenN=true;continue;
+   }
+   return false;
+ }
+ return true;
+}
+function hasBracketToOpen(raw){
+ let s=norm(raw).replace(/\(\d+\/[1-9]\d*\)\*?x/g,'x');
+ return /[()]/.test(s);
+}
+function isolated(p){const [L,R]=p;return (!zero(L.a)&&zero(L.b)&&zero(R.a))||(zero(L.a)&&!zero(R.a)&&zero(R.b))}
+function fmtSub(a,b,variable){
+ const f=variable?fmtX:fmt;if(zero(b))return f(a)||'0';return (f(a)||'0')+' − '+f(b);
+}
+function hintFor(v,t){
+ let p=parseEq(v),[L,R]=p,[l,r]=norm(v).split('=');
+ if(rootLine(v,t))return {instruction:'Уравнение решено.',why:'',example:'x = '+t.x,stage:'done'};
+ if(reverseRoot(v,t))return {instruction:'Запиши ответ в виде x = число.',why:'Поменяй левую и правую части равенства местами.',example:'x = '+t.x,stage:'reverse'};
+ if(!sideSimple(l)||!sideSimple(r)){
+   const expand=hasBracketToOpen(l)||hasBracketToOpen(r);
+   return expand?{instruction:'Раскрой скобки и, если нужно, приведи подобные слагаемые.',why:'Умножь каждое слагаемое в скобках на число перед скобками.',example:fmtLinear(L)+' = '+fmtLinear(R),stage:'expand'}:
+   {instruction:'Выполни вычисления и приведи подобные слагаемые.',why:'Сложи или вычти коэффициенты перед x отдельно, а числа без x — отдельно.',example:fmtLinear(L)+' = '+fmtLinear(R),stage:'simplify'};
+ }
+ if(isolated(p)){
+   let left=!zero(L.a),a=left?L.a:R.a,b=left?R.b:L.b;
+   if(eq(a,O))return {instruction:'Вычисли и запиши ответ.',why:'Коэффициент перед x равен 1. Запиши x слева.',example:'x = '+t.x,stage:'divide'};
+   return {instruction:'Раздели обе части уравнения на '+fmt(a)+'.',why:'Чтобы избавиться от коэффициента перед x, нужно разделить обе части на этот коэффициент.',example:left?'x = '+fmt(b)+' : '+fmt(a):fmt(b)+' : '+fmt(a)+' = x',stage:'divide'};
+ }
+ // Since the root is positive, the side with the larger coefficient has
+ // the smaller constant; this choice avoids negative numbers after transfer.
+ let left=qs(L.a,R.a)[0]>0n;
+ let example=left?fmtSub(L.a,R.a,true)+' = '+fmtSub(R.b,L.b,false):fmtSub(L.b,R.b,false)+' = '+fmtSub(R.a,L.a,true);
+ let direction=left?'слева':'справа',other=left?'справа':'слева';
+ return {instruction:'Собери слагаемые с x '+direction+', а числа без x — '+other+'.',why:'Выбери сторону с большим коэффициентом перед x. При переносе через знак равенства знак слагаемого меняется: здесь вычитай меньшее из большего.',example,stage:'transfer'};
+}
+const LEVELS=[
+ {name:'Коэффициент перед x',description:'Найди неизвестный множитель: раздели обе части на коэффициент перед x.',example:'7x = 56'},
+ {name:'Перенос слагаемых',description:'Собери слагаемые с x в одной части, числа — в другой. Приведи подобные и найди x.',example:'7x + 4 = 3x + 28'},
+ {name:'Раскрытие скобок',description:'Раскрой скобки, приведи подобные, перенеси слагаемые и найди x.',example:'5(x + 2) = 2x + 25'}
+];
+let task=null,lines=[],completed=0,done=false,hintCount=0,previousTask='';
+const field=$('stepInput');
+function describeSettings(){
+ const info=LEVELS[Number($('level').value)-1];
+ $('levelInfo').textContent=info.description;$('levelExample').textContent=info.example;
+ $('modeInfo').textContent=$('mode').value==='learn'?'Каждый шаг сопровождается указанием, что нужно сделать. Вводи полное уравнение самостоятельно.':'Самостоятельно выбирай преобразования. Подсказка доступна по запросу.';
+}
+function selectedSettings(){
+ $('activeLevel').textContent='Уровень '+$('level').value+' · '+LEVELS[Number($('level').value)-1].name;
+ $('activeMode').textContent=$('mode').value==='learn'?'Изучаю':'Решаю сам';
+}
+function displayLine(v){return norm(v).replace(/=/g,' = ').replace(/\+/g,' + ').replace(/-/g,' − ').replace(/\*/g,' · ').replace(/\//g,' : ').replace(/\s+/g,' ').trim()}
+function setFeedback(message='',bad=false){
+ $('feedback').textContent=message;
+ $('feedback').classList.toggle('bad',bad);field.classList.toggle('bad',bad);
+}
+function hideHint(){
+ $('hintCard').hidden=true;$('hint').setAttribute('aria-expanded','false');hintCount=0;
+}
+function fitInput(){
+ field.style.fontSize='';
+ let w=field.clientWidth-26;if(w<=0)return;
+ const ctx=(fitInput.canvas||(fitInput.canvas=document.createElement('canvas'))).getContext('2d');
+ if(!ctx)return;
+ let fs=parseFloat(getComputedStyle(field).fontSize);ctx.font='650 '+fs+'px '+getComputedStyle(field).fontFamily;
+ const width=ctx.measureText(field.value).width;
+ if(width>w)field.style.fontSize=Math.max(16,Math.floor(fs*w/width))+'px';
+}
+function render(){
+ $('history').replaceChildren();lines.forEach((v,i)=>{
+   const row=document.createElement('div');row.className='history-row'+(done&&i===lines.length-1?' done':'');
+   const f=document.createElement('span');f.className='formula';f.textContent=displayLine(v);row.append(f);$('history').append(row);
+ });
+ $('entry').hidden=done;$('success').hidden=!done;
+ $('undo').disabled=lines.length<2;
+ const learn=$('mode').value==='learn';$('hint').hidden=learn;
+ if(done){
+   $('finalRoot').textContent='x = '+task.x;
+   $('nextLevel').hidden=Number($('level').value)===3;
+ }else{
+   $('instruction').textContent=learn?hintFor(lines.at(-1),task).instruction:'Выбери следующее преобразование самостоятельно.';
+ }
+ $('count').textContent=completed;fitInput();
+}
+function newPractice(){
+ const level=Number($('level').value);let candidate;
+ for(let i=0;i<20;i++){candidate=makeTask(level);if(candidate.initial!==previousTask)break}
+ task=candidate;previousTask=task.initial;lines=[task.initial];done=false;field.value='';
+ hideHint();setFeedback();selectedSettings();render();window.scrollTo(0,0);
+}
+function beginTraining(){
+ completed=0;previousTask='';$('settingsScreen').hidden=true;$('trainingScreen').hidden=false;
+ $('counterBox').hidden=false;newPractice();
+}
+function returnSettings(){
+ $('trainingScreen').hidden=true;$('settingsScreen').hidden=false;$('counterBox').hidden=true;
+ hideHint();describeSettings();window.scrollTo(0,0);$('startPractice').focus({preventScroll:true});
+}
+function nextLevel(){
+ if(!done||Number($('level').value)>=3)return;
+ $('level').value=String(Number($('level').value)+1);
+ describeSettings();newPractice();
+}
+function check(){
+ if(!task||done)return;
+ const v=field.value.trim();
+ if(!v)return setFeedback('Запиши следующую строку уравнения.',true);
+ const p=parseEq(v);
+ if(!p)return setFeedback('Проверь запись: нужны две части уравнения и один знак =. Делить можно только на ненулевое число.',true);
+ if(!noNeg(p))return setFeedback('Пока решаем без отрицательных чисел. Выбери перенос так, чтобы вычитать меньшее из большего.',true);
+ if(!equivalent(p,task))return setFeedback('Уравнение неравносильно предыдущему. Проверь знаки и вычисления.',true);
+ const last=lines.at(-1),stage=hintFor(last,task).stage;
+ if(norm(v)===norm(last))return setFeedback('Эта строка уже записана. Выполни новое преобразование.',true);
+ // In learning mode, keep the focus on the intended algebraic skill.
+ if($('mode').value==='learn'&&(rootLine(v,task)||reverseRoot(v,task))&&(stage==='expand'||stage==='transfer')){
+   return setFeedback(stage==='expand'?'Корень верный! Сначала покажи раскрытие скобок.':'Корень верный! Сначала покажи перенос слагаемых и избавление от коэффициента.',true);
+ }
+ lines.push(v);field.value='';hideHint();
+ done=rootLine(v,task);if(done)completed++;
+ setFeedback(reverseRoot(v,task)?'Верно! Теперь запиши x слева.':'Верно!');
+ render();
+ if(done)$('nextEquation').focus({preventScroll:true});
+}
+function showHint(){
+ if(done||$('mode').value!=='free')return;
+ const h=hintFor(lines.at(-1),task),i=Math.min(hintCount++,2);
+ $('hintTitle').textContent=['С чего начать?','Почему так?','Пример следующей строки'][i];
+ $('hintText').textContent=[h.instruction,h.why,h.example][i];
+ $('hintCard').hidden=false;$('hint').setAttribute('aria-expanded','true');
+}
+function undo(){
+ if(done||lines.length<2)return;lines.pop();field.value='';hideHint();setFeedback();render();
+}
+function updateThemeButton(){const d=document.documentElement.dataset.theme==='dark';$('theme').textContent=d?'☾ Тёмная':'☀ Светлая'}
+$('theme').onclick=()=>{
+ const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=t;
+ try{localStorage.setItem('code-y-theme',t)}catch{}updateThemeButton();
+};
+function updateFull(){ $('full').textContent=document.fullscreenElement?'⛶ Выйти из полного экрана':'⛶ На весь экран';}
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{if(!$('trainingScreen').hidden)setFeedback('Полноэкранный режим недоступен.');else $('full').textContent='Полный экран недоступен'}
+};
+document.addEventListener('fullscreenchange',updateFull);
+$('level').onchange=describeSettings;$('mode').onchange=describeSettings;
+$('startPractice').onclick=beginTraining;$('backSettings').onclick=returnSettings;
+$('pn').onclick=()=>{if(task&&!done&&lines.length>1&&!confirm('Начать новое уравнение? Текущее решение будет сброшено.'))return;newPractice()};
+$('nextEquation').onclick=newPractice;$('nextLevel').onclick=nextLevel;
+$('check').onclick=check;$('undo').onclick=undo;$('hint').onclick=showHint;
+field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+field.addEventListener('input',()=>{setFeedback();fitInput()});
+const KEYS=[
+ ['7','7'],['8','8'],['9','9'],['x','x'],['+','+'],
+ ['4','4'],['5','5'],['6','6'],['(','('],['−','−'],
+ ['1','1'],['2','2'],['3','3'],[')',')'],['=','='],
+ ['0','0'],['*','·'],[': ',':'],[',',','],['⌫','⌫'],
+ ['←','←'],['→','→'],['clear','Очистить']
+];
+for(const [key,label] of KEYS){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.className='key'+(/^\d$/.test(key)?'':' op')+(key==='clear'?' small wide':'');
+ if(key==='clear')b.style.gridColumn='span 3';
+ b.setAttribute('aria-label',({'*':'Умножить',': ':'Разделить','⌫':'Удалить символ','←':'Курсор влево','→':'Курсор вправо','clear':'Очистить ввод','−':'Минус','+':'Плюс'})[key]||label);
+ b.addEventListener('pointerdown',e=>e.preventDefault());
+ b.onclick=()=>{
+   if(done)return;
+   let a=field.selectionStart,z=field.selectionEnd;field.focus({preventScroll:true});
+   if(key==='clear')field.value='';
+   else if(key==='←'||key==='→'){
+     let p=a!==z?(key==='←'?a:z):Math.max(0,Math.min(field.value.length,key==='←'?a-1:z+1));field.setSelectionRange(p,p);
+   }else if(key==='⌫'){field.setRangeText('',a===z?Math.max(0,a-1):a,z,'end')}
+   else field.setRangeText(key.trim(),a,z,'end');
+   setFeedback();fitInput();
+ };$('keys').append(b);
+}
+window.addEventListener('resize',fitInput);describeSettings();updateThemeButton();
+</script></body></html>
