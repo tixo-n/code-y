@@ -652,6 +652,10 @@ function riverShowHistory(){
    lab.textContent=h.label;formula.textContent=displayLine(h.line);row.append(lab,formula);box.append(row);
  }
 }
+function riverPreview(state){
+ $('riverEquation').textContent=displayLine(riverExpression(state,riverTask.x));
+ for(let side=0;side<2;side++)$('riverZero'+side).hidden=state.some(t=>t.side===side);
+}
 function riverRender(){
  let eqText=riverPhase==='transfer'?riverExpression(riverState,riverTask.x):riverLines.at(-1).line;
  $('riverEquation').textContent=displayLine(eqText);
@@ -672,23 +676,52 @@ function riverRender(){
      n.append(img,label);
      n.setAttribute('aria-label',(t.sign<0?'Вычитаемое ':'Прибавляемое ')+riverMagnitude(t)+', '+(side===0?'левый':'правый')+' берег. Перенести на другой берег');
      n.addEventListener('keydown',e=>{if(['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft'&&side===0||e.key==='ArrowRight'&&side===1)return;riverManualMove(t.id)}});
-     // Pointer press and release: tap crosses; dragging can snap back.
+     // Like the 7th-grade river: preview transfers while the actual hero is dragged.
      n.addEventListener('pointerdown',e=>{
-       if(riverBusy||riverMode!=='manual'||riverPhase!=='transfer'||e.button!==0)return;
-       e.preventDefault();riverDrag={id:t.id,pointer:e.pointerId,x:e.clientX,y:e.clientY,node:n,moved:false};
+       if(riverBusy||riverDrag||riverMode!=='manual'||riverPhase!=='transfer'||e.button!==0)return;
+       e.preventDefault();
+       const rect=n.getBoundingClientRect();
+       riverDrag={id:t.id,pointer:e.pointerId,x:e.clientX,y:e.clientY,center:rect.left+rect.width/2,top:rect.top,bottom:rect.bottom,moved:false,side:t.side,message:$('riverMessage').textContent,bad:$('riverMessage').classList.contains('bad')};
        try{n.setPointerCapture(e.pointerId)}catch{}n.classList.add('dragging');
+       $('riverNext').hidden=true;
      });
-     n.addEventListener('pointermove',e=>{
+     function track(e){
        if(!riverDrag||riverDrag.pointer!==e.pointerId||riverDrag.id!==t.id)return;
-       const dx=e.clientX-riverDrag.x,dy=e.clientY-riverDrag.y;
-       if(Math.hypot(dx,dy)>7)riverDrag.moved=true;
-       n.style.transform='translate(-50%,-100%) translate('+dx+'px,'+dy+'px)';
-     });
+       const d=riverDrag,dx=e.clientX-d.x,dy=e.clientY-d.y;
+       if(Math.hypot(dx,dy)>7)d.moved=true;
+       if(!d.moved)return;
+       const r=$('riverStage').getBoundingClientRect();
+       const center=Math.max(r.left+n.offsetWidth/2,Math.min(r.right-n.offsetWidth/2,d.center+dx));
+       const shiftX=center-d.center,shiftY=Math.max(r.top-d.top,Math.min(r.bottom-d.bottom,dy));
+       // Hysteresis prevents flickering if a finger hovers over the river's centre.
+       const fraction=(center-r.left)/r.width;
+       const newSide=fraction<.48?0:fraction>.52?1:d.side;
+       n.style.transform='translate(-50%,-100%) translate('+shiftX+'px,'+shiftY+'px)';
+       if(newSide!==d.side){
+         const oldSign=d.side===t.side?t.sign:-t.sign;
+         d.side=newSide;
+         const sign=newSide===t.side?t.sign:-t.sign;
+         label.textContent=(sign<0?'−':'+')+riverMagnitude(t);
+         riverMsg('Вжух! '+(oldSign<0?'−':'+')+riverMagnitude(t)+' → '+label.textContent+'. Знак изменился!');
+         riverPreview(newSide===t.side?riverState:riverMoveState(riverState,t.id));
+       }
+     }
+     n.addEventListener('pointermove',track);
      function finish(e,cancel=false){
        if(!riverDrag||riverDrag.pointer!==e.pointerId||riverDrag.id!==t.id)return;
-       const d=riverDrag;riverDrag=null;n.classList.remove('dragging');n.style.transform='';
-       const r=$('riverStage').getBoundingClientRect();
-       if(!cancel&&(!d.moved||(e.clientX-r.left>r.width/2?1:0)!==side))riverManualMove(t.id);
+       if(!cancel)track(e);
+       const d=riverDrag;riverDrag=null;
+       // Deliberately keep the dragged position until the synchronous render.
+       // A real drag snaps straight to its destination; only a tap launches a jump.
+       if(!cancel&&d.moved&&d.side!==t.side){
+         if(!riverTry(t.id,false))riverRender();
+       }else if(!cancel&&!d.moved){
+         n.classList.remove('dragging');n.style.transform='';
+         riverManualMove(t.id);
+       }else{
+         riverMsg(d.message,d.bad);
+         riverRender();
+       }
      }
      n.addEventListener('pointerup',e=>finish(e));
      n.addEventListener('pointercancel',e=>finish(e,true));n.addEventListener('lostpointercapture',e=>finish(e,true));
@@ -743,13 +776,38 @@ function riverPractice(){
  task={...riverTask};previousTask=task.initial;lines=[task.initial];done=false;field.value='';resetRootCheck();
  hideHint();setFeedback();selectedSettings();render();window.scrollTo(0,0);
 }
-function riverAnimate(ids,rects){
+function riverAnimate(ids,rects,oldState){
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
- ids.forEach(id=>{
-   const el=$('riverToken'+id),oldRect=rects.get(id);if(!oldRect||!el?.animate)return;
-   let r=el.getBoundingClientRect(),dx=oldRect.left-r.left,dy=oldRect.top-r.top;
-   el.animate([{transform:'translate(-50%,-100%) translate('+dx+'px,'+dy+'px)'},{transform:'translate(-50%,-100%) translate('+(dx/2)+'px,'+(dy/2-55)+'px)'},{transform:'translate(-50%,-100%)'}],{duration:540,easing:'ease-in-out'});
- });
+ const token=riverEpoch,stage=$('riverStage'),rStage=stage.getBoundingClientRect();
+ const items=ids.map(id=>{
+   const el=$('riverToken'+id),oldRect=rects.get(id),old=oldState.find(t=>t.id===id),now=riverState.find(t=>t.id===id);
+   if(!oldRect||!el||!old||!now)return null;
+   const r=el.getBoundingClientRect(),label=el.querySelector('.river-sign');
+   const dx=oldRect.left-r.left,dy=oldRect.top-r.top;
+   el.classList.add('dragging');
+   return {el,label,old,now,dx,dy,from:oldRect.left+oldRect.width/2,to:r.left+r.width/2,crossed:false};
+ }).filter(Boolean);
+ if(!items.length)return;
+ const endState=riverState,start=performance.now();
+ function frame(now){
+   if(token!==riverEpoch||items.some(i=>!i.el.isConnected))return;
+   const t=Math.max(0,Math.min(1,(now-start)/540));
+   const u=t*t*(3-2*t);
+   for(const item of items){
+     const x=item.from+(item.to-item.from)*u;
+     const mid=rStage.left+rStage.width/2;
+     item.crossed=item.now.side===0?x<=mid:x>=mid;
+     const sign=item.crossed?item.now.sign:item.old.sign;
+     item.label.textContent=(sign<0?'−':'+')+riverMagnitude(item.now);
+     item.el.style.transform='translate(-50%,-100%) translate('+item.dx*(1-u)+'px,'+(item.dy*(1-u)-Math.min(55,rStage.height*.20)*Math.sin(Math.PI*t))+'px)';
+   }
+   // The demonstration deliberately transfers the required terms together.
+   // Replace the equation when all have crossed, not at animation start.
+   riverPreview(items.every(i=>i.crossed)?endState:oldState);
+   if(t<1)requestAnimationFrame(frame);
+   else for(const i of items){i.el.style.transform='';i.el.classList.remove('dragging')}
+ }
+ frame(start);
 }
 function riverTry(id,animate=true){
  if(riverPhase!=='transfer')return false;
@@ -758,25 +816,25 @@ function riverTry(id,animate=true){
  if(!riverValidState(next,riverTask)){
    riverMsg('Проверь перенос: равенство должно сохраниться.',true);return false;
  }
- const rects=new Map([[id,$('riverToken'+id)?.getBoundingClientRect()]]);
+ const before=riverState,rects=new Map([[id,$('riverToken'+id)?.getBoundingClientRect()]]);
  riverState=next;const moved=riverState.find(z=>z.id===id);
  let action=t.sign>0?'Вычитаем '+riverMagnitude(t)+' из обеих частей.':'Прибавляем '+riverMagnitude(t)+' к обеим частям.';
  let message=(t.sign<0?'−':'+')+riverMagnitude(t)+' → '+(moved.sign<0?'−':'+')+riverMagnitude(moved)+'. '+action;
  if(riverGoal(riverState,riverTask.x))message+=' Все на своих берегах!';
  else if(!riverSafeState(next,riverTask))message+=' Минус в промежуточной строке допустим. Продолжи перенос.';
  riverMsg(message);riverPush('Перенос слагаемого',riverExpression(riverState,riverTask.x));riverRender();
- if(animate)riverAnimate([id],rects);
+ if(animate)riverAnimate([id],rects,before);
  return true;
 }
 function riverBatch(ids,animate=true){
- const before=ids.map(id=>riverState.find(t=>t.id===id)),rects=new Map(ids.map(id=>[id,$('riverToken'+id)?.getBoundingClientRect()]));
+ const oldState=riverState,before=ids.map(id=>riverState.find(t=>t.id===id)),rects=new Map(ids.map(id=>[id,$('riverToken'+id)?.getBoundingClientRect()]));
  const after=riverBatchState(riverState,ids);
  if(!riverValidState(after,riverTask))return false;
  riverState=after;
  const changes=before.map(t=>(t.sign<0?'−':'+')+riverMagnitude(t)+' → '+(t.sign<0?'+':'−')+riverMagnitude(t));
  riverMsg(changes.join(' · ')+'. Все слагаемые перебросили за один шаг: знаки изменились только у тех, кто пересёк реку.');
  riverPush('Одновременный перенос слагаемых',riverExpression(riverState,riverTask.x));riverRender();
- if(animate)riverAnimate(ids,rects);
+ if(animate)riverAnimate(ids,rects,oldState);
  return true;
 }
 async function riverManualMove(id){
